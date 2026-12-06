@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<!-- Fixed desktop viewport so mobile view matches wide desktop layout identically -->
+<meta name="viewport" content="width=1380">
+<title>प्रकाश-विद्युत प्रभाव एवं द्रव्य तरंगें | हिंदी माध्यम</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+  --primary: #10375c;
+  --secondary: #4c1d7a;
+  --accent: #b91c1c;
+  --cyan: #0369a1;
+  --emerald: #065f46;
+  --amber: #b45309;
+  --ink: #0f2238;
+  --paper: #fbf9f2;
+  --paper-warm: #f4efe1;
+  --rule: rgba(59, 114, 173, 0.22);
+  --margin-red: rgba(190, 45, 45, 0.28);
+  --shadow-desk: 0 34px 90px rgba(0, 0, 0, 0.78);
+  --shadow-card: 0 10px 26px rgba(15, 34, 56, 0.09);
+  --shadow-hover: 0 22px 46px rgba(15, 34, 56, 0.18);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+/* REALISTIC DARK OPTICAL LAB BENCH BACKGROUND */
+body {
+  font-family: 'Kalam', cursive;
+  background-color: #0b0f17;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.20) 0%, transparent 44%),
+    radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.15) 0%, transparent 48%),
+    radial-gradient(rgba(148, 163, 184, 0.14) 1.2px, transparent 1.2px),
+    linear-gradient(155deg, #070a11 0%, #111827 52%, #090d16 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 100% 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 24px 56px;
+  overflow-x: hidden;
+  font-size: 16.5px;
+  line-height: 1.66;
+  color: var(--ink);
+}
+
+/* FINE PAPER & OPTICAL GRAIN OVERLAY */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* REALISTIC BOUND NOTEBOOK SHEET */
+.container {
+  width: 1320px;
+  min-width: 1320px;
+  margin: 0 auto;
+  padding: 46px 58px 60px 84px;
+  position: relative;
+  z-index: 10;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, rgba(120, 95, 60, 0.10) 0px, transparent 22px),
+    linear-gradient(90deg, transparent 0, transparent 62px, var(--margin-red) 62px, var(--margin-red) 64px, transparent 64px, transparent 68px, var(--margin-red) 68px, var(--margin-red) 69.5px, transparent 69.5px),
+    repeating-linear-gradient(0deg, transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px),
+    radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.7), transparent 60%);
+  background-size: 100% 100%, 100% 100%, 100% 32px, 100% 100%;
+  border-radius: 14px;
+  box-shadow:
+    var(--shadow-desk),
+    0 2px 0 #e7dfd0,
+    0 5px 0 #d6ccb8,
+    0 8px 0 #c6b9a2,
+    inset 0 0 95px rgba(175, 148, 105, 0.14),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid #e4dac5;
+}
+
+/* PUNCHED BINDER HOLES ALONG LEFT EDGE */
+.container::before {
+  content: "";
+  position: absolute;
+  top: 70px;
+  bottom: 70px;
+  left: 20px;
+  width: 24px;
+  background-image: radial-gradient(circle, #182030 7.5px, #cbd5e1 8.5px, rgba(0,0,0,0.22) 9.5px, transparent 10.5px);
+  background-size: 24px 128px;
+  background-repeat: repeat-y;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 10px 20px 30px;
+  margin-bottom: 34px;
+  position: relative;
+  border-bottom: 4px double var(--primary);
+}
+.header-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.chapter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #0f3a60, #4c1d7a);
+  padding: 4px 22px;
+  border-radius: 30px;
+  letter-spacing: 0.8px;
+  box-shadow: 0 6px 18px rgba(76, 29, 122, 0.30);
+}
+.date-stamp {
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #991b1b;
+  padding: 3px 16px;
+  border: 2px solid rgba(185, 28, 28, 0.45);
+  border-radius: 8px;
+  background: rgba(254, 242, 242, 0.7);
+  transform: rotate(-1.5deg);
+}
+header h1 {
+  font-family: 'Caveat', cursive;
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 1px;
+  line-height: 1.05;
+  text-shadow: 2px 2px 0 rgba(16, 55, 92, 0.12);
+}
+header .subtitle {
+  font-family: 'Caveat', cursive;
+  font-size: 1.48rem;
+  color: var(--secondary);
+  margin-top: 10px;
+  display: inline-block;
+  padding: 3px 26px;
+  border: 2px dashed rgba(76, 29, 122, 0.42);
+  border-radius: 30px;
+  background: rgba(76, 29, 122, 0.05);
+}
+
+/* REAL PHOTOGRAPH GALLERY CARDS */
+.hero-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+.photo-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b1120;
+  border: 4px solid #fff;
+  box-shadow:
+    0 16px 36px rgba(15, 23, 42, 0.25),
+    0 0 0 1px rgba(16, 55, 92, 0.20);
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.38s ease;
+}
+.photo-card:hover {
+  transform: translateY(-6px) scale(1.014);
+  box-shadow:
+    0 26px 52px rgba(15, 23, 42, 0.34),
+    0 0 0 2px #0284c7;
+}
+.photo-frame {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  background: radial-gradient(circle at 35% 25%, #1e293b 0%, #090e1a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-frame.portrait { height: 300px; }
+.photo-frame.hero { height: 225px; }
+/* Subtle glass reflection sheen over real photo */
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(130deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.0) 36%, rgba(0,0,0,0.22) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  opacity: 0;
+  filter: contrast(1.05) saturate(1.06);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.photo-frame img.loaded { opacity: 1; }
+.photo-card:hover .photo-frame img.loaded { transform: scale(1.06); }
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #cbd5e1;
+  font-family: 'Caveat', cursive;
+  font-size: 1.32rem;
+  padding: 16px;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+.photo-frame img.loaded + .photo-placeholder { opacity: 0; }
+.photo-placeholder i { font-size: 2.2rem; color: #38bdf8; }
+.photo-badge {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  background: rgba(9, 14, 26, 0.86);
+  backdrop-filter: blur(8px);
+  color: #fef08a;
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 2px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(254, 240, 138, 0.50);
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+.photo-badge.quantum { background: rgba(76, 29, 149, 0.90); color: #f3e8ff; border-color: #d8b4fe; }
+.photo-badge.cyan { background: rgba(7, 89, 133, 0.90); color: #e0f2fe; border-color: #7dd3fc; }
+.photo-caption {
+  padding: 10px 15px 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6f8fb 100%);
+  text-align: center;
+  border-top: 2px solid rgba(16, 55, 92, 0.12);
+}
+.photo-caption h4 {
+  font-family: 'Caveat', cursive;
+  font-size: 1.52rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.photo-caption span {
+  display: block;
+  font-family: 'Kalam', cursive;
+  font-size: 0.90rem;
+  color: #475569;
+  margin-top: 2px;
+}
+
+/* SECTIONS */
+.content-section {
+  margin: 44px 0;
+  opacity: 0;
+  transform: translateY(22px);
+  animation: fadeInUp 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2.5px dashed rgba(16, 55, 92, 0.34);
+  gap: 16px;
+}
+.section-icon {
+  background: linear-gradient(135deg, #10375c, #4c1d7a);
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.45rem;
+  box-shadow: 0 8px 18px rgba(16, 55, 92, 0.30);
+  transform: rotate(-3deg);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+.section-icon.cyan { background: linear-gradient(135deg, #0284c7, #0c4a6e); }
+.section-icon.amber { background: linear-gradient(135deg, #d97706, #92400e); }
+.section-icon.emerald { background: linear-gradient(135deg, #059669, #064e3b); }
+.section-icon:hover { transform: rotate(4deg) scale(1.08); }
+.section-title {
+  font-family: 'Caveat', cursive;
+  font-size: 2.45rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(185, 28, 28, 0.38);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* CARDS & LAYOUTS */
+.content-card {
+  background: rgba(255, 254, 250, 0.92);
+  border-radius: 14px;
+  padding: 26px 34px;
+  margin-bottom: 24px;
+  position: relative;
+  border: 1.5px solid rgba(16, 55, 92, 0.16);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.content-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 16px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 18px 0; }
+.split-text-photo { display: grid; grid-template-columns: 1.55fr 1fr; gap: 28px; align-items: center; }
+.split-photo-text { display: grid; grid-template-columns: 1fr 1.55fr; gap: 28px; align-items: center; }
+
+.mini-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9fc 100%);
+  border: 1.5px solid rgba(16, 55, 92, 0.18);
+  border-top: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 18px 22px;
+  box-shadow: 0 6px 18px rgba(15, 34, 56, 0.07);
+}
+.mini-card.cyan { border-top-color: #0284c7; }
+.mini-card.purple { border-top-color: var(--secondary); }
+.mini-card.amber { border-top-color: var(--amber); }
+
+.subheading {
+  font-family: 'Caveat', cursive;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 16px 0 10px;
+  display: inline-block;
+  border-bottom: 2px dotted var(--accent);
+}
+
+p { font-size: 1.1rem; color: #1b2e43; margin-bottom: 10px; }
+strong {
+  color: #091829;
+  font-weight: 700;
+  background: linear-gradient(180deg, transparent 58%, rgba(254, 240, 138, 0.72) 58%);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+ul.styled-list, ol.styled-list { list-style: none; padding-left: 12px; margin: 10px 0; }
+ul.styled-list li, ol.styled-list li {
+  position: relative;
+  padding: 6px 0 6px 32px;
+  font-size: 1.09rem;
+  color: #16293d;
+}
+ul.styled-list li::before {
+  content: "\f0a4";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 8px;
+  color: var(--accent);
+  font-size: 0.92rem;
+}
+ol.styled-list { counter-reset: item; }
+ol.styled-list li::before {
+  counter-increment: item;
+  content: counter(item) ")";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+/* EQUATION, DERIVATION & HIGHLIGHT BOXES */
+.formula-box {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef08a 100%);
+  border-left: 6px solid #ca8a04;
+  padding: 15px 24px;
+  margin: 16px 0;
+  border-radius: 6px 14px 14px 6px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(180, 140, 20, 0.16);
+}
+.formula-box p { font-family: 'Caveat', cursive; font-size: 1.65rem; color: var(--ink); margin: 3px 0; }
+.formula-box p:first-child { font-size: 1.85rem; font-weight: 700; color: var(--accent); }
+
+.derivation-box {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-left: 6px solid #0284c7;
+  padding: 18px 26px;
+  margin: 16px 0;
+  border-radius: 6px 14px 14px 6px;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12);
+}
+.derivation-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(3, 105, 161, 0.25);
+  font-size: 1.13rem;
+}
+.derivation-step:last-child { border-bottom: none; }
+.eq-tag {
+  font-family: 'Caveat', cursive;
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: #0369a1;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(2, 132, 199, 0.30);
+  white-space: nowrap;
+}
+
+.note-box {
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  border-left: 6px solid var(--secondary);
+  padding: 16px 24px;
+  margin: 18px 0;
+  border-radius: 6px 14px 14px 6px;
+  box-shadow: 0 8px 20px rgba(76, 29, 122, 0.12);
+}
+.note-box .note-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: 4px;
+}
+
+/* FORMULA SUMMARY CHIPS (EXACT PAGE 4 BOTTOM STRIP) */
+.formula-cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+.cheat-pill {
+  background: linear-gradient(145deg, #0b1222 0%, #17233a 100%);
+  color: #fef08a;
+  border: 2px solid rgba(56, 189, 248, 0.65);
+  border-radius: 12px;
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 1.2rem;
+  box-shadow: 0 10px 22px rgba(11, 18, 34, 0.28), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.cheat-pill span {
+  display: block;
+  font-family: 'Caveat', cursive;
+  font-size: 1.18rem;
+  color: #7dd3fc;
+  margin-bottom: 4px;
+}
+
+/* ULTRA-REALISTIC INSTRUMENT / LAB BENCH DIAGRAM STAGE */
+.diagram-box {
+  background: linear-gradient(180deg, #080d18 0%, #0f172a 100%);
+  border-radius: 18px;
+  padding: 18px;
+  margin: 22px 0;
+  border: 3px solid #334155;
+  box-shadow:
+    0 22px 50px rgba(2, 6, 23, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 40px rgba(0, 0, 0, 0.55);
+  text-align: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  overflow: hidden;
+  position: relative;
+}
+.diagram-box:hover {
+  transform: scale(1.006);
+  box-shadow: 0 26px 58px rgba(2, 6, 23, 0.58), 0 0 0 1px rgba(56, 189, 248, 0.45);
+}
+.diagram-box svg { width: 100%; height: auto; display: block; margin: 0 auto; overflow: visible; }
+.diagram-caption {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e0f2fe;
+  margin-top: 12px;
+  display: inline-block;
+  padding: 4px 22px;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 24px;
+}
+
+/* REALISTIC PHYSICS SVG ANIMATIONS */
+@keyframes flowDash {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+@keyframes electronDrift {
+  0% { transform: translateX(0px); opacity: 0.15; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(260px); opacity: 0.1; }
+}
+.anim-flow { stroke-dasharray: 10 6; animation: flowDash 1.4s linear infinite; }
+.anim-uv { animation: pulseGlow 2.4s ease-in-out infinite; }
+.anim-e1 { animation: electronDrift 2.6s linear infinite; }
+.anim-e2 { animation: electronDrift 2.6s linear infinite 0.85s; }
+.anim-e3 { animation: electronDrift 2.6s linear infinite 1.7s; }
+
+/* BACK TO TOP */
+.back-to-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 200;
+}
+.back-to-top.show { opacity: 1; visibility: visible; }
+.back-to-top:hover { transform: translateY(-4px) scale(1.08); }
+
+footer {
+  text-align: center;
+  padding: 24px;
+  margin-top: 42px;
+  border-top: 2px dashed rgba(16, 55, 92, 0.32);
+  font-family: 'Caveat', cursive;
+  font-size: 1.48rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #0b0f17; }
+::-webkit-scrollbar-thumb { background: #4c1d7a; border-radius: 6px; border: 3px solid #0b0f17; }
+::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+header h1{line-height:1.4;font-size:3.35rem}.section-title{font-size:2.1rem}svg text{font-family:Kalam,'Noto Sans Devanagari',sans-serif}.photo-caption h4{line-height:1.5}body{line-height:1.75}</style>
+</head>
+<body>
+
+<!-- GLOBAL PHOTOREALISTIC SVG SHADERS, GRADIENTS & FILTERS -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden">
+  <defs>
+    <!-- Soft & Crisp Shadows -->
+    <filter id="ds" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="dsSoft" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.38"/>
+    </filter>
+    <filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b1"/>
+      <feGaussianBlur stdDeviation="1.5" result="b2"/>
+      <feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="uvBloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Optical Breadboard Hole Grid -->
+    <pattern id="opticalBench" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="#0b111f"/>
+      <circle cx="16" cy="16" r="2.2" fill="#1e293b" stroke="#020617" stroke-width="0.8"/>
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1"/>
+    </pattern>
+    <!-- Oscilloscope Millimeter Graticule -->
+    <pattern id="scopeGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(56,189,248,0.13)" stroke-width="0.9"/>
+    </pattern>
+
+    <!-- Photorealistic Materials -->
+    <linearGradient id="borosilicateGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.42"/>
+      <stop offset="12%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="28%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="68%" stop-color="#0284c7" stop-opacity="0.09"/>
+      <stop offset="90%" stop-color="#7dd3fc" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f0f9ff" stop-opacity="0.44"/>
+    </linearGradient>
+    <linearGradient id="brushedSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="25%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="78%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="anodizedDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="20%" stop-color="#1e293b"/>
+      <stop offset="85%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="polishedCopper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="28%" stop-color="#fb923c"/>
+      <stop offset="62%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <linearGradient id="brassMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="40%" stop-color="#eab308"/>
+      <stop offset="80%" stop-color="#a16207"/>
+      <stop offset="100%" stop-color="#713f12"/>
+    </linearGradient>
+    <linearGradient id="uvConeGrad" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.82"/>
+      <stop offset="45%" stop-color="#a855f7" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="metalBlock3D" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="14%" stop-color="#64748b"/>
+      <stop offset="60%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <radialGradient id="electronSphere" cx="32%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="32%" stop-color="#7dd3fc"/>
+      <stop offset="70%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+    <radialGradient id="photonSphere" cx="32%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#fef08a"/>
+      <stop offset="72%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+    <radialGradient id="cationCore" cx="32%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#fca5a5"/>
+      <stop offset="50%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </radialGradient>
+    <radialGradient id="dialGlass" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="78%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </radialGradient>
+    <radialGradient id="filamentHeat" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#fde047"/>
+      <stop offset="75%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Markers -->
+    <marker id="arrCyan" markerWidth="10" markerHeight="7" refX="8.5" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#38bdf8"/></marker>
+    <marker id="arrGold" markerWidth="10" markerHeight="7" refX="8.5" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#facc15"/></marker>
+    <marker id="arrPurple" markerWidth="10" markerHeight="7" refX="8.5" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#d8b4fe"/></marker>
+    <marker id="arrGreen" markerWidth="10" markerHeight="7" refX="8.5" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#4ade80"/></marker>
+    <marker id="arrRed" markerWidth="10" markerHeight="7" refX="8.5" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#f87171"/></marker>
+    <marker id="arrWhite" markerWidth="10" markerHeight="7" refX="8.5" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#f8fafc"/></marker>
+  </defs>
+</svg>
+
+<div class="container">
+  <!--[span_0](start_span)[span_0](end_span) -->
+  <header>
+    <div class="header-meta">
+      <div class="chapter-badge"><i class="fas fa-atom"></i> आधुनिक भौतिकी • संपूर्ण सचित्र नोट्स</div>
+      <div class="date-stamp">20 नवंबर</div>
+    </div>
+    <h1>प्रकाश-विद्युत प्रभाव एवं द्रव्य तरंगें</h1>
+    <div class="subtitle">प्रयोगशाला के चित्रों और आरेखों सहित</div>
+
+    <!-- REAL LABORATORY & QUANTUM PHYSICS PHOTOGRAPHS -->
+    <div class="hero-photo-grid">
+      <div class="photo-card">
+        <div class="photo-badge cyan">प्रकाश-विद्युत सेल</div>
+        <div class="photo-frame hero">
+          <img data-wiki="Phototube" data-wiki-alt="Vacuum_tube" alt="प्रकाश-विद्युत नलिका">
+          <div class="photo-placeholder"><i class="fas fa-lightbulb"></i><span>निर्वात प्रकाश नलिका</span></div>
+        </div>
+        <div class="photo-caption">
+          <h4>क्वार्ट्ज की निर्वात प्रकाश नलिका</h4>
+          <span>काँच के आवरण के भीतर धातु की उत्सर्जक प्लेट और संग्राहक ऐनोड</span>
+        </div>
+      </div>
+      <div class="photo-card">
+        <div class="photo-badge">पराबैंगनी प्रकाश से उत्सर्जन</div>
+        <div class="photo-frame hero">
+          <img data-wiki="Photomultiplier_tube" data-wiki-alt="Photoelectric_effect" alt="प्रकाश-गुणक नलिका">
+          <div class="photo-placeholder"><i class="fas fa-bolt"></i><span>प्रकाश-गुणक नलिका</span></div>
+        </div>
+        <div class="photo-caption">
+          <h4>प्रकाश-गुणक और प्रकाश-कैथोड</h4>
+          <span>प्रकाश-विद्युत प्रभाव पर आधारित अत्यंत संवेदनशील संसूचक</span>
+        </div>
+      </div>
+      <div class="photo-card">
+        <div class="photo-badge quantum">द्रव्य तरंगों का प्रायोगिक प्रमाण</div>
+        <div class="photo-frame hero">
+          <img data-wiki="Electron_diffraction" data-wiki-alt="Low-energy_electron_diffraction" alt="इलेक्ट्रॉन विवर्तन प्रतिरूप">
+          <div class="photo-placeholder"><i class="fas fa-wave-square"></i><span>इलेक्ट्रॉन विवर्तन प्रतिरूप</span></div>
+        </div>
+        <div class="photo-caption">
+          <h4>इलेक्ट्रॉन विवर्तन का वास्तविक प्रतिरूप</h4>
+          <span>विवर्तन प्रतिरूप इलेक्ट्रॉनों की तरंग प्रकृति दर्शाता है।</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 1: PHOTOELECTRIC EFFECT ==================== -->
+  <!--[span_1](start_span)[span_1](end_span) -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon cyan"><i class="fas fa-sun"></i></div>
+      <h2 class="section-title">1. प्रकाश-विद्युत प्रभाव</h2>
+    </div>
+    <div class="content-card">
+      <p><strong>प्रकाश-विद्युत प्रभाव (Photoelectric Effect)</strong> जब किसी धातु की सतह पर उपयुक्त आवृत्ति का प्रकाश पड़ता है, तो उससे इलेक्ट्रॉन निकलते हैं। इन्हें <strong>प्रकाश-इलेक्ट्रॉन</strong> कहते हैं। इन इलेक्ट्रॉनों के प्रवाह से परिपथ में उत्पन्न धारा को <strong>प्रकाश-विद्युत धारा कहते हैं</strong>।</p>
+
+      <!-- PHOTOREALISTIC ILLUSTRATION 1: 3D OPTICAL BENCH PHOTOELECTRIC TUBE & ANALOG CIRCUIT -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 1160 460" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1160" height="460" fill="url(#opticalBench)" rx="12"/>
+          <!-- Lab Bench Top Highlight -->
+          <rect x="0" y="0" width="1160" height="44" fill="rgba(15,23,42,0.85)"/>
+          <line x1="0" y1="44" x2="1160" y2="44" stroke="rgba(56,189,248,0.35)" stroke-width="1.5"/>
+          <text x="580" y="30" text-anchor="middle" font-family="Caveat,cursive" font-size="27" fill="#e0f2fe" font-weight="700">प्रकाश-विद्युत प्रभाव का उपकरण — निर्वात नलिका, क्वार्ट्ज खिड़की और परिपथ</text>
+
+          <!-- UV MERCURY-VAPOR LAMP HOUSING (Top Left) -->
+          <g transform="translate(52, 66)" filter="url(#ds)">
+            <!-- Support stand -->
+            <rect x="26" y="64" width="12" height="128" fill="url(#brushedSteel)"/>
+            <rect x="6" y="186" width="54" height="14" rx="4" fill="url(#anodizedDark)" stroke="#64748b"/>
+            <!-- Lamp body rotated toward quartz window -->
+            <g transform="rotate(30 58 42)">
+              <rect x="0" y="12" width="106" height="60" rx="10" fill="url(#anodizedDark)" stroke="#94a3b8" stroke-width="2"/>
+              <!-- Cooling fins -->
+              <line x1="20" y1="12" x2="20" y2="72" stroke="#64748b" stroke-width="3"/>
+              <line x1="34" y1="12" x2="34" y2="72" stroke="#64748b" stroke-width="3"/>
+              <line x1="48" y1="12" x2="48" y2="72" stroke="#64748b" stroke-width="3"/>
+              <!-- Quartz output aperture -->
+              <rect x="98" y="20" width="14" height="44" rx="4" fill="url(#brassMetal)"/>
+              <ellipse cx="112" cy="42" rx="7" ry="18" fill="#f5d0fe" filter="url(#uvBloom)"/>
+            </g>
+            <text x="54" y="-2" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#f0abfc" font-weight="700">पराबैंगनी प्रकाश</text>
+          </g>
+
+          <!-- VOLUMETRIC UV BEAM ENTERING QUARTZ WINDOW -->
+          <polygon class="anim-uv" points="164,116 296,174 268,242 146,144" fill="url(#uvConeGrad)"/>
+          <g stroke="#e879f9" stroke-width="2.5" fill="none" filter="url(#neonGlow)">
+            <path class="anim-flow" d="M 164 126 L 284 184" marker-end="url(#arrPurple)"/>
+            <path class="anim-flow" d="M 154 140 L 274 202" marker-end="url(#arrPurple)"/>
+          </g>
+
+          <!-- SUPPORT STANDS UNDER EVACUATED TUBE -->
+          <g filter="url(#dsSoft)">
+            <rect x="330" y="274" width="14" height="62" fill="url(#brushedSteel)"/>
+            <rect x="304" y="330" width="66" height="12" rx="4" fill="url(#anodizedDark)" stroke="#64748b"/>
+            <rect x="614" y="274" width="14" height="62" fill="url(#brushedSteel)"/>
+            <rect x="588" y="330" width="66" height="12" rx="4" fill="url(#anodizedDark)" stroke="#64748b"/>
+          </g>
+
+          <!-- EVACUATED BOROSILICATE GLASS TUBE -->
+          <g filter="url(#ds)">
+            <!-- Side Quartz Window Neck -->
+            <path d="M 228 152 L 194 114 L 240 86 L 272 132 Z" fill="url(#borosilicateGlass)" stroke="#bae6fd" stroke-width="2.2"/>
+            <!-- Quartz Window Lens Plate -->
+            <line x1="191" y1="115" x2="243" y2="84" stroke="#f0abfc" stroke-width="6.5" stroke-linecap="round" filter="url(#neonGlow)"/>
+            <text x="328" y="92" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#f5d0fe" font-weight="700">क्वार्ट्ज खिड़की</text>
+            <path d="M 272 88 L 244 96" stroke="#f0abfc" stroke-width="2" marker-end="url(#arrPurple)"/>
+
+            <!-- Main Cylindrical Vacuum Envelope -->
+            <rect x="212" y="132" width="536" height="148" rx="74" fill="url(#borosilicateGlass)" stroke="#93c5fd" stroke-width="3"/>
+            <!-- Realistic Glass Specular Highlights -->
+            <path d="M 284 145 L 676 145" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.52"/>
+            <path d="M 294 156 L 666 156" stroke="#bae6fd" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
+            <path d="M 296 268 L 664 268" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" opacity="0.40"/>
+
+            <!-- Metallic Seal End-Caps & Binding Posts -->
+            <rect x="196" y="192" width="24" height="28" rx="5" fill="url(#brassMetal)" stroke="#fef08a"/>
+            <rect x="740" y="192" width="24" height="28" rx="5" fill="url(#brassMetal)" stroke="#fef08a"/>
+          </g>
+
+          <!-- CONCAVE PHOTOSENSITIVE METAL EMITTER PLATE (CATHODE C) -->
+          <g filter="url(#dsSoft)">
+            <path d="M 304 156 C 272 178, 272 234, 304 256 L 288 264 C 250 238, 250 174, 288 148 Z" fill="url(#brushedSteel)" stroke="#ffffff" stroke-width="1.6"/>
+            <line x1="220" y1="206" x2="262" y2="206" stroke="url(#brushedSteel)" stroke-width="5"/>
+            <text x="292" y="302" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#fef08a" font-weight="700">धातु की सतह (C)</text>
+          </g>
+
+          <!-- COPPER COLLECTOR PLATE (ANODE A) -->
+          <g filter="url(#dsSoft)">
+            <rect x="652" y="156" width="18" height="100" rx="5" fill="url(#polishedCopper)" stroke="#ffedd5" stroke-width="1.5"/>
+            <line x1="670" y1="206" x2="740" y2="206" stroke="url(#polishedCopper)" stroke-width="5"/>
+            <text x="660" y="302" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#fdba74" font-weight="700">ऐनोड प्लेट (A)</text>
+          </g>
+
+          <!-- PHOTOELECTRON STREAM TRAJECTORIES + ANIMATED ELECTRONS -->
+          <g stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6,5" fill="none" opacity="0.65">
+            <path d="M 294 176 Q 472 162 644 178" marker-end="url(#arrCyan)"/>
+            <path d="M 288 206 L 644 206" marker-end="url(#arrCyan)"/>
+            <path d="M 294 236 Q 472 248 644 234" marker-end="url(#arrCyan)"/>
+          </g>
+          <!-- Animated Glowing Photoelectrons -->
+          <g filter="url(#neonGlow)">
+            <g class="anim-e1"><circle cx="312" cy="176" r="8.5" fill="url(#electronSphere)"/><text x="312" y="180" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#082f49" font-weight="700">e⁻</text></g>
+            <g class="anim-e2"><circle cx="312" cy="206" r="8.5" fill="url(#electronSphere)"/><text x="312" y="210" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#082f49" font-weight="700">e⁻</text></g>
+            <g class="anim-e3"><circle cx="312" cy="236" r="8.5" fill="url(#electronSphere)"/><text x="312" y="240" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#082f49" font-weight="700">e⁻</text></g>
+            <!-- Static crisp reference electrons for print/PDF clarity -->
+            <circle cx="486" cy="206" r="8.5" fill="url(#electronSphere)"/><text x="486" y="210" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#082f49" font-weight="700">e⁻</text>
+            <circle cx="574" cy="175" r="8.5" fill="url(#electronSphere)"/><text x="574" y="179" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#082f49" font-weight="700">e⁻</text>
+          </g>
+          <text x="480" y="120" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#7dd3fc" font-weight="700">उत्सर्जित प्रकाश-इलेक्ट्रॉन (e⁻)</text>
+
+          <!-- REALISTIC INSULATED LAB WIRING & ANALOG MICROAMMETER -->
+          <path d="M 196 206 L 132 206 L 132 400 L 380 400" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M 764 206 L 814 206 L 814 400 L 580 400" fill="none" stroke="#f97316" stroke-width="4" stroke-linejoin="round"/>
+
+          <!-- Analog Microammeter Instrument Dial -->
+          <g transform="translate(814, 304)" filter="url(#ds)">
+            <circle cx="0" cy="0" r="44" fill="url(#anodizedDark)" stroke="#94a3b8" stroke-width="3"/>
+            <circle cx="0" cy="0" r="36" fill="url(#dialGlass)"/>
+            <!-- Arc Scale -->
+            <path d="M -24 -4 A 26 26 0 0 1 24 -4" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <line x1="-22" y1="-6" x2="-17" y2="-3" stroke="#0f172a" stroke-width="1.5"/>
+            <line x1="0" y1="-28" x2="0" y2="-22" stroke="#0f172a" stroke-width="1.5"/>
+            <line x1="22" y1="-6" x2="17" y2="-3" stroke="#dc2626" stroke-width="1.8"/>
+            <!-- Deflected Red Needle -->
+            <line x1="0" y1="10" x2="17" y2="-16" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="0" cy="10" r="4.5" fill="#1e293b"/>
+            <text x="0" y="28" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#0f172a" font-weight="700">μA</text>
+          </g>
+          <text x="814" y="368" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#fdba74" font-weight="700">प्रकाश-विद्युत धारा (μA)</text>
+
+          <!-- Realistic DC Power Supply Unit -->
+          <g transform="translate(380, 368)" filter="url(#ds)">
+            <rect width="200" height="64" rx="10" fill="url(#anodizedDark)" stroke="#64748b" stroke-width="2"/>
+            <rect x="16" y="14" width="94" height="34" rx="5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="63" y="37" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" fill="#4ade80" font-weight="700">+12.0 V</text>
+            <circle cx="142" cy="31" r="13" fill="url(#brushedSteel)" stroke="#0f172a"/>
+            <line x1="142" y1="31" x2="150" y2="23" stroke="#0f172a" stroke-width="2.5"/>
+            <circle cx="178" cy="21" r="5" fill="#ef4444"/><circle cx="178" cy="41" r="5" fill="#38bdf8"/>
+            <text x="100" y="80" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#cbd5e1" font-weight="700">दिष्ट विभव स्रोत</text>
+          </g>
+
+          <!-- RIGHT SPECIFICATION PANEL (EXACT FORMULAS FROM PAGE 1) -->
+          <g transform="translate(888, 66)" filter="url(#ds)">
+            <rect width="250" height="366" rx="14" fill="rgba(15,23,42,0.92)" stroke="#38bdf8" stroke-width="2"/>
+            <text x="125" y="34" text-anchor="middle" font-family="Caveat,cursive" font-size="24" fill="#fef08a" font-weight="700">देहली शर्तें</text>
+            <line x1="18" y1="46" x2="232" y2="46" stroke="rgba(56,189,248,0.35)"/>
+
+            <rect x="16" y="60" width="218" height="86" rx="10" fill="rgba(6,78,59,0.55)" stroke="#34d399"/>
+            <text x="125" y="84" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#6ee7b7" font-weight="700">कार्य फलन (φ₀)</text>
+            <text x="125" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#fff" font-weight="700">&phi;&#8320; = h&nu;&#8320; = hc / &lambda;&#8320;</text>
+            <text x="125" y="134" text-anchor="middle" font-family="Kalam,cursive" font-size="12" fill="#a7f3d0">धातु की प्रकृति पर निर्भर</text>
+
+            <rect x="16" y="160" width="218" height="86" rx="10" fill="rgba(7,89,133,0.55)" stroke="#38bdf8"/>
+            <text x="125" y="184" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#bae6fd" font-weight="700">देहली तरंगदैर्घ्य</text>
+            <text x="125" y="210" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#fff" font-weight="700">&lambda;&#8320; = c / &nu;&#8320;</text>
+            <text x="125" y="234" text-anchor="middle" font-family="Kalam,cursive" font-size="12" fill="#e0f2fe">उत्सर्जन हेतु अधिकतम तरंगदैर्घ्य</text>
+
+            <rect x="16" y="260" width="218" height="88" rx="10" fill="rgba(127,29,29,0.58)" stroke="#f87171"/>
+            <text x="125" y="286" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#fca5a5" font-weight="700">उत्सर्जन रुकने की शर्त</text>
+            <text x="125" y="312" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#fff" font-weight="700">यदि λ > λ₀ या ν < ν₀</text>
+            <text x="125" y="335" text-anchor="middle" font-family="Kalam,cursive" font-size="12.5" fill="#fecaca">इलेक्ट्रॉन उत्सर्जित नहीं होंगे</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">प्रयोग की व्यवस्था — पराबैंगनी प्रकाश, क्वार्ट्ज खिड़की, उत्सर्जक, ऐनोड और धारा मापने का परिपथ</div>
+      </div>
+
+      <!-- EXACT DEFINITIONS FROM SOURCE 52 -->
+      <div class="grid-3">
+        <div class="mini-card amber">
+          <h3 class="subheading" style="margin-top:0">(i) कार्य फलन (Work Function)</h3>
+          <p>धातु की सतह से एक इलेक्ट्रॉन निकालने के लिए आवश्यक न्यूनतम ऊर्जा को उस धातु का <strong>कार्य फलन</strong> कहते हैं। इसका मान धातु की सतह की प्रकृति पर निर्भर करता है।</p>
+          <div class="formula-box" style="margin:10px 0 0;padding:10px 14px">
+            <p style="font-size:1.5rem"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><mi>h</mi><msub><mi>ν</mi><mn>0</mn></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><mfrac displaystyle="true"><mrow><mi>h</mi><mi>c</mi></mrow><msub><mi>λ</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\phi_0 = h\nu_0 ,\qquad \phi_0 = \dfrac{hc}{\lambda_0}</annotation></semantics></math></p>
+            <p style="font-size:1.12rem"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ν</mi><mn>0</mn></msub><mo>=</mo></mrow><annotation encoding="application/x-tex">\nu_0 =</annotation></semantics></math> देहली आवृत्ति • <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo>=</mo></mrow><annotation encoding="application/x-tex">\lambda_0 =</annotation></semantics></math> देहली तरंगदैर्घ्य</p>
+          </div>
+        </div>
+
+        <div class="mini-card cyan">
+          <h3 class="subheading" style="margin-top:0">(ii) देहली आवृत्ति (Threshold Frequency)</h3>
+          <p>प्रकाश की वह न्यूनतम आवृत्ति <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ν</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\nu_0</annotation></semantics></math>, जिस पर किसी धातु की सतह से इलेक्ट्रॉन उत्सर्जित होने लगते हैं, उसकी <strong>देहली आवृत्ति</strong> कहलाती है। इसका मान उत्सर्जक प्लेट के पदार्थ पर निर्भर करता है और विभिन्न धातुओं के लिए अलग होता है।</p>
+        </div>
+
+        <div class="mini-card purple">
+          <h3 class="subheading" style="margin-top:0">(iii) देहली तरंगदैर्घ्य (Threshold Wavelength)</h3>
+          <p>आपतित विकिरण का वह अधिकतम तरंगदैर्घ्य, जिस पर धातु की सतह से इलेक्ट्रॉन निकल सकते हैं, उस सतह का <strong>देहली तरंगदैर्घ्य</strong> कहलाता है।</p>
+          <div class="formula-box" style="margin:10px 0 8px;padding:10px">
+            <p style="font-size:1.55rem"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo>=</mo><mfrac displaystyle="true"><mi>c</mi><msub><mi>ν</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\lambda_0 = \dfrac{c}{\nu_0}</annotation></semantics></math></p>
+          </div>
+          <p style="margin:0">यदि आपतित विकिरण का तरंगदैर्घ्य <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><msub><mi>λ</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\lambda &gt; \lambda_0</annotation></semantics></math></strong> हो, तो <strong>कोई इलेक्ट्रॉन उत्सर्जित नहीं होता</strong>।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: LAWS OF PHOTOELECTRIC EFFECT ==================== -->
+  <!--[span_2](start_span)[span_2](end_span) -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon amber"><i class="fas fa-balance-scale"></i></div>
+      <h2 class="section-title">2. प्रकाश-विद्युत प्रभाव के नियम</h2>
+    </div>
+    <div class="content-card">
+      <ol class="styled-list">
+        <li> <strong>प्रकाश-इलेक्ट्रॉनों के उत्सर्जन की दर</strong> एक निश्चित उपयुक्त आवृत्ति पर <strong>आपतित प्रकाश की तीव्रता के समानुपाती</strong> होती है।</li>
+        <li> <strong>प्रकाश-इलेक्ट्रॉनों की अधिकतम गतिज ऊर्जा</strong>  <strong>आपतित प्रकाश की तीव्रता पर निर्भर नहीं करती</strong>।</li>
+        <li> <strong>प्रकाश-इलेक्ट्रॉनों की अधिकतम गतिज ऊर्जा</strong>  <strong>आपतित प्रकाश की आवृत्ति पर निर्भर करती</strong> है।</li>
+        <li>यदि आपतित प्रकाश की आवृत्ति उत्सर्जन के लिए आवश्यक <strong>न्यूनतम आवृत्ति से कम</strong> हो, तो <strong>कोई इलेक्ट्रॉन उत्सर्जित नहीं होता</strong>। इस न्यूनतम आवृत्ति को <strong>देहली आवृत्ति</strong> कहते हैं। इसका मान धातु की सतह की प्रकृति पर निर्भर करता है और विभिन्न धातुओं के लिए अलग होता है।</li>
+        <li>उपयुक्त आवृत्ति का प्रकाश धातु की सतह पर पड़ते ही उत्सर्जन में <strong>कोई मापने योग्य समय-विलंब नहीं होता</strong>। प्रकाश-इलेक्ट्रॉन सतह से <strong>तुरंत निकलते हैं</strong>।</li>
+      </ol>
+
+      <!-- PHOTOREALISTIC ILLUSTRATION 2: DIGITAL LABORATORY OSCILLOSCOPE ANALYZER -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 1160 340" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer Instrument Chassis -->
+          <rect width="1160" height="340" rx="14" fill="url(#anodizedDark)"/>
+          <rect x="12" y="12" width="1136" height="316" rx="10" fill="#060c18" stroke="#475569" stroke-width="2"/>
+          <text x="580" y="38" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#38bdf8" letter-spacing="1.5">प्रकाश-विद्युत उत्सर्जन के पाँच नियम — प्रायोगिक संबंध</text>
+
+          <!-- SCREEN 1: LAW 1 (Current vs Intensity) -->
+          <g transform="translate(28, 54)">
+            <rect width="346" height="256" rx="10" fill="#030a14" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="6" y="6" width="334" height="244" rx="6" fill="url(#scopeGrid)"/>
+            <text x="173" y="28" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#7dd3fc" font-weight="700">नियम 1 • उत्सर्जन दर ∝ तीव्रता</text>
+            <line x1="56" y1="212" x2="318" y2="212" stroke="#cbd5e1" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+            <line x1="56" y1="212" x2="56" y2="54" stroke="#cbd5e1" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+            <line x1="56" y1="212" x2="296" y2="70" stroke="#38bdf8" stroke-width="4.5" filter="url(#neonGlow)"/>
+            <text x="188" y="238" text-anchor="middle" font-family="Kalam,cursive" font-size="13" fill="#94a3b8">आपतित प्रकाश की तीव्रता →</text>
+            <text x="24" y="136" text-anchor="middle" font-family="Kalam,cursive" font-size="13" fill="#94a3b8" transform="rotate(-90 24 136)">प्रकाश-विद्युत धारा →</text>
+            <rect x="182" y="156" width="132" height="30" rx="6" fill="rgba(2,132,199,0.28)" stroke="#38bdf8"/>
+            <text x="248" y="176" text-anchor="middle" font-family="Kalam,cursive" font-size="12.5" fill="#e0f2fe" font-weight="700">रैखिक वृद्धि</text>
+          </g>
+
+          <!-- SCREEN 2: LAW 2 (KEmax Independent of Intensity) -->
+          <g transform="translate(406, 54)">
+            <rect width="346" height="256" rx="10" fill="#030a14" stroke="#4ade80" stroke-width="2"/>
+            <rect x="6" y="6" width="334" height="244" rx="6" fill="url(#scopeGrid)"/>
+            <text x="173" y="28" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#86efac" font-weight="700">नियम 2 • अधिकतम ऊर्जा तीव्रता से स्वतंत्र</text>
+            <line x1="32" y1="212" x2="320" y2="212" stroke="#cbd5e1" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+            <line x1="172" y1="218" x2="172" y2="54" stroke="#cbd5e1" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+            <path d="M 80 212 C 128 202, 154 162, 198 154 L 308 154" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            <path d="M 80 212 C 124 194, 150 128, 202 118 L 308 118" fill="none" stroke="#facc15" stroke-width="3"/>
+            <path d="M 80 212 C 120 184, 148 90, 206 80 L 308 80" fill="none" stroke="#4ade80" stroke-width="3.5" filter="url(#neonGlow)"/>
+            <circle cx="80" cy="212" r="5.5" fill="#f87171"/>
+            <text x="80" y="236" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fca5a5" font-weight="700">−V₀ (समान)</text>
+            <text x="292" y="74" font-family="JetBrains Mono,monospace" font-size="12" fill="#86efac">I&#8323;</text>
+            <text x="292" y="112" font-family="JetBrains Mono,monospace" font-size="12" fill="#fef08a">I&#8322;</text>
+            <text x="292" y="148" font-family="JetBrains Mono,monospace" font-size="12" fill="#7dd3fc">I&#8321;</text>
+            <text x="244" y="238" text-anchor="middle" font-family="Kalam,cursive" font-size="12.5" fill="#94a3b8">ऐनोड विभव →</text>
+          </g>
+
+          <!-- SCREEN 3: LAWS 3, 4 & 5 (Frequency Dependence, Threshold & No Time Lag) -->
+          <g transform="translate(784, 54)">
+            <rect width="346" height="256" rx="10" fill="#030a14" stroke="#c084fc" stroke-width="2"/>
+            <rect x="6" y="6" width="334" height="244" rx="6" fill="url(#scopeGrid)"/>
+            <text x="173" y="28" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#e9d5ff" font-weight="700">नियम 3–5 • आवृत्ति, देहली और समय</text>
+            <line x1="56" y1="212" x2="318" y2="212" stroke="#cbd5e1" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+            <line x1="56" y1="212" x2="56" y2="54" stroke="#cbd5e1" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+            <!-- Dead zone before ν0 -->
+            <rect x="58" y="182" width="76" height="28" fill="rgba(239,68,68,0.22)"/>
+            <text x="96" y="201" text-anchor="middle" font-family="Kalam,cursive" font-size="11" fill="#fca5a5">उत्सर्जन नहीं</text>
+            <!-- Metal A & Metal B parallel lines -->
+            <line x1="134" y1="212" x2="254" y2="74" stroke="#c084fc" stroke-width="4" filter="url(#neonGlow)"/>
+            <line x1="188" y1="212" x2="308" y2="74" stroke="#facc15" stroke-width="3.5" filter="url(#neonGlow)"/>
+            <circle cx="134" cy="212" r="5" fill="#c084fc"/><text x="134" y="234" text-anchor="middle" font-family="Caveat,cursive" font-size="18" fill="#e9d5ff" font-weight="700">&nu;&#8320;&#8321;</text>
+            <circle cx="188" cy="212" r="5" fill="#facc15"/><text x="188" y="234" text-anchor="middle" font-family="Caveat,cursive" font-size="18" fill="#fef08a" font-weight="700">&nu;&#8320;&#8322;</text>
+            <text x="24" y="136" text-anchor="middle" font-family="Kalam,cursive" font-size="13" fill="#94a3b8" transform="rotate(-90 24 136)">अधिकतम गतिज ऊर्जा →</text>
+            <text x="256" y="238" text-anchor="middle" font-family="Kalam,cursive" font-size="12" fill="#94a3b8">आवृत्ति (ν) →</text>
+            <rect x="68" y="64" width="130" height="40" rx="6" fill="rgba(76,29,149,0.72)" stroke="#c084fc"/>
+            <text x="133" y="81" text-anchor="middle" font-family="Kalam,cursive" font-size="11.5" fill="#f3e8ff" font-weight="700">हर धातु की ν₀ अलग</text>
+            <text x="133" y="97" text-anchor="middle" font-family="Kalam,cursive" font-size="11.5" fill="#fef08a" font-weight="700">तात्कालिक उत्सर्जन</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">प्रकाश-विद्युत उत्सर्जन के नियमों को दर्शाने वाले ग्राफ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: EINSTEIN'S PHOTOELECTRIC EFFECT & STOPPING POTENTIAL ==================== -->
+  <!--[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span) -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-bolt"></i></div>
+      <h2 class="section-title">3. आइंस्टीन का प्रकाश-विद्युत समीकरण और निरोधी विभव</h2>
+    </div>
+    <div class="content-card">
+      <div class="split-text-photo">
+        <div>
+          <p>आवृत्ति <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math> वाले प्रकाश के प्रत्येक क्वांटम की ऊर्जा होती है <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>ν</mi></mrow><annotation encoding="application/x-tex">E = h\nu</annotation></semantics></math></strong>।</p>
+          <p>जब धातु की सतह का कोई इलेक्ट्रॉन <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>ν</mi></mrow><annotation encoding="application/x-tex">h\nu</annotation></semantics></math> ऊर्जा वाला एक फोटॉन अवशोषित करता है, तो इस ऊर्जा का उपयोग <strong>दो प्रकार से होता है</strong>।</p>
+          <ul class="styled-list">
+            <li><strong>(i)</strong> ऊर्जा का एक भाग इलेक्ट्रॉन को धातु की सतह के बंधन से मुक्त करने में लगता है। इस न्यूनतम ऊर्जा को <strong>कार्य फलन</strong> कहते हैं। इसका मान है <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><mi>h</mi><msub><mi>ν</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\phi_0 = h\nu_0</annotation></semantics></math></strong>।</li>
+            <li><strong>(ii)</strong> शेष ऊर्जा उत्सर्जित इलेक्ट्रॉन की गतिज ऊर्जा बनती है। यदि इलेक्ट्रॉन अधिकतम चाल <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> से निकलता है, तो यह उसकी <strong>अधिकतम गतिज ऊर्जा</strong> के बराबर होती है (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\frac{1}{2}mv^2</annotation></semantics></math>)।</li>
+          </ul>
+        </div>
+        <div class="photo-card">
+          <div class="photo-badge">भौतिकी का नोबेल पुरस्कार (1921)</div>
+          <div class="photo-frame portrait">
+            <img data-wiki="Albert_Einstein" alt="अल्बर्ट आइंस्टीन">
+            <div class="photo-placeholder"><i class="fas fa-user-graduate"></i><span>अल्बर्ट आइंस्टीन</span></div>
+          </div>
+          <div class="photo-caption">
+            <h4>अल्बर्ट आइंस्टीन</h4>
+            <span>प्रकाश-विद्युत समीकरण का प्रतिपादन किया</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXACT STEP-BY-STEP DERIVATION FROM SOURCE 54 -->
+      <div class="derivation-box">
+        <div class="derivation-step"><span>इलेक्ट्रॉन द्वारा अवशोषित कुल ऊर्जा</span> <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><msub><mi>ϕ</mi><mn>0</mn></msub><mo>+</mo><mi>K</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">E = \phi_0 + KE</annotation></semantics></math></strong></div>
+        <div class="derivation-step"><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>ν</mi></mrow><annotation encoding="application/x-tex">E = h\nu</annotation></semantics></math> और <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><mi>h</mi><msub><mi>ν</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\phi_0 = h\nu_0</annotation></semantics></math> रखने पर</span> <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mi>ν</mi><mo>=</mo><mi>h</mi><msub><mi>ν</mi><mn>0</mn></msub><mo>+</mo><mi>K</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">h\nu = h\nu_0 + KE</annotation></semantics></math></strong></div>
+        <div class="derivation-step"><span>अधिकतम गतिज ऊर्जा (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">KE</annotation></semantics></math>)</span> <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>E</mi><mo>=</mo><mi>h</mi><mi>ν</mi><mo>−</mo><mi>h</mi><msub><mi>ν</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">KE = h\nu - h\nu_0</annotation></semantics></math></strong></div>
+        <div class="derivation-step"><span><strong>आइंस्टीन का प्रकाश-विद्युत समीकरण</strong></span> <strong style="font-size:1.38rem;color:#b91c1c"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="true"><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ν</mi><mo>−</mo><msub><mi>ν</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\dfrac{1}{2}mv^2 = h(\nu - \nu_0)</annotation></semantics></math></strong></div>
+      </div>
+
+      <div class="note-box">
+        <div class="note-title">निरोधी विभव (Stopping Potential)</div>
+        <p style="margin:0"> <strong>निरोधी विभव</strong> ऐनोड का वह न्यूनतम ऋणात्मक विभव है जिस पर <strong>सर्वाधिक ऊर्जा वाले प्रकाश-इलेक्ट्रॉन भी</strong> ऐनोड तक नहीं पहुँच पाते और प्रकाश-विद्युत धारा शून्य हो जाती है।</p>
+      </div>
+
+      <!-- PHOTOREALISTIC ILLUSTRATION 3: 3D METAL CRYSTAL LATTICE PHOTOEMISSION + EXACT KE vs FREQUENCY GRAPH -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 1160 410" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1160" height="410" fill="url(#opticalBench)" rx="12"/>
+
+          <!-- LEFT STAGE: 3D METALLIC SURFACE LATTICE & PHOTON COLLISION (Faithful to Page 3 diagram) -->
+          <rect x="20" y="18" width="552" height="374" rx="14" fill="rgba(8,14,26,0.92)" stroke="#facc15" stroke-width="2"/>
+          <text x="296" y="48" text-anchor="middle" font-family="Caveat,cursive" font-size="25" fill="#fef08a" font-weight="700">धातु से प्रकाश-उत्सर्जन (hν = hν₀ + ½mv²)</text>
+
+          <!-- 3D Isometric Metal Block -->
+          <polygon points="44,242 92,216 544,216 496,242" fill="url(#brushedSteel)" stroke="#f8fafc" stroke-width="1.5"/>
+          <rect x="44" y="242" width="452" height="122" fill="url(#metalBlock3D)" stroke="#94a3b8" stroke-width="1.5"/>
+          <polygon points="496,242 544,216 544,338 496,364" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+          <!-- Glowing surface energy barrier plane -->
+          <line x1="44" y1="242" x2="496" y2="242" stroke="#38bdf8" stroke-width="4" filter="url(#neonGlow)"/>
+
+          <!-- 3D Metallic Cation Lattice Cores -->
+          <g filter="url(#dsSoft)">
+            <circle cx="96" cy="278" r="14" fill="url(#cationCore)"/><text x="96" y="283" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="176" cy="278" r="14" fill="url(#cationCore)"/><text x="176" y="283" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="256" cy="278" r="14" fill="url(#cationCore)"/><text x="256" y="283" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="336" cy="278" r="14" fill="url(#cationCore)"/><text x="336" y="283" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="416" cy="278" r="14" fill="url(#cationCore)"/><text x="416" y="283" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+
+            <circle cx="136" cy="326" r="14" fill="url(#cationCore)"/><text x="136" y="331" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="216" cy="326" r="14" fill="url(#cationCore)"/><text x="216" y="331" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="296" cy="326" r="14" fill="url(#cationCore)"/><text x="296" y="331" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="376" cy="326" r="14" fill="url(#cationCore)"/><text x="376" y="331" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="456" cy="326" r="14" fill="url(#cationCore)"/><text x="456" y="331" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+          </g>
+          <text x="270" y="356" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#e2e8f0" font-weight="700">धातु की सतह</text>
+
+          <!-- Incident Photon Wave Packet hν -->
+          <path d="M 88 94 Q 108 78 122 106 T 162 136 T 202 168 T 242 198 T 282 228" fill="none" stroke="#facc15" stroke-width="4.5" filter="url(#neonGlow)" marker-end="url(#arrGold)"/>
+          <circle cx="164" cy="134" r="15" fill="url(#photonSphere)" filter="url(#uvBloom)"/>
+          <rect x="44" y="64" width="128" height="32" rx="16" fill="rgba(180,83,9,0.92)" stroke="#fef08a"/>
+          <text x="108" y="86" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#fef08a" font-weight="700">फोटॉन hν</text>
+
+          <!-- Impact Flash & Work Function Barrier Jump -->
+          <circle cx="290" cy="236" r="24" fill="#fef08a" opacity="0.32" filter="url(#uvBloom)"/>
+          <path d="M 290 278 L 290 242" stroke="#f87171" stroke-width="4" marker-end="url(#arrRed)"/>
+          <rect x="136" y="190" width="124" height="32" rx="10" fill="rgba(153,27,27,0.94)" stroke="#fca5a5"/>
+          <text x="198" y="212" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#fee2e2" font-weight="700">कार्य फलन hν₀</text>
+
+          <!-- Ejected Photoelectron with Kinetic Energy 1/2 mv^2 -->
+          <path d="M 300 228 L 448 106" stroke="#38bdf8" stroke-width="4.5" marker-end="url(#arrCyan)" filter="url(#neonGlow)"/>
+          <circle cx="464" cy="94" r="15" fill="url(#electronSphere)" filter="url(#neonGlow)"/>
+          <text x="464" y="99" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#082f49" font-weight="700">e⁻</text>
+          <rect x="348" y="138" width="206" height="52" rx="12" fill="rgba(7,89,133,0.92)" stroke="#7dd3fc"/>
+          <text x="451" y="161" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#fff" font-weight="700">KE = ½mv²</text>
+          <text x="451" y="182" text-anchor="middle" font-family="Kalam,cursive" font-size="12.5" fill="#bae6fd">उत्सर्जित इलेक्ट्रॉन (चाल v)</text>
+
+          <!-- RIGHT STAGE: EXACT KE vs ν GRAPH FROM PAGE 3 -->
+          <rect x="594" y="18" width="546" height="374" rx="14" fill="rgba(8,14,26,0.92)" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="614" y="64" width="506" height="308" rx="8" fill="url(#scopeGrid)"/>
+          <text x="867" y="48" text-anchor="middle" font-family="Caveat,cursive" font-size="25" fill="#7dd3fc" font-weight="700">अधिकतम गतिज ऊर्जा और आवृत्ति का ग्राफ</text>
+
+          <!-- Axes -->
+          <line x1="696" y1="286" x2="1098" y2="286" stroke="#f8fafc" stroke-width="3" marker-end="url(#arrWhite)"/>
+          <line x1="696" y1="358" x2="696" y2="80" stroke="#f8fafc" stroke-width="3" marker-end="url(#arrWhite)"/>
+          <text x="1086" y="314" text-anchor="end" font-family="Caveat,cursive" font-size="26" fill="#e2e8f0" font-weight="700">ν (आवृत्ति) →</text>
+          <text x="652" y="176" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="#e2e8f0" font-weight="700" transform="rotate(-90 652 176)">KE →</text>
+
+          <!-- Dotted Extrapolation to -φ0 -->
+          <line x1="696" y1="348" x2="788" y2="286" stroke="#f87171" stroke-width="3" stroke-dasharray="6,5"/>
+          <circle cx="696" cy="348" r="5" fill="#f87171"/>
+          <text x="684" y="352" text-anchor="end" font-family="Caveat,cursive" font-size="22" fill="#fca5a5" font-weight="700">&minus;&phi;&#8320;</text>
+
+          <!-- Primary Solid Trace from ν0 -->
+          <line x1="788" y1="286" x2="1052" y2="104" stroke="#4ade80" stroke-width="5.5" filter="url(#neonGlow)"/>
+          <circle cx="788" cy="286" r="7.5" fill="#facc15" stroke="#fff" stroke-width="2"/>
+          <text x="788" y="316" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="#fef08a" font-weight="700">&nu;&#8320;</text>
+          <text x="788" y="336" text-anchor="middle" font-family="Kalam,cursive" font-size="11.5" fill="#cbd5e1">(देहली आवृत्ति)</text>
+
+          <!-- Exact Label Callout -->
+          <rect x="854" y="196" width="242" height="64" rx="12" fill="rgba(6,78,59,0.92)" stroke="#4ade80" stroke-width="2"/>
+          <text x="975" y="224" text-anchor="middle" font-family="Caveat,cursive" font-size="25" fill="#a7f3d0" font-weight="700">KE = h(ν − ν₀)</text>
+          <text x="975" y="247" text-anchor="middle" font-family="Kalam,cursive" font-size="12.5" fill="#d1fae5">ढाल = प्लांक नियतांक (h)</text>
+        </svg>
+        <div class="diagram-caption">धातु से इलेक्ट्रॉन उत्सर्जन और रैखिक संबंध <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>E</mi><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ν</mi><mo>−</mo><msub><mi>ν</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">KE = h(\nu - \nu_0)</annotation></semantics></math></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: PARTICLE NATURE OF LIGHT ==================== -->
+  <!--[span_5](start_span)[span_5](end_span) -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon amber"><i class="fas fa-star"></i></div>
+      <h2 class="section-title">4. प्रकाश की कण प्रकृति (प्लांक का क्वांटम सिद्धांत)</h2>
+    </div>
+    <div class="content-card">
+      <div class="split-photo-text">
+        <div class="photo-card">
+          <div class="photo-badge quantum">क्वांटम सिद्धांत के प्रतिपादक</div>
+          <div class="photo-frame portrait">
+            <img data-wiki="Max_Planck" alt="मैक्स प्लांक">
+            <div class="photo-placeholder"><i class="fas fa-atom"></i><span>मैक्स प्लांक</span></div>
+          </div>
+          <div class="photo-caption">
+            <h4>मैक्स प्लांक</h4>
+            <span>ऊर्जा क्वांटम की संकल्पना दी (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>ν</mi></mrow><annotation encoding="application/x-tex">E = h\nu</annotation></semantics></math>)</span>
+          </div>
+        </div>
+        <div>
+          <ul class="styled-list">
+            <li><strong>प्रकाश-विद्युत प्रभाव</strong> से पता चलता है कि <strong>प्रकाश कण की तरह व्यवहार करता है</strong>।</li>
+            <li>प्रकाश ऊर्जा के छोटे-छोटे पैकेटों के रूप में अवशोषित या उत्सर्जित होता है। इन्हें <strong>फोटॉन कहते हैं</strong>।</li>
+            <li>प्रत्येक फोटॉन की ऊर्जा</li>
+          </ul>
+          <div class="formula-box">
+            <p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>ν</mi><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mi>λ</mi></mfrac></mrow><annotation encoding="application/x-tex">E = h\nu = \frac{hc}{\lambda}</annotation></semantics></math></p>
+          </div>
+          <h3 class="subheading" style="margin-top:8px">फोटॉन के गुण</h3>
+          <ol class="styled-list">
+            <li>निर्वात में फोटॉन की चाल <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>≈</mo><mn>3</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> m/s</mtext></mrow></mrow><annotation encoding="application/x-tex">c \approx 3 \times 10^8\text{ m/s}</annotation></semantics></math> होती है।</li>
+            <li>फोटॉन का <strong>विराम द्रव्यमान शून्य होता है</strong>।</li>
+            <li><strong>फोटॉन का संवेग</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>E</mi><mi>/</mi><mi>c</mi><mo>=</mo><mfrac displaystyle="true"><mi>h</mi><mi>λ</mi></mfrac></mrow><annotation encoding="application/x-tex">p = E/c = \dfrac{h}{\lambda}</annotation></semantics></math>.</li>
+            <li><strong>समांगी माध्यम में सीधी रेखा में चलता है।</strong></li>
+            <li><strong>विद्युत रूप से उदासीन होता है।</strong></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- PHOTOREALISTIC ILLUSTRATION 4: 3D ELECTROMAGNETIC PHOTON QUANTUM PACKET -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 1160 270" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1160" height="270" fill="url(#opticalBench)" rx="12"/>
+          <text x="580" y="32" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="#fef08a" font-weight="700">निर्वात में प्रकाश की चाल (c ≈ 3 × 10⁸ m/s) से चलते फोटॉन का सांकेतिक चित्र</text>
+
+          <!-- Straight Propagation Laser Axis -->
+          <line x1="44" y1="122" x2="1116" y2="122" stroke="rgba(250,204,21,0.45)" stroke-width="2.5" class="anim-flow" marker-end="url(#arrGold)"/>
+
+          <!-- 3D Wave-Packet 1 -->
+          <g transform="translate(216, 122)" filter="url(#neonGlow)">
+            <ellipse cx="0" cy="0" rx="84" ry="38" fill="rgba(250,204,21,0.12)" stroke="#facc15" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <!-- E-field vertical luminous oscillation -->
+            <path d="M -72 0 Q -54 -36 -36 0 T 0 0 T 36 0 T 72 0" fill="none" stroke="#fef08a" stroke-width="4"/>
+            <!-- B-field orthogonal cyan oscillation -->
+            <path d="M -72 0 Q -54 18 -36 0 T 0 0 T 36 0 T 72 0" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.85"/>
+            <circle cx="0" cy="0" r="11" fill="url(#photonSphere)"/>
+            <text x="0" y="-48" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#fef08a" font-weight="700">फोटॉन ऊर्जा E = hν</text>
+          </g>
+
+          <!-- 3D Wave-Packet 2 (Central Hero Quantum) -->
+          <g transform="translate(580, 122)" filter="url(#neonGlow)">
+            <ellipse cx="0" cy="0" rx="98" ry="44" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M -84 0 Q -63 -42 -42 0 T 0 0 T 42 0 T 84 0" fill="none" stroke="#facc15" stroke-width="4.5"/>
+            <path d="M -84 0 Q -63 22 -42 0 T 0 0 T 42 0 T 84 0" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            <circle cx="0" cy="0" r="13" fill="url(#photonSphere)"/>
+            <text x="0" y="-52" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#bae6fd" font-weight="700">ऊर्जा क्वांटम E = hc / λ</text>
+          </g>
+
+          <!-- 3D Wave-Packet 3 -->
+          <g transform="translate(944, 122)" filter="url(#neonGlow)">
+            <ellipse cx="0" cy="0" rx="84" ry="38" fill="rgba(192,132,252,0.12)" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <path d="M -72 0 Q -54 -36 -36 0 T 0 0 T 36 0 T 72 0" fill="none" stroke="#e9d5ff" stroke-width="4"/>
+            <path d="M -72 0 Q -54 18 -36 0 T 0 0 T 36 0 T 72 0" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.85"/>
+            <circle cx="0" cy="0" r="11" fill="url(#photonSphere)"/>
+            <text x="0" y="-48" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#e9d5ff" font-weight="700">संवेग p = E/c = h/λ</text>
+          </g>
+
+          <!-- 5 Properties Instrumental Strip -->
+          <g transform="translate(26, 192)" filter="url(#dsSoft)" text-anchor="middle">
+            <rect x="0" y="0" width="210" height="58" rx="10" fill="rgba(15,23,42,0.92)" stroke="#facc15" stroke-width="1.8"/>
+            <text x="105" y="24" font-family="Caveat,cursive" font-size="20" fill="#fef08a" font-weight="700">1) निर्वात में चाल</text>
+            <text x="105" y="45" font-family="JetBrains Mono,monospace" font-size="13" fill="#fff">c ≈ 3 × 10⁸ m/s</text>
+
+            <rect x="224" y="0" width="210" height="58" rx="10" fill="rgba(15,23,42,0.92)" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="329" y="24" font-family="Caveat,cursive" font-size="20" fill="#7dd3fc" font-weight="700">2) विराम द्रव्यमान</text>
+            <text x="329" y="45" font-family="Kalam,cursive" font-size="13.5" fill="#fff">विराम द्रव्यमान शून्य</text>
+
+            <rect x="448" y="0" width="212" height="58" rx="10" fill="rgba(15,23,42,0.92)" stroke="#c084fc" stroke-width="1.8"/>
+            <text x="554" y="24" font-family="Caveat,cursive" font-size="20" fill="#e9d5ff" font-weight="700">3) संवेग</text>
+            <text x="554" y="45" font-family="JetBrains Mono,monospace" font-size="13.5" fill="#fff">p = E/c = h/λ</text>
+
+            <rect x="674" y="0" width="210" height="58" rx="10" fill="rgba(15,23,42,0.92)" stroke="#4ade80" stroke-width="1.8"/>
+            <text x="779" y="24" font-family="Caveat,cursive" font-size="20" fill="#86efac" font-weight="700">4) पथ</text>
+            <text x="779" y="45" font-family="Kalam,cursive" font-size="13.5" fill="#fff">समांगी माध्यम में सरल रेखा</text>
+
+            <rect x="898" y="0" width="210" height="58" rx="10" fill="rgba(15,23,42,0.92)" stroke="#fb923c" stroke-width="1.8"/>
+            <text x="1003" y="24" font-family="Caveat,cursive" font-size="20" fill="#fdba74" font-weight="700">5) आवेश</text>
+            <text x="1003" y="45" font-family="Kalam,cursive" font-size="13.5" fill="#fff">विद्युत रूप से उदासीन</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">प्लांक का क्वांटम सिद्धांत और फोटॉन के पाँच गुण</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: WAVE NATURE OF MATTER (DE-BROGLIE WAVELENGTH) ==================== -->
+  <!--[span_6](start_span)[span_6](end_span) -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon emerald"><i class="fas fa-wave-square"></i></div>
+      <h2 class="section-title">5. द्रव्य की तरंग प्रकृति (दे ब्रॉग्ली तरंगदैर्घ्य)</h2>
+    </div>
+    <div class="content-card">
+      <div class="split-text-photo">
+        <div>
+          <p> <strong>प्लांक के क्वांटम सिद्धांत</strong> के अनुसार फोटॉन की ऊर्जा</p>
+          <div class="derivation-box" style="margin:10px 0 14px">
+            <div class="derivation-step"><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>h</mi><mi>ν</mi><mo>=</mo><mfrac displaystyle="true"><mrow><mi>h</mi><mi>c</mi></mrow><mi>λ</mi></mfrac></mrow><annotation encoding="application/x-tex">E = h\nu = \dfrac{hc}{\lambda}</annotation></semantics></math></span> <span class="eq-tag">समी. (1)</span></div>
+            <div class="derivation-step"><span> <strong>आपेक्षिकता सिद्धांत</strong> के अनुसार फोटॉन की ऊर्जा <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mi>p</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">E = pc</annotation></semantics></math></span> <span class="eq-tag">समी. (2)</span></div>
+            <div class="derivation-step"><span>समीकरण (1) और (2) से फोटॉन के लिए <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>c</mi><mo>=</mo><mfrac displaystyle="true"><mrow><mi>h</mi><mi>c</mi></mrow><mi>λ</mi></mfrac><mspace width="0.278em"></mspace><mo>⇒</mo><mspace width="0.278em"></mspace><mi>λ</mi><mo>=</mo><mfrac displaystyle="true"><mi>h</mi><mi>p</mi></mfrac></mrow><annotation encoding="application/x-tex">pc = \dfrac{hc}{\lambda}\;\Longrightarrow\;\lambda = \dfrac{h}{p}</annotation></semantics></math></span> <span class="eq-tag"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>E</mi><mi>/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">p = E/c</annotation></semantics></math></span></div>
+            <div class="derivation-step"><span><strong>दे ब्रॉग्ली ने गतिमान पदार्थ कणों के लिए भी यही संबंध प्रस्तावित किया</strong> &nbsp; <strong style="font-size:1.38rem;color:#b91c1c"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac displaystyle="true"><mi>h</mi><mi>p</mi></mfrac></mrow><annotation encoding="application/x-tex">\lambda = \dfrac{h}{p}</annotation></semantics></math></strong></span> <span class="eq-tag">समी. (3)</span></div>
+          </div>
+
+          <p>यदि <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> द्रव्यमान का कण प्रकाश की चाल से बहुत कम चाल <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math> से चलता है, तो</p>
+          <div class="derivation-box" style="margin:10px 0 14px">
+            <div class="derivation-step"><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mfrac displaystyle="true"><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mfrac displaystyle="true"><mn>1</mn><mn>2</mn></mfrac><mfrac displaystyle="true"><mrow><msup><mi>m</mi><mn>2</mn></msup><msup><mi>v</mi><mn>2</mn></msup></mrow><mi>m</mi></mfrac></mrow><annotation encoding="application/x-tex">K = \dfrac{1}{2}mv^2 = \dfrac{1}{2}\dfrac{m^2v^2}{m}</annotation></semantics></math></span> <span class="eq-tag">गतिज ऊर्जा</span></div>
+            <div class="derivation-step"><span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>m</mi><mi>K</mi><mo>=</mo><msup><mi>p</mi><mn>2</mn></msup><mspace width="0.278em"></mspace><mo>⇒</mo><mspace width="0.278em"></mspace><mi>p</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mi>m</mi><mi>K</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">2mK = p^2 \;\Longrightarrow\; p = \sqrt{2mK}</annotation></semantics></math></span> <span class="eq-tag">संवेग</span></div>
+            <div class="derivation-step"><span>समीकरण (3) में <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mi>m</mi><mi>K</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">p = \sqrt{2mK}</annotation></semantics></math> रखने पर <strong style="font-size:1.38rem;color:#065f46"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac displaystyle="true"><mi>h</mi><msqrt><mrow><mn>2</mn><mi>m</mi><mi>K</mi></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\lambda = \dfrac{h}{\sqrt{2mK}}</annotation></semantics></math></strong></span> <span class="eq-tag">अंतिम संबंध</span></div>
+          </div>
+
+          <div class="note-box" style="margin-bottom:0">
+            <div class="note-title">प्रायोगिक पुष्टि</div>
+            <p style="margin:0"><strong>डेविसन–जर्मर प्रयोग</strong> में इलेक्ट्रॉनों का विवर्तन देखा गया। इसने <strong>द्रव्य की तरंग प्रकृति की पुष्टि की</strong>।</p>
+          </div>
+        </div>
+
+        <!-- REAL PORTRAITS & APPARATUS PHOTOGRAPHS -->
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="photo-card">
+            <div class="photo-badge quantum">नोबेल पुरस्कार (1929)</div>
+            <div class="photo-frame">
+              <img data-wiki="Louis_de_Broglie" alt="लुई दे ब्रॉग्ली">
+              <div class="photo-placeholder"><i class="fas fa-wave-square"></i><span>लुई दे ब्रॉग्ली</span></div>
+            </div>
+            <div class="photo-caption">
+              <h4>लुई दे ब्रॉग्ली</h4>
+              <span>द्रव्य तरंगों की परिकल्पना दी (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>h</mi><mi>/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">\lambda = h/p</annotation></semantics></math>)</span>
+            </div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-badge cyan">इलेक्ट्रॉन विवर्तन प्रयोग</div>
+            <div class="photo-frame">
+              <img data-wiki="Davisson–Germer_experiment" data-wiki-alt="Clinton_Davisson" alt="डेविसन–जर्मर प्रयोग">
+              <div class="photo-placeholder"><i class="fas fa-microscope"></i><span>डेविसन–जर्मर प्रयोग</span></div>
+            </div>
+            <div class="photo-caption">
+              <h4>डेविसन–जर्मर प्रयोग</h4>
+              <span>इलेक्ट्रॉनों की तरंग प्रकृति की पुष्टि</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHOTOREALISTIC ILLUSTRATION 5: DE BROGLIE WAVE + 3D DAVISSON-GERMER VACUUM CHAMBER -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 1160 410" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1160" height="410" fill="url(#opticalBench)" rx="12"/>
+
+          <!-- LEFT PANEL: DE-BROGLIE MATTER WAVE PACKET -->
+          <rect x="20" y="18" width="522" height="374" rx="14" fill="rgba(8,14,26,0.92)" stroke="#4ade80" stroke-width="2"/>
+          <text x="281" y="48" text-anchor="middle" font-family="Caveat,cursive" font-size="25" fill="#86efac" font-weight="700">गतिमान कण (m, v) से संबद्ध दे ब्रॉग्ली तरंग</text>
+
+          <!-- Propagating Quantum Wave Packet -->
+          <line x1="46" y1="168" x2="516" y2="168" stroke="rgba(148,163,184,0.35)" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <path d="M 52 168 C 110 92, 452 92, 510 168 C 452 244, 110 244, 52 168 Z" fill="rgba(16,185,129,0.13)" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5,4"/>
+          <path d="M 56 168 Q 76 134 96 168 T 136 168 T 176 168 T 216 168 T 256 168 T 296 168 T 336 168 T 376 168 T 416 168 T 456 168 T 496 168" fill="none" stroke="#4ade80" stroke-width="4" filter="url(#neonGlow)"/>
+
+          <!-- Moving 3D Particle Sphere -->
+          <circle cx="281" cy="168" r="19" fill="url(#electronSphere)" stroke="#fff" stroke-width="2" filter="url(#neonGlow)"/>
+          <text x="281" y="173" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#082f49" font-weight="700">m</text>
+          <path d="M 306 168 L 382 168" stroke="#facc15" stroke-width="4" marker-end="url(#arrGold)"/>
+          <text x="346" y="156" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#fef08a" font-weight="700">वेग v</text>
+
+          <!-- Wavelength Calliper -->
+          <line x1="156" y1="96" x2="236" y2="96" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="156" y1="88" x2="156" y2="104" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="236" y1="88" x2="236" y2="104" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="196" y="86" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#7dd3fc" font-weight="700">λ = h/p</text>
+
+          <!-- Synthesis Cards -->
+          <rect x="40" y="264" width="224" height="106" rx="12" fill="rgba(15,23,42,0.9)" stroke="#38bdf8"/>
+          <text x="152" y="290" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#7dd3fc" font-weight="700">प्लांक और आइंस्टीन</text>
+          <text x="152" y="316" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12.5" fill="#e2e8f0">pc = hc/λ</text>
+          <text x="152" y="346" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#fef08a" font-weight="700">⇒ λ = h/p</text>
+
+          <rect x="280" y="264" width="242" height="106" rx="12" fill="rgba(6,78,59,0.75)" stroke="#4ade80"/>
+          <text x="401" y="290" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#a7f3d0" font-weight="700">गतिज ऊर्जा के पदों में</text>
+          <text x="401" y="316" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12.5" fill="#ecfdf5">p = √(2mK)</text>
+          <text x="401" y="346" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#fef08a" font-weight="700">⇒ λ = h/√(2mK)</text>
+
+          <!-- RIGHT PANEL: PHOTOREALISTIC DAVISSON-GERMER VACUUM CHAMBER -->
+          <rect x="564" y="18" width="576" height="374" rx="14" fill="rgba(8,14,26,0.92)" stroke="#c084fc" stroke-width="2"/>
+          <text x="852" y="48" text-anchor="middle" font-family="Caveat,cursive" font-size="25" fill="#e9d5ff" font-weight="700">डेविसन–जर्मर प्रयोग का निर्वात कक्ष</text>
+
+          <!-- Vacuum Bell Chamber Ring -->
+          <circle cx="852" cy="214" r="144" fill="rgba(15,23,42,0.55)" stroke="url(#brassMetal)" stroke-width="4"/>
+          <circle cx="852" cy="214" r="134" fill="none" stroke="rgba(254,240,138,0.45)" stroke-width="1.5" stroke-dasharray="4,6"/>
+          <text x="1032" y="140" font-family="Kalam,cursive" font-size="12" fill="#fde68a">पीतल का वृत्तीय पैमाना</text>
+
+          <!-- Electron Gun Barrel (Left) -->
+          <g transform="translate(612, 108) rotate(36 60 28)" filter="url(#ds)">
+            <rect x="0" y="6" width="108" height="44" rx="8" fill="url(#anodizedDark)" stroke="#94a3b8" stroke-width="2"/>
+            <!-- Glowing Tungsten Filament -->
+            <circle cx="24" cy="28" r="15" fill="url(#filamentHeat)"/>
+            <path d="M 16 20 Q 28 28 16 36" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+            <!-- Collimating Anode Slits -->
+            <rect x="78" y="6" width="8" height="15" fill="url(#brassMetal)"/>
+            <rect x="78" y="35" width="8" height="15" fill="url(#brassMetal)"/>
+          </g>
+          <text x="646" y="88" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#7dd3fc" font-weight="700">इलेक्ट्रॉन गन</text>
+
+          <!-- Accelerated Electron Beam -->
+          <path d="M 718 144 L 836 226" stroke="#38bdf8" stroke-width="5" class="anim-flow" marker-end="url(#arrCyan)" filter="url(#neonGlow)"/>
+          <text x="738" y="216" font-family="Kalam,cursive" font-size="12.5" fill="#bae6fd" font-weight="700">इलेक्ट्रॉन पुंज</text>
+
+          <!-- Faceted Metallic Nickel (Ni) Crystal Target -->
+          <g transform="translate(822, 226)" filter="url(#ds)">
+            <polygon points="0,12 60,12 52,44 8,44" fill="url(#brushedSteel)" stroke="#ffffff" stroke-width="2"/>
+            <!-- Atomic crystal planes inside Ni target -->
+            <line x1="12" y1="22" x2="48" y2="22" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <line x1="14" y1="32" x2="46" y2="32" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <text x="30" y="66" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#fef08a" font-weight="700">निकेल क्रिस्टल</text>
+          </g>
+
+          <!-- Diffracted Electron Wave Fronts -->
+          <g stroke="#c084fc" stroke-width="2" fill="none" opacity="0.7">
+            <path d="M 862 204 A 24 24 0 0 1 888 220"/>
+            <path d="M 874 186 A 42 42 0 0 1 910 212"/>
+            <path d="M 888 168 A 60 60 0 0 1 932 202"/>
+          </g>
+          <path d="M 862 226 L 948 140" stroke="#d8b4fe" stroke-width="5" class="anim-flow" marker-end="url(#arrPurple)" filter="url(#neonGlow)"/>
+
+          <!-- Movable Faraday Cylinder Detector -->
+          <g transform="translate(944, 100) rotate(45 28 18)" filter="url(#ds)">
+            <rect x="0" y="0" width="56" height="36" rx="7" fill="url(#polishedCopper)" stroke="#ffedd5" stroke-width="2"/>
+            <rect x="44" y="8" width="16" height="20" rx="3" fill="url(#brushedSteel)"/>
+          </g>
+          <text x="1038" y="96" text-anchor="middle" font-family="Caveat,cursive" font-size="20" fill="#f3e8ff" font-weight="700">चल संसूचक</text>
+          <text x="1038" y="114" text-anchor="middle" font-family="Kalam,cursive" font-size="11.5" fill="#cbd5e1">(फैराडे बेलन)</text>
+
+          <!-- Scattering Angle θ -->
+          <path d="M 824 202 A 34 34 0 0 1 880 202" fill="none" stroke="#facc15" stroke-width="2.5"/>
+          <text x="852" y="190" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#fef08a" font-weight="700">&theta;</text>
+
+          <!-- Verification Footer Pill -->
+          <rect x="606" y="342" width="492" height="36" rx="18" fill="rgba(76,29,149,0.78)" stroke="#c084fc"/>
+          <text x="852" y="366" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#f3e8ff" font-weight="700">विवर्तन शिखर इलेक्ट्रॉनों की तरंग प्रकृति की पुष्टि करता है</text>
+        </svg>
+        <div class="diagram-caption">दे ब्रॉग्ली की द्रव्य तरंग और डेविसन–जर्मर का इलेक्ट्रॉन विवर्तन प्रयोग</div>
+      </div>
+
+      <!-- EXACT BOTTOM FORMULA REVISION STRIP FROM SOURCE 55 -->
+      <h3 class="subheading">प्रमुख सूत्र</h3>
+      <div class="formula-cheat-grid">
+        <div class="cheat-pill"><span>कार्य फलन और आवृत्ति</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><mi>h</mi><msub><mi>ν</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\phi_0 = h\nu_0</annotation></semantics></math></div>
+        <div class="cheat-pill"><span>कार्य फलन और तरंगदैर्घ्य</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mn>0</mn></msub><mo>=</mo><mfrac displaystyle="true"><mrow><mi>h</mi><mi>c</mi></mrow><msub><mi>λ</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\phi_0 = \dfrac{hc}{\lambda_0}</annotation></semantics></math></div>
+        <div class="cheat-pill"><span>देहली तरंगदैर्घ्य</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo>=</mo><mfrac displaystyle="true"><mi>c</mi><msub><mi>ν</mi><mn>0</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">\lambda_0 = \dfrac{c}{\nu_0}</annotation></semantics></math></div>
+        <div class="cheat-pill"><span>फोटॉन का संवेग</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>E</mi><mi>/</mi><mi>c</mi><mo>=</mo><mfrac displaystyle="true"><mi>h</mi><mi>λ</mi></mfrac></mrow><annotation encoding="application/x-tex">p = E/c = \dfrac{h}{\lambda}</annotation></semantics></math></div>
+        <div class="cheat-pill"><span>ऊर्जा संरक्षण</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><msub><mi>ϕ</mi><mn>0</mn></msub><mo>+</mo><mi>K</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">E = \phi_0 + KE</annotation></semantics></math></div>
+        <div class="cheat-pill"><span>आइंस्टीन का समीकरण</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac displaystyle="true"><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>ν</mi><mo>−</mo><msub><mi>ν</mi><mn>0</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\dfrac{1}{2}mv^2 = h(\nu - \nu_0)</annotation></semantics></math></div>
+        <div class="cheat-pill"><span>दे ब्रॉग्ली संबंध और संवेग</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac displaystyle="true"><mi>h</mi><mi>p</mi></mfrac></mrow><annotation encoding="application/x-tex">\lambda = \dfrac{h}{p}</annotation></semantics></math></div>
+        <div class="cheat-pill"><span>दे ब्रॉग्ली संबंध और गतिज ऊर्जा</span><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac displaystyle="true"><mi>h</mi><msqrt><mrow><mn>2</mn><mi>m</mi><mi>K</mi></mrow></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\lambda = \dfrac{h}{\sqrt{2mK}}</annotation></semantics></math></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>प्रकाश-विद्युत प्रभाव एवं द्रव्य तरंगें • सचित्र प्रयोगशाला नोट्स</p>
+  </footer>
+</div>
+
+<div class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></div>
+
+<script>
+// Back to top button
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.pageYOffset > 350) backToTop.classList.add('show');
+  else backToTop.classList.remove('show');
+});
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Smooth scroll reveal
+const sections = document.querySelectorAll('.content-section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animation = 'fadeInUp 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) forwards';
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+sections.forEach(s => observer.observe(s));
+
+// High-Resolution Real Photograph Loader via CORS-enabled Wikipedia MediaWiki API
+async function fetchWikiPhotos(titles) {
+  const uniqueTitles = [...new Set(titles.filter(Boolean))];
+  if (!uniqueTitles.length) return {};
+  const url = `https://en.wikipedia.org/w/api.php?action=query&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=1000&format=json&origin=*&titles=${encodeURIComponent(uniqueTitles.join('|'))}`;
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    const normMap = {};
+    (data.query?.normalized || []).forEach(n => { normMap[n.from] = n.to; });
+    const redirMap = {};
+    (data.query?.redirects || []).forEach(r => { redirMap[r.from] = r.to; });
+    const thumbByTitle = {};
+    Object.values(data.query?.pages || {}).forEach(p => {
+      if (p.thumbnail?.source) thumbByTitle[p.title] = p.thumbnail.source;
+    });
+    const resolved = {};
+    uniqueTitles.forEach(orig => {
+      let cur = normMap[orig] || orig;
+      let guard = 0;
+      while (redirMap[cur] && guard < 5) {
+        cur = redirMap[cur];
+        guard++;
+      }
+      if (thumbByTitle[cur]) resolved[orig] = thumbByTitle[cur];
+    });
+    return resolved;
+  } catch (e) {
+    return {};
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const imgs = Array.from(document.querySelectorAll('img[data-wiki]'));
+  const primaryTitles = imgs.map(img => img.dataset.wiki);
+  const altTitles = imgs.map(img => img.dataset.wikiAlt).filter(Boolean);
+  const map = await fetchWikiPhotos([...primaryTitles, ...altTitles]);
+
+  imgs.forEach(img => {
+    const src = map[img.dataset.wiki] || (img.dataset.wikiAlt ? map[img.dataset.wikiAlt] : null);
+    if (src) {
+      img.onload = () => img.classList.add('loaded');
+      img.src = src;
+    }
+  });
+});
+</script>
+</body>
+</html>
