@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Fixed desktop viewport so mobile view matches wide desktop layout identically -->
+<meta name="viewport" content="width=1380">
+<title>Photoelectric Effect &amp; Matter Waves — Photorealistic Lab-Grade Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root {
+  --primary: #10375c;
+  --secondary: #4c1d7a;
+  --accent: #b91c1c;
+  --cyan: #0369a1;
+  --emerald: #065f46;
+  --amber: #b45309;
+  --ink: #0f2238;
+  --paper: #fbf9f2;
+  --paper-warm: #f4efe1;
+  --rule: rgba(59, 114, 173, 0.22);
+  --margin-red: rgba(190, 45, 45, 0.28);
+  --shadow-desk: 0 34px 90px rgba(0, 0, 0, 0.78);
+  --shadow-card: 0 10px 26px rgba(15, 34, 56, 0.09);
+  --shadow-hover: 0 22px 46px rgba(15, 34, 56, 0.18);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+/* REALISTIC DARK OPTICAL LAB BENCH BACKGROUND */
+body {
+  font-family: 'Kalam', cursive;
+  background-color: #0b0f17;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.20) 0%, transparent 44%),
+    radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.15) 0%, transparent 48%),
+    radial-gradient(rgba(148, 163, 184, 0.14) 1.2px, transparent 1.2px),
+    linear-gradient(155deg, #070a11 0%, #111827 52%, #090d16 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 100% 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 24px 56px;
+  overflow-x: hidden;
+  font-size: 16.5px;
+  line-height: 1.66;
+  color: var(--ink);
+}
+
+/* FINE PAPER & OPTICAL GRAIN OVERLAY */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* REALISTIC BOUND NOTEBOOK SHEET */
+.container {
+  width: 1320px;
+  min-width: 1320px;
+  margin: 0 auto;
+  padding: 46px 58px 60px 84px;
+  position: relative;
+  z-index: 10;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, rgba(120, 95, 60, 0.10) 0px, transparent 22px),
+    linear-gradient(90deg, transparent 0, transparent 62px, var(--margin-red) 62px, var(--margin-red) 64px, transparent 64px, transparent 68px, var(--margin-red) 68px, var(--margin-red) 69.5px, transparent 69.5px),
+    repeating-linear-gradient(0deg, transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px),
+    radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.7), transparent 60%);
+  background-size: 100% 100%, 100% 100%, 100% 32px, 100% 100%;
+  border-radius: 14px;
+  box-shadow:
+    var(--shadow-desk),
+    0 2px 0 #e7dfd0,
+    0 5px 0 #d6ccb8,
+    0 8px 0 #c6b9a2,
+    inset 0 0 95px rgba(175, 148, 105, 0.14),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.9);
+  border: 1px solid #e4dac5;
+}
+
+/* PUNCHED BINDER HOLES ALONG LEFT EDGE */
+.container::before {
+  content: "";
+  position: absolute;
+  top: 70px;
+  bottom: 70px;
+  left: 20px;
+  width: 24px;
+  background-image: radial-gradient(circle, #182030 7.5px, #cbd5e1 8.5px, rgba(0,0,0,0.22) 9.5px, transparent 10.5px);
+  background-size: 24px 128px;
+  background-repeat: repeat-y;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 10px 20px 30px;
+  margin-bottom: 34px;
+  position: relative;
+  border-bottom: 4px double var(--primary);
+}
+.header-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.chapter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #0f3a60, #4c1d7a);
+  padding: 4px 22px;
+  border-radius: 30px;
+  letter-spacing: 0.8px;
+  box-shadow: 0 6px 18px rgba(76, 29, 122, 0.30);
+}
+.date-stamp {
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #991b1b;
+  padding: 3px 16px;
+  border: 2px solid rgba(185, 28, 28, 0.45);
+  border-radius: 8px;
+  background: rgba(254, 242, 242, 0.7);
+  transform: rotate(-1.5deg);
+}
+header h1 {
+  font-family: 'Caveat', cursive;
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 1px;
+  line-height: 1.05;
+  text-shadow: 2px 2px 0 rgba(16, 55, 92, 0.12);
+}
+header .subtitle {
+  font-family: 'Caveat', cursive;
+  font-size: 1.48rem;
+  color: var(--secondary);
+  margin-top: 10px;
+  display: inline-block;
+  padding: 3px 26px;
+  border: 2px dashed rgba(76, 29, 122, 0.42);
+  border-radius: 30px;
+  background: rgba(76, 29, 122, 0.05);
+}
+
+/* REAL PHOTOGRAPH GALLERY CARDS */
+.hero-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 24px;
+}
+.photo-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b1120;
+  border: 4px solid #fff;
+  box-shadow:
+    0 16px 36px rgba(15, 23, 42, 0.25),
+    0 0 0 1px rgba(16, 55, 92, 0.20);
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.38s ease;
+}
+.photo-card:hover {
+  transform: translateY(-6px) scale(1.014);
+  box-shadow:
+    0 26px 52px rgba(15, 23, 42, 0.34),
+    0 0 0 2px #0284c7;
+}
+.photo-frame {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  background: radial-gradient(circle at 35% 25%, #1e293b 0%, #090e1a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.photo-frame.portrait { height: 300px; }
+.photo-frame.hero { height: 225px; }
+/* Subtle glass reflection sheen over real photo */
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(130deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.0) 36%, rgba(0,0,0,0.22) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  opacity: 0;
+  filter: contrast(1.05) saturate(1.06);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.photo-frame img.loaded { opacity: 1; }
+.photo-card:hover .photo-frame img.loaded { transform: scale(1.06); }
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #cbd5e1;
+  font-family: 'Caveat', cursive;
+  font-size: 1.32rem;
+  padding: 16px;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+.photo-frame img.loaded + .photo-placeholder { opacity: 0; }
+.photo-placeholder i { font-size: 2.2rem; color: #38bdf8; }
+.photo-badge {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  background: rgba(9, 14, 26, 0.86);
+  backdrop-filter: blur(8px);
+  color: #fef08a;
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 2px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(254, 240, 138, 0.50);
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+.photo-badge.quantum { background: rgba(76, 29, 149, 0.90); color: #f3e8ff; border-color: #d8b4fe; }
+.photo-badge.cyan { background: rgba(7, 89, 133, 0.90); color: #e0f2fe; border-color: #7dd3fc; }
+.photo-caption {
+  padding: 10px 15px 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f6f8fb 100%);
+  text-align: center;
+  border-top: 2px solid rgba(16, 55, 92, 0.12);
+}
+.photo-caption h4 {
+  font-family: 'Caveat', cursive;
+  font-size: 1.52rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.photo-caption span {
+  display: block;
+  font-family: 'Kalam', cursive;
+  font-size: 0.90rem;
+  color: #475569;
+  margin-top: 2px;
+}
+
+/* SECTIONS */
+.content-section {
+  margin: 44px 0;
+  opacity: 0;
+  transform: translateY(22px);
+  animation: fadeInUp 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2.5px dashed rgba(16, 55, 92, 0.34);
+  gap: 16px;
+}
+.section-icon {
+  background: linear-gradient(135deg, #10375c, #4c1d7a);
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.45rem;
+  box-shadow: 0 8px 18px rgba(16, 55, 92, 0.30);
+  transform: rotate(-3deg);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+.section-icon.cyan { background: linear-gradient(135deg, #0284c7, #0c4a6e); }
+.section-icon.amber { background: linear-gradient(135deg, #d97706, #92400e); }
+.section-icon.emerald { background: linear-gradient(135deg, #059669, #064e3b); }
+.section-icon:hover { transform: rotate(4deg) scale(1.08); }
+.section-title {
+  font-family: 'Caveat', cursive;
+  font-size: 2.45rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(185, 28, 28, 0.38);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* CARDS & LAYOUTS */
+.content-card {
+  background: rgba(255, 254, 250, 0.92);
+  border-radius: 14px;
+  padding: 26px 34px;
+  margin-bottom: 24px;
+  position: relative;
+  border: 1.5px solid rgba(16, 55, 92, 0.16);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.content-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 16px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 18px 0; }
+.split-text-photo { display: grid; grid-template-columns: 1.55fr 1fr; gap: 28px; align-items: center; }
+.split-photo-text { display: grid; grid-template-columns: 1fr 1.55fr; gap: 28px; align-items: center; }
+
+.mini-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9fc 100%);
+  border: 1.5px solid rgba(16, 55, 92, 0.18);
+  border-top: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 18px 22px;
+  box-shadow: 0 6px 18px rgba(15, 34, 56, 0.07);
+}
+.mini-card.cyan { border-top-color: #0284c7; }
+.mini-card.purple { border-top-color: var(--secondary); }
+.mini-card.amber { border-top-color: var(--amber); }
+
+.subheading {
+  font-family: 'Caveat', cursive;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 16px 0 10px;
+  display: inline-block;
+  border-bottom: 2px dotted var(--accent);
+}
+
+p { font-size: 1.1rem; color: #1b2e43; margin-bottom: 10px; }
+strong {
+  color: #091829;
+  font-weight: 700;
+  background: linear-gradient(180deg, transparent 58%, rgba(254, 240, 138, 0.72) 58%);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+ul.styled-list, ol.styled-list { list-style: none; padding-left: 12px; margin: 10px 0; }
+ul.styled-list li, ol.styled-list li {
+  position: relative;
+  padding: 6px 0 6px 32px;
+  font-size: 1.09rem;
+  color: #16293d;
+}
+ul.styled-list li::before {
+  content: "\f0a4";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 8px;
+  color: var(--accent);
+  font-size: 0.92rem;
+}
+ol.styled-list { counter-reset: item; }
+ol.styled-list li::before {
+  counter-increment: item;
+  content: counter(item) ")";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+/* EQUATION, DERIVATION & HIGHLIGHT BOXES */
+.formula-box {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef08a 100%);
+  border-left: 6px solid #ca8a04;
+  padding: 15px 24px;
+  margin: 16px 0;
+  border-radius: 6px 14px 14px 6px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(180, 140, 20, 0.16);
+}
+.formula-box p { font-family: 'Caveat', cursive; font-size: 1.65rem; color: var(--ink); margin: 3px 0; }
+.formula-box p:first-child { font-size: 1.85rem; font-weight: 700; color: var(--accent); }
+
+.derivation-box {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-left: 6px solid #0284c7;
+  padding: 18px 26px;
+  margin: 16px 0;
+  border-radius: 6px 14px 14px 6px;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12);
+}
+.derivation-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(3, 105, 161, 0.25);
+  font-size: 1.13rem;
+}
+.derivation-step:last-child { border-bottom: none; }
+.eq-tag {
+  font-family: 'Caveat', cursive;
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: #0369a1;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(2, 132, 199, 0.30);
+  white-space: nowrap;
+}
+
+.note-box {
+  background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+  border-left: 6px solid var(--secondary);
+  padding: 16px 24px;
+  margin: 18px 0;
+  border-radius: 6px 14px 14px 6px;
+  box-shadow: 0 8px 20px rgba(76, 29, 122, 0.12);
+}
+.note-box .note-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: 4px;
+}
+
+/* FORMULA SUMMARY CHIPS (EXACT PAGE 4 BOTTOM STRIP) */
+.formula-cheat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+.cheat-pill {
+  background: linear-gradient(145deg, #0b1222 0%, #17233a 100%);
+  color: #fef08a;
+  border: 2px solid rgba(56, 189, 248, 0.65);
+  border-radius: 12px;
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 1.2rem;
+  box-shadow: 0 10px 22px rgba(11, 18, 34, 0.28), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+.cheat-pill span {
+  display: block;
+  font-family: 'Caveat', cursive;
+  font-size: 1.18rem;
+  color: #7dd3fc;
+  margin-bottom: 4px;
+}
+
+/* ULTRA-REALISTIC INSTRUMENT / LAB BENCH DIAGRAM STAGE */
+.diagram-box {
+  background: linear-gradient(180deg, #080d18 0%, #0f172a 100%);
+  border-radius: 18px;
+  padding: 18px;
+  margin: 22px 0;
+  border: 3px solid #334155;
+  box-shadow:
+    0 22px 50px rgba(2, 6, 23, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 40px rgba(0, 0, 0, 0.55);
+  text-align: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  overflow: hidden;
+  position: relative;
+}
+.diagram-box:hover {
+  transform: scale(1.006);
+  box-shadow: 0 26px 58px rgba(2, 6, 23, 0.58), 0 0 0 1px rgba(56, 189, 248, 0.45);
+}
+.diagram-box svg { width: 100%; height: auto; display: block; margin: 0 auto; overflow: visible; }
+.diagram-caption {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e0f2fe;
+  margin-top: 12px;
+  display: inline-block;
+  padding: 4px 22px;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 24px;
+}
+
+/* REALISTIC PHYSICS SVG ANIMATIONS */
+@keyframes flowDash {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+@keyframes electronDrift {
+  0% { transform: translateX(0px); opacity: 0.15; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(260px); opacity: 0.1; }
+}
+.anim-flow { stroke-dasharray: 10 6; animation: flowDash 1.4s linear infinite; }
+.anim-uv { animation: pulseGlow 2.4s ease-in-out infinite; }
+.anim-e1 { animation: electronDrift 2.6s linear infinite; }
+.anim-e2 { animation: electronDrift 2.6s linear infinite 0.85s; }
+.anim-e3 { animation: electronDrift 2.6s linear infinite 1.7s; }
+
+/* BACK TO TOP */
+.back-to-top {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 200;
+}
+.back-to-top.show { opacity: 1; visibility: visible; }
+.back-to-top:hover { transform: translateY(-4px) scale(1.08); }
+
+footer {
+  text-align: center;
+  padding: 24px;
+  margin-top: 42px;
+  border-top: 2px dashed rgba(16, 55, 92, 0.32);
+  font-family: 'Caveat', cursive;
+  font-size: 1.48rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #0b0f17; }
+::-webkit-scrollbar-thumb { background: #4c1d7a; border-radius: 6px; border: 3px solid #0b0f17; }
+::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+</style>
+</head>
+<body>
+
+<!-- GLOBAL PHOTOREALISTIC SVG SHADERS, GRADIENTS & FILTERS -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden">
+  <defs>
+    <!-- Soft & Crisp Shadows -->
+    <filter id="ds" x="-20%" y="-20%" width="145%" height="145%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="dsSoft" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.38"/>
+    </filter>
+    <filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="b1"/>
+      <feGaussianBlur stdDeviation="1.5" result="b2"/>
+      <feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="uvBloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Optical Breadboard Hole Grid -->
+    <pattern id="opticalBench" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect width="32" height="32" fill="#0b111f"/>
+      <circle cx="16" cy="16" r="2.2" fill="#1e293b" stroke="#020617" stroke-width="0.8"/>
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1"/>
+    </pattern>
+    <!-- Oscilloscope Millimeter Graticule -->
+    <pattern id="scopeGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(56,189,248,0.13)" stroke-width="0.9"/>
+    </pattern>
+
+    <!-- Photorealistic Materials -->
+    <linearGradient id="borosilicateGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.42"/>
+      <stop offset="12%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="28%" stop-color="#38bdf8" stop-opacity="0.06"/>
+      <stop offset="68%" stop-color="#0284c7" stop-opacity="0.09"/>
+      <stop offset="90%" stop-color="#7dd3fc" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f0f9ff" stop-opacity="0.44"/>
+    </linearGradient>
+    <linearGradient id="brushedSteel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="25%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="78%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="anodizedDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="20%" stop-color="#1e293b"/>
+      <stop offset="85%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="polishedCopper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="28%" stop-color="#fb923c"/>
+      <stop offset="62%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+    <linearGradient id="brassMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="40%" stop-color="#eab308"/>
+      <stop offset="80%" stop-color="#a16207"/>
+      <stop offset="100%" stop-color="#713f12"/>
+    </linearGradient>
+    <linearGradient id="uvConeGrad" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.82"/>
+      <stop offset="45%" stop-color="#a855f7" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="metalBlock3D" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="14%" stop-color="#64748b"/>
+      <stop offset="60%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <radialGradient id="electronSphere" cx="32%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="32%" stop-color="#7dd3fc"/>
+      <stop offset="70%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+    <radialGradient id="photonSphere" cx="32%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#fef08a"/>
+      <stop offset="72%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+    <radialGradient id="cationCore" cx="32%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#fca5a5"/>
+      <stop offset="50%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </radialGradient>
+    <radialGradient id="dialGlass" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="78%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </radialGradient>
+    <radialGradient id="filamentHeat" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#fde047"/>
+      <stop offset="75%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Markers -->
+    <marker id="arrCyan" markerWidth="10" markerHeight="7" refX="8.5" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#38bdf8"/></marker>
+    <marker id="arrGold" markerWidth="10" markerHeight="7" refX="8.5" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#facc15"/></marker>
+    <marker id="arrPurple" markerWidth="10" markerHeight="7" refX="8.5" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#d8b4fe"/></marker>
+    <marker id="arrGreen" markerWidth="10" markerHeight="7" refX="8.5" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#4ade80"/></marker>
+    <marker id="arrRed" markerWidth="10" markerHeight="7" refX="8.5" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#f87171"/></marker>
+    <marker id="arrWhite" markerWidth="10" markerHeight="7" refX="8.5" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#f8fafc"/></marker>
+  </defs>
+</svg>
+
+<div class="container">
+  <!--[span_0](start_span)[span_0](end_span) -->
+  <header>
+    <div class="header-meta">
+      <div class="chapter-badge"><i class="fas fa-atom"></i> MODERN PHYSICS &bull; COMPLETE HANDWRITTEN NOTES</div>
+      <div class="date-stamp">20 Nov</div>
+    </div>
+    <h1>Photoelectric Effect &amp; Matter Waves</h1>
+    <div class="subtitle">Ultra-Realistic Lab-Grade &amp; Real-Photo Illustrated Edition</div>
+
+    <!-- REAL LABORATORY & QUANTUM PHYSICS PHOTOGRAPHS -->
+    <div class="hero-photo-grid">
+      <div class="photo-card">
+        <div class="photo-badge cyan">Real Photoelectric Cell</div>
+        <div class="photo-frame hero">
+          <img data-wiki="Phototube" data-wiki-alt="Vacuum_tube" alt="Real Vacuum Phototube">
+          <div class="photo-placeholder"><i class="fas fa-lightbulb"></i><span>Vacuum Phototube</span></div>
+        </div>
+        <div class="photo-caption">
+          <h4>Evacuated Quartz Phototube</h4>
+          <span>Real metal emitter plate &amp; collector anode inside glass envelope</span>
+        </div>
+      </div>
+      <div class="photo-card">
+        <div class="photo-badge">Real UV Photoemission Tube</div>
+        <div class="photo-frame hero">
+          <img data-wiki="Photomultiplier_tube" data-wiki-alt="Photoelectric_effect" alt="Real Photomultiplier Tube">
+          <div class="photo-placeholder"><i class="fas fa-bolt"></i><span>Photomultiplier Tube</span></div>
+        </div>
+        <div class="photo-caption">
+          <h4>Photomultiplier &amp; Photocathode</h4>
+          <span>Real high-sensitivity detector using the photoelectric effect</span>
+        </div>
+      </div>
+      <div class="photo-card">
+        <div class="photo-badge quantum">Real Matter-Wave Proof</div>
+        <div class="photo-frame hero">
+          <img data-wiki="Electron_diffraction" data-wiki-alt="Low-energy_electron_diffraction" alt="Real Electron Diffraction Rings">
+          <div class="photo-placeholder"><i class="fas fa-wave-square"></i><span>Electron Diffraction Pattern</span></div>
+        </div>
+        <div class="photo-caption">
+          <h4>Real Electron Diffraction Pattern</h4>
+          <span>Direct laboratory photograph proving wave nature of electrons</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 1: PHOTOELECTRIC EFFECT ==================== -->
+  <!--[span_1](start_span)[span_1](end_span) -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon cyan"><i class="fas fa-sun"></i></div>
+      <h2 class="section-title">1. Photoelectric Effect</h2>
+    </div>
+    <div class="content-card">
+      <p><strong>1. PHOTOELECTRIC EFFECT:</strong> When a light of suitable frequency is made to be incident on a metal surface, electrons come out of the surface. These emitted electrons are known as <strong>photoelectrons</strong> and the current due to these electrons in a circuit is known as <strong>photo current</strong>.</p>
+
+      <!-- PHOTOREALISTIC ILLUSTRATION 1: 3D OPTICAL BENCH PHOTOELECTRIC TUBE & ANALOG CIRCUIT -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 1160 460" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1160" height="460" fill="url(#opticalBench)" rx="12"/>
+          <!-- Lab Bench Top Highlight -->
+          <rect x="0" y="0" width="1160" height="44" fill="rgba(15,23,42,0.85)"/>
+          <line x1="0" y1="44" x2="1160" y2="44" stroke="rgba(56,189,248,0.35)" stroke-width="1.5"/>
+          <text x="580" y="30" text-anchor="middle" font-family="Caveat,cursive" font-size="27" fill="#e0f2fe" font-weight="700">Photorealistic Photoelectric Effect Apparatus (Evacuated Tube, Quartz Window &amp; Circuit)</text>
+
+          <!-- UV MERCURY-VAPOR LAMP HOUSING (Top Left) -->
+          <g transform="translate(52, 66)" filter="url(#ds)">
+            <!-- Support stand -->
+            <rect x="26" y="64" width="12" height="128" fill="url(#brushedSteel)"/>
+            <rect x="6" y="186" width="54" height="14" rx="4" fill="url(#anodizedDark)" stroke="#64748b"/>
+            <!-- Lamp body rotated toward quartz window -->
+            <g transform="rotate(30 58 42)">
+              <rect x="0" y="12" width="106" height="60" rx="10" fill="url(#anodizedDark)" stroke="#94a3b8" stroke-width="2"/>
+              <!-- Cooling fins -->
+              <line x1="20" y1="12" x2="20" y2="72" stroke="#64748b" stroke-width="3"/>
+              <line x1="34" y1="12" x2="34" y2="72" stroke="#64748b" stroke-width="3"/>
+              <line x1="48" y1="12" x2="48" y2="72" stroke="#64748b" stroke-width="3"/>
+              <!-- Quartz output aperture -->
+              <rect x="98" y="20" width="14" height="44" rx="4" fill="url(#brassMetal)"/>
+              <ellipse cx="112" cy="42" rx="7" ry="18" fill="#f5d0fe" filter="url(#uvBloom)"/>
+            </g>
+            <text x="54" y="-2" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#f0abfc" font-weight="700">UV Light</text>
+          </g>
+
+          <!-- VOLUMETRIC UV BEAM ENTERING QUARTZ WINDOW -->
+          <polygon class="anim-uv" points="164,116 296,174 268,242 146,144" fill="url(#uvConeGrad)"/>
+          <g stroke="#e879f9" stroke-width="2.5" fill="none" filter="url(#neonGlow)">
+            <path class="anim-flow" d="M 164 126 L 284 184" marker-end="url(#arrPurple)"/>
+            <path class="anim-flow" d="M 154 140 L 274 202" marker-end="url(#arrPurple)"/>
+          </g>
+
+          <!-- SUPPORT STANDS UNDER EVACUATED TUBE -->
+          <g filter="url(#dsSoft)">
+            <rect x="330" y="274" width="14" height="62" fill="url(#brushedSteel)"/>
+            <rect x="304" y="330" width="66" height="12" rx="4" fill="url(#anodizedDark)" stroke="#64748b"/>
+            <rect x="614" y="274" width="14" height="62" fill="url(#brushedSteel)"/>
+            <rect x="588" y="330" width="66" height="12" rx="4" fill="url(#anodizedDark)" stroke="#64748b"/>
+          </g>
+
+          <!-- EVACUATED BOROSILICATE GLASS TUBE -->
+          <g filter="url(#ds)">
+            <!-- Side Quartz Window Neck -->
+            <path d="M 228 152 L 194 114 L 240 86 L 272 132 Z" fill="url(#borosilicateGlass)" stroke="#bae6fd" stroke-width="2.2"/>
+            <!-- Quartz Window Lens Plate -->
+            <line x1="191" y1="115" x2="243" y2="84" stroke="#f0abfc" stroke-width="6.5" stroke-linecap="round" filter="url(#neonGlow)"/>
+            <text x="328" y="92" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#f5d0fe" font-weight="700">Quartz Window</text>
+            <path d="M 272 88 L 244 96" stroke="#f0abfc" stroke-width="2" marker-end="url(#arrPurple)"/>
+
+            <!-- Main Cylindrical Vacuum Envelope -->
+            <rect x="212" y="132" width="536" height="148" rx="74" fill="url(#borosilicateGlass)" stroke="#93c5fd" stroke-width="3"/>
+            <!-- Realistic Glass Specular Highlights -->
+            <path d="M 284 145 L 676 145" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.52"/>
+            <path d="M 294 156 L 666 156" stroke="#bae6fd" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
+            <path d="M 296 268 L 664 268" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" opacity="0.40"/>
+
+            <!-- Metallic Seal End-Caps & Binding Posts -->
+            <rect x="196" y="192" width="24" height="28" rx="5" fill="url(#brassMetal)" stroke="#fef08a"/>
+            <rect x="740" y="192" width="24" height="28" rx="5" fill="url(#brassMetal)" stroke="#fef08a"/>
+          </g>
+
+          <!-- CONCAVE PHOTOSENSITIVE METAL EMITTER PLATE (CATHODE C) -->
+          <g filter="url(#dsSoft)">
+            <path d="M 304 156 C 272 178, 272 234, 304 256 L 288 264 C 250 238, 250 174, 288 148 Z" fill="url(#brushedSteel)" stroke="#ffffff" stroke-width="1.6"/>
+            <line x1="220" y1="206" x2="262" y2="206" stroke="url(#brushedSteel)" stroke-width="5"/>
+            <text x="292" y="302" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#fef08a" font-weight="700">Metal Surface (C)</text>
+          </g>
+
+          <!-- COPPER COLLECTOR PLATE (ANODE A) -->
+          <g filter="url(#dsSoft)">
+            <rect x="652" y="156" width="18" height="100" rx="5" fill="url(#polishedCopper)" stroke="#ffedd5" stroke-width="1.5"/>
+            <line x1="670" y1="206" x2="740" y2="206" stroke="url(#polishedCopper)" stroke-width="5"/>
+            <text x="660" y="302" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#fdba74" font-weight="700">Anode Plate (A)</text>
+          </g>
+
+          <!-- PHOTOELECTRON STREAM TRAJECTORIES + ANIMATED ELECTRONS -->
+          <g stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6,5" fill="none" opacity="0.65">
+            <path d="M 294 176 Q 472 162 644 178" marker-end="url(#arrCyan)"/>
+            <path d="M 288 206 L 644 206" marker-end="url(#arrCyan)"/>
+            <path d="M 294 236 Q 472 248 644 234" marker-end="url(#arrCyan)"/>
+          </g>
+          <!-- Animated Glowing Photoelectrons -->
+          <g filter="url(#neonGlow)">
+            <g class="anim-e1"><circle cx="312" cy="176" r="8.5" fill="url(#electronSphere)"/><text x="312" y="180" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#082f49" font-weight="700">e-</text></g>
+            <g class="anim-e2"><circle cx="312" cy="206" r="8.5" fill="url(#electronSphere)"/><text x="312" y="210" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#082f49" font-weight="700">e-</text></g>
+            <g class="anim-e3"><circle cx="312" cy="236" r="8.5" fill="url(#electronSphere)"/><text x="312" y="240" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#082f49" font-weight="700">e-</text></g>
+            <!-- Static crisp reference electrons for print/PDF clarity -->
+            <circle cx="486" cy="206" r="8.5" fill="url(#electronSphere)"/><text x="486" y="210" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#082f49" font-weight="700">e-</text>
+            <circle cx="574" cy="175" r="8.5" fill="url(#electronSphere)"/><text x="574" y="179" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#082f49" font-weight="700">e-</text>
+          </g>
+          <text x="480" y="120" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#7dd3fc" font-weight="700">Emitted Photoelectrons (e&#x207B;)</text>
+
+          <!-- REALISTIC INSULATED LAB WIRING & ANALOG MICROAMMETER -->
+          <path d="M 196 206 L 132 206 L 132 400 L 380 400" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M 764 206 L 814 206 L 814 400 L 580 400" fill="none" stroke="#f97316" stroke-width="4" stroke-linejoin="round"/>
+
+          <!-- Analog Microammeter Instrument Dial -->
+          <g transform="translate(814, 304)" filter="url(#ds)">
+            <circle cx="0" cy="0" r="44" fill="url(#anodizedDark)" stroke="#94a3b8" stroke-width="3"/>
+            <circle cx="0" cy="0" r="36" fill="url(#dialGlass)"/>
+            <!-- Arc Scale -->
+            <path d="M -24 -4 A 26 26 0 0 1 24 -4" fill="none" stroke="#0f172a" stroke-width="2"/>
+            <line x1="-22" y1="-6" x2="-17" y2="-3" stroke="#0f172a" stroke-width="1.5"/>
+            <line x1="0" y1="-28" x2="0" y2="-22" stroke="#0f172a" stroke-width="1.5"/>
+            <line x1="22" y1="-6" x2="17" y2="-3" stroke="#dc2626" stroke-width="1.8"/>
+            <!-- Deflected Red Needle -->
+            <line x1="0" y1="10" x2="17" y2="-16" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="0" cy="10" r="4.5" fill="#1e293b"/>
+            <text x="0" y="28" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#0f172a" font-weight="700">&mu;A</text>
+          </g>
+          <text x="814" y="368" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#fdba74" font-weight="700">Photo Current (&mu;A)</text>
+
+          <!-- Realistic DC Power Supply Unit -->
+          <g transform="translate(380, 368)" filter="url(#ds)">
+            <rect width="200" height="64" rx="10" fill="url(#anodizedDark)" stroke="#64748b" stroke-width="2"/>
+            <rect x="16" y="14" width="94" height="34" rx="5" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="63" y="37" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" fill="#4ade80" font-weight="700">+12.0 V</text>
+            <circle cx="142" cy="31" r="13" fill="url(#brushedSteel)" stroke="#0f172a"/>
+            <line x1="142" y1="31" x2="150" y2="23" stroke="#0f172a" stroke-width="2.5"/>
+            <circle cx="178" cy="21" r="5" fill="#ef4444"/><circle cx="178" cy="41" r="5" fill="#38bdf8"/>
+            <text x="100" y="80" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#cbd5e1" font-weight="700">DC Voltage Source</text>
+          </g>
+
+          <!-- RIGHT SPECIFICATION PANEL (EXACT FORMULAS FROM PAGE 1) -->
+          <g transform="translate(888, 66)" filter="url(#ds)">
+            <rect width="250" height="366" rx="14" fill="rgba(15,23,42,0.92)" stroke="#38bdf8" stroke-width="2"/>
+            <text x="125" y="34" text-anchor="middle" font-family="Caveat,cursive" font-size="24" fill="#fef08a" font-weight="700">Threshold Conditions</text>
+            <line x1="18" y1="46" x2="232" y2="46" stroke="rgba(56,189,248,0.35)"/>
+
+            <rect x="16" y="60" width="218" height="86" rx="10" fill="rgba(6,78,59,0.55)" stroke="#34d399"/>
+            <text x="125" y="84" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#6ee7b7" font-weight="700">Work Function (&phi;&#8320;)</text>
+            <text x="125" y="110" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#fff" font-weight="700">&phi;&#8320; = h&nu;&#8320; = hc / &lambda;&#8320;</text>
+            <text x="125" y="134" text-anchor="middle" font-family="Kalam,cursive" font-size="12" fill="#a7f3d0">Depends on nature of metal</text>
+
+            <rect x="16" y="160" width="218" height="86" rx="10" fill="rgba(7,89,133,0.55)" stroke="#38bdf8"/>
+            <text x="125" y="184" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#bae6fd" font-weight="700">Threshold Wavelength</text>
+            <text x="125" y="210" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#fff" font-weight="700">&lambda;&#8320; = c / &nu;&#8320;</text>
+            <text x="125" y="234" text-anchor="middle" font-family="Kalam,cursive" font-size="12" fill="#e0f2fe">Max wavelength for emission</text>
+
+            <rect x="16" y="260" width="218" height="88" rx="10" fill="rgba(127,29,29,0.58)" stroke="#f87171"/>
+            <text x="125" y="286" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#fca5a5" font-weight="700">Cutoff Condition</text>
+            <text x="125" y="312" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#fff" font-weight="700">If &lambda; &gt; &lambda;&#8320; (or &nu; &lt; &nu;&#8320;)</text>
+            <text x="125" y="335" text-anchor="middle" font-family="Kalam,cursive" font-size="12.5" fill="#fecaca">No electron will come out</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">Laboratory Photoelectric Apparatus: UV Light, Quartz Window, Emitter/Anode Plates &amp; Photo Current Circuit</div>
+      </div>
+
+      <!-- EXACT DEFINITIONS FROM SOURCE 52 -->
+      <div class="grid-3">
+        <div class="mini-card amber">
+          <h3 class="subheading" style="margin-top:0">(i) Work Function</h3>
+          <p>The minimum amount of energy required to emit an electron from a metal surface is known as <strong>work function</strong>. It depends upon the nature of the metal surface.</p>
+          <div class="formula-box" style="margin:10px 0 0;padding:10px 14px">
+            <p style="font-size:1.5rem">$\phi_0 = h\nu_0 \quad\text{and}\quad \phi_0 = \dfrac{hc}{\lambda_0}$</p>
+            <p style="font-size:1.12rem">$\nu_0 =$ threshold frequency &bull; $\lambda_0 =$ threshold wavelength</p>
+          </div>
+        </div>
+
+        <div class="mini-card cyan">
+          <h3 class="subheading" style="margin-top:0">(ii) Threshold Frequency</h3>
+          <p>The minimum frequency ($\nu_0$) of light at which the surface of a metal starts emitting electrons is known as <strong>threshold frequency</strong>. The value of minimum frequency is different for different metals. This minimum frequency depends on the nature of the material of the emitter plate.</p>
+        </div>
+
+        <div class="mini-card purple">
+          <h3 class="subheading" style="margin-top:0">(iii) Threshold Wavelength</h3>
+          <p>The maximum wavelength of incident radiation which is able to bring out an electron from the metal surface is known as <strong>threshold wavelength</strong> of the metal surface.</p>
+          <div class="formula-box" style="margin:10px 0 8px;padding:10px">
+            <p style="font-size:1.55rem">$\lambda_0 = \dfrac{c}{\nu_0}$</p>
+          </div>
+          <p style="margin:0">If the wavelength of incident radiation <strong>$\lambda > \lambda_0$</strong>, then <strong>no electron will come out</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: LAWS OF PHOTOELECTRIC EFFECT ==================== -->
+  <!--[span_2](start_span)[span_2](end_span) -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon amber"><i class="fas fa-balance-scale"></i></div>
+      <h2 class="section-title">2. Laws of Photoelectric Effect</h2>
+    </div>
+    <div class="content-card">
+      <ol class="styled-list">
+        <li>The <strong>rate of emission of photoelectrons</strong> from the metal surface is <strong>directly proportional to the intensity</strong> of the incident light on the metal surface.</li>
+        <li>The <strong>maximum kinetic energy</strong> of photoelectrons <strong>does not depend on the intensity</strong> of incident light.</li>
+        <li>The <strong>maximum kinetic energy</strong> of photoelectrons <strong>depends on the frequency</strong> of incident light.</li>
+        <li>When the frequency of incident light is <strong>less than the minimum frequency</strong> required for the emission of photoelectrons, <strong>no electron will come out</strong> of the surface. This minimum frequency is known as the <strong>threshold frequency</strong>. The value of threshold frequency depends upon the nature of the metal surface and its value is different for different metals.</li>
+        <li>There is <strong>no time lag</strong> in the emission of electrons from the metal surface, i.e., as the light of proper frequency is made to be incident on the metal surface, photoelectrons <strong>immediately come out</strong> of the surface without any time lag.</li>
+      </ol>
+
+      <!-- PHOTOREALISTIC ILLUSTRATION 2: DIGITAL LABORATORY OSCILLOSCOPE ANALYZER -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 1160 340" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer Instrument Chassis -->
+          <rect width="1160" height="340" rx="14" fill="url(#anodizedDark)"/>
+          <rect x="12" y="12" width="1136" height="316" rx="10" fill="#060c18" stroke="#475569" stroke-width="2"/>
+          <text x="580" y="38" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#38bdf8" letter-spacing="1.5">OPTICAL ANALYZER // EXPERIMENTAL VERIFICATION OF THE 5 PHOTOELECTRIC LAWS</text>
+
+          <!-- SCREEN 1: LAW 1 (Current vs Intensity) -->
+          <g transform="translate(28, 54)">
+            <rect width="346" height="256" rx="10" fill="#030a14" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="6" y="6" width="334" height="244" rx="6" fill="url(#scopeGrid)"/>
+            <text x="173" y="28" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#7dd3fc" font-weight="700">Law 1: Rate of Emission &prop; Intensity</text>
+            <line x1="56" y1="212" x2="318" y2="212" stroke="#cbd5e1" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+            <line x1="56" y1="212" x2="56" y2="54" stroke="#cbd5e1" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+            <line x1="56" y1="212" x2="296" y2="70" stroke="#38bdf8" stroke-width="4.5" filter="url(#neonGlow)"/>
+            <text x="188" y="238" text-anchor="middle" font-family="Kalam,cursive" font-size="13" fill="#94a3b8">Intensity of Incident Light &rarr;</text>
+            <text x="24" y="136" text-anchor="middle" font-family="Kalam,cursive" font-size="13" fill="#94a3b8" transform="rotate(-90 24 136)">Photo Current &rarr;</text>
+            <rect x="182" y="156" width="132" height="30" rx="6" fill="rgba(2,132,199,0.28)" stroke="#38bdf8"/>
+            <text x="248" y="176" text-anchor="middle" font-family="Kalam,cursive" font-size="12.5" fill="#e0f2fe" font-weight="700">Direct Linear Rise</text>
+          </g>
+
+          <!-- SCREEN 2: LAW 2 (KEmax Independent of Intensity) -->
+          <g transform="translate(406, 54)">
+            <rect width="346" height="256" rx="10" fill="#030a14" stroke="#4ade80" stroke-width="2"/>
+            <rect x="6" y="6" width="334" height="244" rx="6" fill="url(#scopeGrid)"/>
+            <text x="173" y="28" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#86efac" font-weight="700">Law 2: Max KE Independent of Intensity</text>
+            <line x1="32" y1="212" x2="320" y2="212" stroke="#cbd5e1" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+            <line x1="172" y1="218" x2="172" y2="54" stroke="#cbd5e1" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+            <path d="M 80 212 C 128 202, 154 162, 198 154 L 308 154" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            <path d="M 80 212 C 124 194, 150 128, 202 118 L 308 118" fill="none" stroke="#facc15" stroke-width="3"/>
+            <path d="M 80 212 C 120 184, 148 90, 206 80 L 308 80" fill="none" stroke="#4ade80" stroke-width="3.5" filter="url(#neonGlow)"/>
+            <circle cx="80" cy="212" r="5.5" fill="#f87171"/>
+            <text x="80" y="236" text-anchor="middle" font-family="Caveat,cursive" font-size="19" fill="#fca5a5" font-weight="700">&minus;V&#8320; (Identical)</text>
+            <text x="292" y="74" font-family="JetBrains Mono,monospace" font-size="12" fill="#86efac">I&#8323;</text>
+            <text x="292" y="112" font-family="JetBrains Mono,monospace" font-size="12" fill="#fef08a">I&#8322;</text>
+            <text x="292" y="148" font-family="JetBrains Mono,monospace" font-size="12" fill="#7dd3fc">I&#8321;</text>
+            <text x="244" y="238" text-anchor="middle" font-family="Kalam,cursive" font-size="12.5" fill="#94a3b8">Anode Potential &rarr;</text>
+          </g>
+
+          <!-- SCREEN 3: LAWS 3, 4 & 5 (Frequency Dependence, Threshold & No Time Lag) -->
+          <g transform="translate(784, 54)">
+            <rect width="346" height="256" rx="10" fill="#030a14" stroke="#c084fc" stroke-width="2"/>
+            <rect x="6" y="6" width="334" height="244" rx="6" fill="url(#scopeGrid)"/>
+            <text x="173" y="28" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#e9d5ff" font-weight="700">Laws 3, 4 &amp; 5: Frequency, &nu;&#8320; &amp; Instant</text>
+            <line x1="56" y1="212" x2="318" y2="212" stroke="#cbd5e1" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+            <line x1="56" y1="212" x2="56" y2="54" stroke="#cbd5e1" stroke-width="2.2" marker-end="url(#arrWhite)"/>
+            <!-- Dead zone before ν0 -->
+            <rect x="58" y="182" width="76" height="28" fill="rgba(239,68,68,0.22)"/>
+            <text x="96" y="201" text-anchor="middle" font-family="Kalam,cursive" font-size="11" fill="#fca5a5">No Emission</text>
+            <!-- Metal A & Metal B parallel lines -->
+            <line x1="134" y1="212" x2="254" y2="74" stroke="#c084fc" stroke-width="4" filter="url(#neonGlow)"/>
+            <line x1="188" y1="212" x2="308" y2="74" stroke="#facc15" stroke-width="3.5" filter="url(#neonGlow)"/>
+            <circle cx="134" cy="212" r="5" fill="#c084fc"/><text x="134" y="234" text-anchor="middle" font-family="Caveat,cursive" font-size="18" fill="#e9d5ff" font-weight="700">&nu;&#8320;&#8321;</text>
+            <circle cx="188" cy="212" r="5" fill="#facc15"/><text x="188" y="234" text-anchor="middle" font-family="Caveat,cursive" font-size="18" fill="#fef08a" font-weight="700">&nu;&#8320;&#8322;</text>
+            <text x="24" y="136" text-anchor="middle" font-family="Kalam,cursive" font-size="13" fill="#94a3b8" transform="rotate(-90 24 136)">Max KE &rarr;</text>
+            <text x="256" y="238" text-anchor="middle" font-family="Kalam,cursive" font-size="12" fill="#94a3b8">Frequency (&nu;) &rarr;</text>
+            <rect x="68" y="64" width="130" height="40" rx="6" fill="rgba(76,29,149,0.72)" stroke="#c084fc"/>
+            <text x="133" y="81" text-anchor="middle" font-family="Kalam,cursive" font-size="11.5" fill="#f3e8ff" font-weight="700">Different &nu;&#8320; per metal</text>
+            <text x="133" y="97" text-anchor="middle" font-family="Kalam,cursive" font-size="11.5" fill="#fef08a" font-weight="700">Instant: Zero Time Lag</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">Oscilloscope Traces Confirming All 5 Laws of Photoelectric Emission</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: EINSTEIN'S PHOTOELECTRIC EFFECT & STOPPING POTENTIAL ==================== -->
+  <!--[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span) -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-bolt"></i></div>
+      <h2 class="section-title">3. Einstein's Photoelectric Effect &amp; Stopping Potential</h2>
+    </div>
+    <div class="content-card">
+      <div class="split-text-photo">
+        <div>
+          <p>Each quantum of energy radiates an energy which is given by <strong>$E = h\nu$</strong>.</p>
+          <p>When a quantum of light radiation of energy $h\nu$ falls on a metal surface, then this energy is absorbed by the electron and is used in the following <strong>two ways</strong>:</p>
+          <ul class="styled-list">
+            <li><strong>(i)</strong> A part of energy is used to overcome the surface barrier and come out of the metal surface. This part of energy is called <strong>work function</strong>. It is expressed as <strong>$\phi_0 = h\nu_0$</strong>.</li>
+            <li><strong>(ii)</strong> The remaining part of the energy is used in giving a velocity $v$ to the emitted photoelectron. This is equal to the <strong>maximum kinetic energy</strong> of the photoelectrons ($\frac{1}{2}mv^2$).</li>
+          </ul>
+        </div>
+        <div class="photo-card">
+          <div class="photo-badge">Nobel Prize in Physics (1921)</div>
+          <div class="photo-frame portrait">
+            <img data-wiki="Albert_Einstein" alt="Albert Einstein">
+            <div class="photo-placeholder"><i class="fas fa-user-graduate"></i><span>Albert Einstein</span></div>
+          </div>
+          <div class="photo-caption">
+            <h4>Albert Einstein</h4>
+            <span>Formulated Einstein's Photoelectric Equation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXACT STEP-BY-STEP DERIVATION FROM SOURCE 54 -->
+      <div class="derivation-box">
+        <div class="derivation-step"><span>Total quantum energy absorbed by electron:</span> <strong>$E = \phi_0 + KE$</strong></div>
+        <div class="derivation-step"><span>Substituting $E = h\nu$ and $\phi_0 = h\nu_0$:</span> <strong>$h\nu = h\nu_0 + KE$</strong></div>
+        <div class="derivation-step"><span>Solving for kinetic energy ($KE$):</span> <strong>$KE = h\nu - h\nu_0$</strong></div>
+        <div class="derivation-step"><span><strong>This equation is known as Einstein's photoelectric equation:</strong></span> <strong style="font-size:1.38rem;color:#b91c1c">$\dfrac{1}{2}mv^2 = h(\nu - \nu_0)$</strong></div>
+      </div>
+
+      <div class="note-box">
+        <div class="note-title">STOPPING POTENTIAL</div>
+        <p style="margin:0">The <strong>minimum negative potential</strong> applied to the anode in a photoelectric effect that <strong>just stops the photoelectrons</strong> from reaching it.</p>
+      </div>
+
+      <!-- PHOTOREALISTIC ILLUSTRATION 3: 3D METAL CRYSTAL LATTICE PHOTOEMISSION + EXACT KE vs FREQUENCY GRAPH -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 1160 410" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1160" height="410" fill="url(#opticalBench)" rx="12"/>
+
+          <!-- LEFT STAGE: 3D METALLIC SURFACE LATTICE & PHOTON COLLISION (Faithful to Page 3 diagram) -->
+          <rect x="20" y="18" width="552" height="374" rx="14" fill="rgba(8,14,26,0.92)" stroke="#facc15" stroke-width="2"/>
+          <text x="296" y="48" text-anchor="middle" font-family="Caveat,cursive" font-size="25" fill="#fef08a" font-weight="700">Quantum Photoemission on Metal Surface (h&nu; = h&nu;&#8320; + &frac12;mv&sup2;)</text>
+
+          <!-- 3D Isometric Metal Block -->
+          <polygon points="44,242 92,216 544,216 496,242" fill="url(#brushedSteel)" stroke="#f8fafc" stroke-width="1.5"/>
+          <rect x="44" y="242" width="452" height="122" fill="url(#metalBlock3D)" stroke="#94a3b8" stroke-width="1.5"/>
+          <polygon points="496,242 544,216 544,338 496,364" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+          <!-- Glowing surface energy barrier plane -->
+          <line x1="44" y1="242" x2="496" y2="242" stroke="#38bdf8" stroke-width="4" filter="url(#neonGlow)"/>
+
+          <!-- 3D Metallic Cation Lattice Cores -->
+          <g filter="url(#dsSoft)">
+            <circle cx="96" cy="278" r="14" fill="url(#cationCore)"/><text x="96" y="283" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="176" cy="278" r="14" fill="url(#cationCore)"/><text x="176" y="283" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="256" cy="278" r="14" fill="url(#cationCore)"/><text x="256" y="283" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="336" cy="278" r="14" fill="url(#cationCore)"/><text x="336" y="283" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="416" cy="278" r="14" fill="url(#cationCore)"/><text x="416" y="283" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+
+            <circle cx="136" cy="326" r="14" fill="url(#cationCore)"/><text x="136" y="331" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="216" cy="326" r="14" fill="url(#cationCore)"/><text x="216" y="331" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="296" cy="326" r="14" fill="url(#cationCore)"/><text x="296" y="331" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="376" cy="326" r="14" fill="url(#cationCore)"/><text x="376" y="331" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+            <circle cx="456" cy="326" r="14" fill="url(#cationCore)"/><text x="456" y="331" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">+</text>
+          </g>
+          <text x="270" y="356" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#e2e8f0" font-weight="700">Metal Surface</text>
+
+          <!-- Incident Photon Wave Packet hν -->
+          <path d="M 88 94 Q 108 78 122 106 T 162 136 T 202 168 T 242 198 T 282 228" fill="none" stroke="#facc15" stroke-width="4.5" filter="url(#neonGlow)" marker-end="url(#arrGold)"/>
+          <circle cx="164" cy="134" r="15" fill="url(#photonSphere)" filter="url(#uvBloom)"/>
+          <rect x="44" y="64" width="128" height="32" rx="16" fill="rgba(180,83,9,0.92)" stroke="#fef08a"/>
+          <text x="108" y="86" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#fef08a" font-weight="700">Photon: h&nu;</text>
+
+          <!-- Impact Flash & Work Function Barrier Jump -->
+          <circle cx="290" cy="236" r="24" fill="#fef08a" opacity="0.32" filter="url(#uvBloom)"/>
+          <path d="M 290 278 L 290 242" stroke="#f87171" stroke-width="4" marker-end="url(#arrRed)"/>
+          <rect x="136" y="190" width="124" height="32" rx="10" fill="rgba(153,27,27,0.94)" stroke="#fca5a5"/>
+          <text x="198" y="212" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#fee2e2" font-weight="700">Barrier: h&nu;&#8320;</text>
+
+          <!-- Ejected Photoelectron with Kinetic Energy 1/2 mv^2 -->
+          <path d="M 300 228 L 448 106" stroke="#38bdf8" stroke-width="4.5" marker-end="url(#arrCyan)" filter="url(#neonGlow)"/>
+          <circle cx="464" cy="94" r="15" fill="url(#electronSphere)" filter="url(#neonGlow)"/>
+          <text x="464" y="99" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#082f49" font-weight="700">e-</text>
+          <rect x="348" y="138" width="206" height="52" rx="12" fill="rgba(7,89,133,0.92)" stroke="#7dd3fc"/>
+          <text x="451" y="161" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#fff" font-weight="700">KE = &frac12;mv&sup2;</text>
+          <text x="451" y="182" text-anchor="middle" font-family="Kalam,cursive" font-size="12.5" fill="#bae6fd">Emitted electron (velocity v)</text>
+
+          <!-- RIGHT STAGE: EXACT KE vs ν GRAPH FROM PAGE 3 -->
+          <rect x="594" y="18" width="546" height="374" rx="14" fill="rgba(8,14,26,0.92)" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="614" y="64" width="506" height="308" rx="8" fill="url(#scopeGrid)"/>
+          <text x="867" y="48" text-anchor="middle" font-family="Caveat,cursive" font-size="25" fill="#7dd3fc" font-weight="700">Graph: Kinetic Energy (KE) vs. Frequency (&nu;)</text>
+
+          <!-- Axes -->
+          <line x1="696" y1="286" x2="1098" y2="286" stroke="#f8fafc" stroke-width="3" marker-end="url(#arrWhite)"/>
+          <line x1="696" y1="358" x2="696" y2="80" stroke="#f8fafc" stroke-width="3" marker-end="url(#arrWhite)"/>
+          <text x="1086" y="314" text-anchor="end" font-family="Caveat,cursive" font-size="26" fill="#e2e8f0" font-weight="700">&nu; (Frequency) &rarr;</text>
+          <text x="652" y="176" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="#e2e8f0" font-weight="700" transform="rotate(-90 652 176)">KE &rarr;</text>
+
+          <!-- Dotted Extrapolation to -φ0 -->
+          <line x1="696" y1="348" x2="788" y2="286" stroke="#f87171" stroke-width="3" stroke-dasharray="6,5"/>
+          <circle cx="696" cy="348" r="5" fill="#f87171"/>
+          <text x="684" y="352" text-anchor="end" font-family="Caveat,cursive" font-size="22" fill="#fca5a5" font-weight="700">&minus;&phi;&#8320;</text>
+
+          <!-- Primary Solid Trace from ν0 -->
+          <line x1="788" y1="286" x2="1052" y2="104" stroke="#4ade80" stroke-width="5.5" filter="url(#neonGlow)"/>
+          <circle cx="788" cy="286" r="7.5" fill="#facc15" stroke="#fff" stroke-width="2"/>
+          <text x="788" y="316" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="#fef08a" font-weight="700">&nu;&#8320;</text>
+          <text x="788" y="336" text-anchor="middle" font-family="Kalam,cursive" font-size="11.5" fill="#cbd5e1">(Threshold Frequency)</text>
+
+          <!-- Exact Label Callout -->
+          <rect x="854" y="196" width="242" height="64" rx="12" fill="rgba(6,78,59,0.92)" stroke="#4ade80" stroke-width="2"/>
+          <text x="975" y="224" text-anchor="middle" font-family="Caveat,cursive" font-size="25" fill="#a7f3d0" font-weight="700">KE = h(&nu; &minus; &nu;&#8320;)</text>
+          <text x="975" y="247" text-anchor="middle" font-family="Kalam,cursive" font-size="12.5" fill="#d1fae5">Slope = Planck's Constant (h)</text>
+        </svg>
+        <div class="diagram-caption">3D Metallic Lattice Photoemission &amp; Linear $KE = h(\nu - \nu_0)$ Oscilloscope Graph</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: PARTICLE NATURE OF LIGHT ==================== -->
+  <!--[span_5](start_span)[span_5](end_span) -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon amber"><i class="fas fa-star"></i></div>
+      <h2 class="section-title">4. Particle Nature of Light (Planck's Quantum Theory)</h2>
+    </div>
+    <div class="content-card">
+      <div class="split-photo-text">
+        <div class="photo-card">
+          <div class="photo-badge quantum">Founder of Quantum Theory</div>
+          <div class="photo-frame portrait">
+            <img data-wiki="Max_Planck" alt="Max Planck">
+            <div class="photo-placeholder"><i class="fas fa-atom"></i><span>Max Planck</span></div>
+          </div>
+          <div class="photo-caption">
+            <h4>Max Planck</h4>
+            <span>Introduced Energy Quanta ($E = h\nu$)</span>
+          </div>
+        </div>
+        <div>
+          <ul class="styled-list">
+            <li><strong>Photoelectric effect</strong> proved that <strong>light behaves as a particle</strong>.</li>
+            <li>Light is made up of tiny energy packets called <strong>photons</strong>.</li>
+            <li>Each photon carries energy:</li>
+          </ul>
+          <div class="formula-box">
+            <p>$$E = h\nu = \frac{hc}{\lambda}$$</p>
+          </div>
+          <h3 class="subheading" style="margin-top:8px">Properties of Photons</h3>
+          <ol class="styled-list">
+            <li>Speed of light $c = 3 \times 10^8\text{ m/s}$.</li>
+            <li>It has <strong>zero rest mass</strong>.</li>
+            <li><strong>Momentum of photon:</strong> $p = mc = \dfrac{h}{\lambda}$.</li>
+            <li><strong>Travels in a straight line.</strong></li>
+            <li><strong>Electrically neutral.</strong></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- PHOTOREALISTIC ILLUSTRATION 4: 3D ELECTROMAGNETIC PHOTON QUANTUM PACKET -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 1160 270" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1160" height="270" fill="url(#opticalBench)" rx="12"/>
+          <text x="580" y="32" text-anchor="middle" font-family="Caveat,cursive" font-size="26" fill="#fef08a" font-weight="700">3D Electromagnetic Photon Wave-Packets Travelling in a Straight Line at c = 3 &times; 10&#x2078; m/s</text>
+
+          <!-- Straight Propagation Laser Axis -->
+          <line x1="44" y1="122" x2="1116" y2="122" stroke="rgba(250,204,21,0.45)" stroke-width="2.5" class="anim-flow" marker-end="url(#arrGold)"/>
+
+          <!-- 3D Wave-Packet 1 -->
+          <g transform="translate(216, 122)" filter="url(#neonGlow)">
+            <ellipse cx="0" cy="0" rx="84" ry="38" fill="rgba(250,204,21,0.12)" stroke="#facc15" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <!-- E-field vertical luminous oscillation -->
+            <path d="M -72 0 Q -54 -36 -36 0 T 0 0 T 36 0 T 72 0" fill="none" stroke="#fef08a" stroke-width="4"/>
+            <!-- B-field orthogonal cyan oscillation -->
+            <path d="M -72 0 Q -54 18 -36 0 T 0 0 T 36 0 T 72 0" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.85"/>
+            <circle cx="0" cy="0" r="11" fill="url(#photonSphere)"/>
+            <text x="0" y="-48" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#fef08a" font-weight="700">Photon Packet: E = h&nu;</text>
+          </g>
+
+          <!-- 3D Wave-Packet 2 (Central Hero Quantum) -->
+          <g transform="translate(580, 122)" filter="url(#neonGlow)">
+            <ellipse cx="0" cy="0" rx="98" ry="44" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M -84 0 Q -63 -42 -42 0 T 0 0 T 42 0 T 84 0" fill="none" stroke="#facc15" stroke-width="4.5"/>
+            <path d="M -84 0 Q -63 22 -42 0 T 0 0 T 42 0 T 84 0" fill="none" stroke="#38bdf8" stroke-width="3"/>
+            <circle cx="0" cy="0" r="13" fill="url(#photonSphere)"/>
+            <text x="0" y="-52" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#bae6fd" font-weight="700">Discrete Energy Quantum: E = hc / &lambda;</text>
+          </g>
+
+          <!-- 3D Wave-Packet 3 -->
+          <g transform="translate(944, 122)" filter="url(#neonGlow)">
+            <ellipse cx="0" cy="0" rx="84" ry="38" fill="rgba(192,132,252,0.12)" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <path d="M -72 0 Q -54 -36 -36 0 T 0 0 T 36 0 T 72 0" fill="none" stroke="#e9d5ff" stroke-width="4"/>
+            <path d="M -72 0 Q -54 18 -36 0 T 0 0 T 36 0 T 72 0" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity="0.85"/>
+            <circle cx="0" cy="0" r="11" fill="url(#photonSphere)"/>
+            <text x="0" y="-48" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#e9d5ff" font-weight="700">Momentum: p = mc = h / &lambda;</text>
+          </g>
+
+          <!-- 5 Properties Instrumental Strip -->
+          <g transform="translate(26, 192)" filter="url(#dsSoft)" text-anchor="middle">
+            <rect x="0" y="0" width="210" height="58" rx="10" fill="rgba(15,23,42,0.92)" stroke="#facc15" stroke-width="1.8"/>
+            <text x="105" y="24" font-family="Caveat,cursive" font-size="20" fill="#fef08a" font-weight="700">1) Speed of Light</text>
+            <text x="105" y="45" font-family="JetBrains Mono,monospace" font-size="13" fill="#fff">c = 3 &times; 10&#x2078; m/s</text>
+
+            <rect x="224" y="0" width="210" height="58" rx="10" fill="rgba(15,23,42,0.92)" stroke="#38bdf8" stroke-width="1.8"/>
+            <text x="329" y="24" font-family="Caveat,cursive" font-size="20" fill="#7dd3fc" font-weight="700">2) Rest Mass</text>
+            <text x="329" y="45" font-family="Kalam,cursive" font-size="13.5" fill="#fff">Zero rest mass</text>
+
+            <rect x="448" y="0" width="212" height="58" rx="10" fill="rgba(15,23,42,0.92)" stroke="#c084fc" stroke-width="1.8"/>
+            <text x="554" y="24" font-family="Caveat,cursive" font-size="20" fill="#e9d5ff" font-weight="700">3) Momentum</text>
+            <text x="554" y="45" font-family="JetBrains Mono,monospace" font-size="13.5" fill="#fff">p = mc = h / &lambda;</text>
+
+            <rect x="674" y="0" width="210" height="58" rx="10" fill="rgba(15,23,42,0.92)" stroke="#4ade80" stroke-width="1.8"/>
+            <text x="779" y="24" font-family="Caveat,cursive" font-size="20" fill="#86efac" font-weight="700">4) Path</text>
+            <text x="779" y="45" font-family="Kalam,cursive" font-size="13.5" fill="#fff">Travel in straight line</text>
+
+            <rect x="898" y="0" width="210" height="58" rx="10" fill="rgba(15,23,42,0.92)" stroke="#fb923c" stroke-width="1.8"/>
+            <text x="1003" y="24" font-family="Caveat,cursive" font-size="20" fill="#fdba74" font-weight="700">5) Charge</text>
+            <text x="1003" y="45" font-family="Kalam,cursive" font-size="13.5" fill="#fff">Electrically neutral</text>
+          </g>
+        </svg>
+        <div class="diagram-caption">Planck's Quantum Theory: Discrete Photon Packets &amp; Their Five Properties</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: WAVE NATURE OF MATTER (DE-BROGLIE WAVELENGTH) ==================== -->
+  <!--[span_6](start_span)[span_6](end_span) -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon emerald"><i class="fas fa-wave-square"></i></div>
+      <h2 class="section-title">5. Wave Nature of Matter (De-Broglie Wavelength)</h2>
+    </div>
+    <div class="content-card">
+      <div class="split-text-photo">
+        <div>
+          <p>According to <strong>Planck's quantum theory</strong>, the energy of a photon:</p>
+          <div class="derivation-box" style="margin:10px 0 14px">
+            <div class="derivation-step"><span>$E = h\nu = \dfrac{hc}{\lambda}$</span> <span class="eq-tag">eq. (1)</span></div>
+            <div class="derivation-step"><span>According to <strong>Einstein's theory</strong>, the energy of a photon: &nbsp; $E = mc^2$</span> <span class="eq-tag">eq. (2)</span></div>
+            <div class="derivation-step"><span>Equating (1) &amp; (2): &nbsp; $mc^2 = \dfrac{hc}{\lambda} \;\Longrightarrow\; mc = \dfrac{h}{\lambda} \;\Longrightarrow\; \lambda = \dfrac{h}{mc}$</span> <span class="eq-tag">$p = mc$</span></div>
+            <div class="derivation-step"><span><strong>De-Broglie Wavelength:</strong> &nbsp; <strong style="font-size:1.38rem;color:#b91c1c">$\lambda = \dfrac{h}{p}$</strong></span> <span class="eq-tag">eq. (3)</span></div>
+          </div>
+
+          <p>Let a particle of mass $m$ be moving with velocity $v$, then:</p>
+          <div class="derivation-box" style="margin:10px 0 14px">
+            <div class="derivation-step"><span>$K = \dfrac{1}{2}mv^2 = \dfrac{1}{2}\dfrac{m^2v^2}{m}$</span> <span class="eq-tag">Kinetic Energy</span></div>
+            <div class="derivation-step"><span>$2mK = p^2 \;\Longrightarrow\; p = \sqrt{2mK}$</span> <span class="eq-tag">Momentum</span></div>
+            <div class="derivation-step"><span>Substituting into eq. (3) $\left(\lambda = \dfrac{h}{p}\right)$: &nbsp; <strong style="font-size:1.38rem;color:#065f46">$\lambda = \dfrac{h}{\sqrt{2mK}}$</strong></span> <span class="eq-tag">Final Relation</span></div>
+          </div>
+
+          <div class="note-box" style="margin-bottom:0">
+            <div class="note-title">Name of Experiment</div>
+            <p style="margin:0"><strong>Davisson&ndash;Germer experiment</strong> shows the <strong>dual nature of matter</strong>.</p>
+          </div>
+        </div>
+
+        <!-- REAL PORTRAITS & APPARATUS PHOTOGRAPHS -->
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="photo-card">
+            <div class="photo-badge quantum">Nobel Prize 1929</div>
+            <div class="photo-frame">
+              <img data-wiki="Louis_de_Broglie" alt="Louis de Broglie">
+              <div class="photo-placeholder"><i class="fas fa-wave-square"></i><span>Louis de Broglie</span></div>
+            </div>
+            <div class="photo-caption">
+              <h4>Louis de Broglie</h4>
+              <span>Predicted Matter Waves ($\lambda = h/p$)</span>
+            </div>
+          </div>
+          <div class="photo-card">
+            <div class="photo-badge cyan">Real Nobel Experiment</div>
+            <div class="photo-frame">
+              <img data-wiki="Davisson–Germer_experiment" data-wiki-alt="Clinton_Davisson" alt="Davisson-Germer Experiment">
+              <div class="photo-placeholder"><i class="fas fa-microscope"></i><span>Davisson&ndash;Germer Experiment</span></div>
+            </div>
+            <div class="photo-caption">
+              <h4>Davisson&ndash;Germer Experiment</h4>
+              <span>Proved the Dual Nature of Matter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHOTOREALISTIC ILLUSTRATION 5: DE BROGLIE WAVE + 3D DAVISSON-GERMER VACUUM CHAMBER -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 1160 410" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1160" height="410" fill="url(#opticalBench)" rx="12"/>
+
+          <!-- LEFT PANEL: DE-BROGLIE MATTER WAVE PACKET -->
+          <rect x="20" y="18" width="522" height="374" rx="14" fill="rgba(8,14,26,0.92)" stroke="#4ade80" stroke-width="2"/>
+          <text x="281" y="48" text-anchor="middle" font-family="Caveat,cursive" font-size="25" fill="#86efac" font-weight="700">De-Broglie Wave Associated with Moving Particle (m, v)</text>
+
+          <!-- Propagating Quantum Wave Packet -->
+          <line x1="46" y1="168" x2="516" y2="168" stroke="rgba(148,163,184,0.35)" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <path d="M 52 168 C 110 92, 452 92, 510 168 C 452 244, 110 244, 52 168 Z" fill="rgba(16,185,129,0.13)" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5,4"/>
+          <path d="M 56 168 Q 76 134 96 168 T 136 168 T 176 168 T 216 168 T 256 168 T 296 168 T 336 168 T 376 168 T 416 168 T 456 168 T 496 168" fill="none" stroke="#4ade80" stroke-width="4" filter="url(#neonGlow)"/>
+
+          <!-- Moving 3D Particle Sphere -->
+          <circle cx="281" cy="168" r="19" fill="url(#electronSphere)" stroke="#fff" stroke-width="2" filter="url(#neonGlow)"/>
+          <text x="281" y="173" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#082f49" font-weight="700">m</text>
+          <path d="M 306 168 L 382 168" stroke="#facc15" stroke-width="4" marker-end="url(#arrGold)"/>
+          <text x="346" y="156" text-anchor="middle" font-family="Caveat,cursive" font-size="22" fill="#fef08a" font-weight="700">velocity v</text>
+
+          <!-- Wavelength Calliper -->
+          <line x1="156" y1="96" x2="236" y2="96" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="156" y1="88" x2="156" y2="104" stroke="#38bdf8" stroke-width="2.5"/>
+          <line x1="236" y1="88" x2="236" y2="104" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="196" y="86" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#7dd3fc" font-weight="700">&lambda; = h / p</text>
+
+          <!-- Synthesis Cards -->
+          <rect x="40" y="264" width="224" height="106" rx="12" fill="rgba(15,23,42,0.9)" stroke="#38bdf8"/>
+          <text x="152" y="290" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#7dd3fc" font-weight="700">Planck + Einstein</text>
+          <text x="152" y="316" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12.5" fill="#e2e8f0">mc&sup2; = hc / &lambda;</text>
+          <text x="152" y="346" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#fef08a" font-weight="700">&rArr; &lambda; = h / mc = h / p</text>
+
+          <rect x="280" y="264" width="242" height="106" rx="12" fill="rgba(6,78,59,0.75)" stroke="#4ade80"/>
+          <text x="401" y="290" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#a7f3d0" font-weight="700">Kinetic Energy Form</text>
+          <text x="401" y="316" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12.5" fill="#ecfdf5">p = &radic;(2mK)</text>
+          <text x="401" y="346" text-anchor="middle" font-family="Caveat,cursive" font-size="23" fill="#fef08a" font-weight="700">&rArr; &lambda; = h / &radic;(2mK)</text>
+
+          <!-- RIGHT PANEL: PHOTOREALISTIC DAVISSON-GERMER VACUUM CHAMBER -->
+          <rect x="564" y="18" width="576" height="374" rx="14" fill="rgba(8,14,26,0.92)" stroke="#c084fc" stroke-width="2"/>
+          <text x="852" y="48" text-anchor="middle" font-family="Caveat,cursive" font-size="25" fill="#e9d5ff" font-weight="700">Davisson&ndash;Germer Vacuum Chamber (Dual Nature Verification)</text>
+
+          <!-- Vacuum Bell Chamber Ring -->
+          <circle cx="852" cy="214" r="144" fill="rgba(15,23,42,0.55)" stroke="url(#brassMetal)" stroke-width="4"/>
+          <circle cx="852" cy="214" r="134" fill="none" stroke="rgba(254,240,138,0.45)" stroke-width="1.5" stroke-dasharray="4,6"/>
+          <text x="1032" y="140" font-family="Kalam,cursive" font-size="12" fill="#fde68a">Brass Circular Scale</text>
+
+          <!-- Electron Gun Barrel (Left) -->
+          <g transform="translate(612, 108) rotate(36 60 28)" filter="url(#ds)">
+            <rect x="0" y="6" width="108" height="44" rx="8" fill="url(#anodizedDark)" stroke="#94a3b8" stroke-width="2"/>
+            <!-- Glowing Tungsten Filament -->
+            <circle cx="24" cy="28" r="15" fill="url(#filamentHeat)"/>
+            <path d="M 16 20 Q 28 28 16 36" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+            <!-- Collimating Anode Slits -->
+            <rect x="78" y="6" width="8" height="15" fill="url(#brassMetal)"/>
+            <rect x="78" y="35" width="8" height="15" fill="url(#brassMetal)"/>
+          </g>
+          <text x="646" y="88" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#7dd3fc" font-weight="700">Electron Gun</text>
+
+          <!-- Accelerated Electron Beam -->
+          <path d="M 718 144 L 836 226" stroke="#38bdf8" stroke-width="5" class="anim-flow" marker-end="url(#arrCyan)" filter="url(#neonGlow)"/>
+          <text x="738" y="216" font-family="Kalam,cursive" font-size="12.5" fill="#bae6fd" font-weight="700">Electron Beam</text>
+
+          <!-- Faceted Metallic Nickel (Ni) Crystal Target -->
+          <g transform="translate(822, 226)" filter="url(#ds)">
+            <polygon points="0,12 60,12 52,44 8,44" fill="url(#brushedSteel)" stroke="#ffffff" stroke-width="2"/>
+            <!-- Atomic crystal planes inside Ni target -->
+            <line x1="12" y1="22" x2="48" y2="22" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <line x1="14" y1="32" x2="46" y2="32" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="3,3"/>
+            <text x="30" y="66" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#fef08a" font-weight="700">Nickel Crystal</text>
+          </g>
+
+          <!-- Diffracted Electron Wave Fronts -->
+          <g stroke="#c084fc" stroke-width="2" fill="none" opacity="0.7">
+            <path d="M 862 204 A 24 24 0 0 1 888 220"/>
+            <path d="M 874 186 A 42 42 0 0 1 910 212"/>
+            <path d="M 888 168 A 60 60 0 0 1 932 202"/>
+          </g>
+          <path d="M 862 226 L 948 140" stroke="#d8b4fe" stroke-width="5" class="anim-flow" marker-end="url(#arrPurple)" filter="url(#neonGlow)"/>
+
+          <!-- Movable Faraday Cylinder Detector -->
+          <g transform="translate(944, 100) rotate(45 28 18)" filter="url(#ds)">
+            <rect x="0" y="0" width="56" height="36" rx="7" fill="url(#polishedCopper)" stroke="#ffedd5" stroke-width="2"/>
+            <rect x="44" y="8" width="16" height="20" rx="3" fill="url(#brushedSteel)"/>
+          </g>
+          <text x="1038" y="96" text-anchor="middle" font-family="Caveat,cursive" font-size="20" fill="#f3e8ff" font-weight="700">Movable Detector</text>
+          <text x="1038" y="114" text-anchor="middle" font-family="Kalam,cursive" font-size="11.5" fill="#cbd5e1">(Faraday Cylinder)</text>
+
+          <!-- Scattering Angle θ -->
+          <path d="M 824 202 A 34 34 0 0 1 880 202" fill="none" stroke="#facc15" stroke-width="2.5"/>
+          <text x="852" y="190" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#fef08a" font-weight="700">&theta;</text>
+
+          <!-- Verification Footer Pill -->
+          <rect x="606" y="342" width="492" height="36" rx="18" fill="rgba(76,29,149,0.78)" stroke="#c084fc"/>
+          <text x="852" y="366" text-anchor="middle" font-family="Caveat,cursive" font-size="21" fill="#f3e8ff" font-weight="700">Diffraction Peak Proves Wave Nature &amp; Dual Nature of Matter</text>
+        </svg>
+        <div class="diagram-caption">De-Broglie Wave&ndash;Particle Duality &amp; Davisson&ndash;Germer Electron Diffraction Chamber</div>
+      </div>
+
+      <!-- EXACT BOTTOM FORMULA REVISION STRIP FROM SOURCE 55 -->
+      <h3 class="subheading">Key Formulas Summary</h3>
+      <div class="formula-cheat-grid">
+        <div class="cheat-pill"><span>Work Function (Freq.)</span>$\phi_0 = h\nu_0$</div>
+        <div class="cheat-pill"><span>Work Function (Wave.)</span>$\phi_0 = \dfrac{hc}{\lambda_0}$</div>
+        <div class="cheat-pill"><span>Threshold Wavelength</span>$\lambda_0 = \dfrac{c}{\nu_0}$</div>
+        <div class="cheat-pill"><span>Photon Momentum</span>$p = mc = \dfrac{h}{\lambda}$</div>
+        <div class="cheat-pill"><span>Energy Conservation</span>$E = \phi_0 + KE$</div>
+        <div class="cheat-pill"><span>Einstein's Equation</span>$\dfrac{1}{2}mv^2 = h(\nu - \nu_0)$</div>
+        <div class="cheat-pill"><span>De-Broglie (Momentum)</span>$\lambda = \dfrac{h}{p}$</div>
+        <div class="cheat-pill"><span>De-Broglie (KE Form)</span>$\lambda = \dfrac{h}{\sqrt{2mK}}$</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Photoelectric Effect &amp; Matter Waves &bull; Photorealistic Lab-Grade Illustrated Notes</p>
+  </footer>
+</div>
+
+<div class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></div>
+
+<script>
+// Back to top button
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.pageYOffset > 350) backToTop.classList.add('show');
+  else backToTop.classList.remove('show');
+});
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Smooth scroll reveal
+const sections = document.querySelectorAll('.content-section');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animation = 'fadeInUp 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) forwards';
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+sections.forEach(s => observer.observe(s));
+
+// High-Resolution Real Photograph Loader via CORS-enabled Wikipedia MediaWiki API
+async function fetchWikiPhotos(titles) {
+  const uniqueTitles = [...new Set(titles.filter(Boolean))];
+  if (!uniqueTitles.length) return {};
+  const url = `https://en.wikipedia.org/w/api.php?action=query&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=1000&format=json&origin=*&titles=${encodeURIComponent(uniqueTitles.join('|'))}`;
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    const normMap = {};
+    (data.query?.normalized || []).forEach(n => { normMap[n.from] = n.to; });
+    const redirMap = {};
+    (data.query?.redirects || []).forEach(r => { redirMap[r.from] = r.to; });
+    const thumbByTitle = {};
+    Object.values(data.query?.pages || {}).forEach(p => {
+      if (p.thumbnail?.source) thumbByTitle[p.title] = p.thumbnail.source;
+    });
+    const resolved = {};
+    uniqueTitles.forEach(orig => {
+      let cur = normMap[orig] || orig;
+      let guard = 0;
+      while (redirMap[cur] && guard < 5) {
+        cur = redirMap[cur];
+        guard++;
+      }
+      if (thumbByTitle[cur]) resolved[orig] = thumbByTitle[cur];
+    });
+    return resolved;
+  } catch (e) {
+    return {};
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const imgs = Array.from(document.querySelectorAll('img[data-wiki]'));
+  const primaryTitles = imgs.map(img => img.dataset.wiki);
+  const altTitles = imgs.map(img => img.dataset.wikiAlt).filter(Boolean);
+  const map = await fetchWikiPhotos([...primaryTitles, ...altTitles]);
+
+  imgs.forEach(img => {
+    const src = map[img.dataset.wiki] || (img.dataset.wikiAlt ? map[img.dataset.wikiAlt] : null);
+    if (src) {
+      img.onload = () => img.classList.add('loaded');
+      img.src = src;
+    }
+  });
+});
+</script>
+</body>
+</html>
+
