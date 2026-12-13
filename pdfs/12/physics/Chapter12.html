@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1380">
+<title>ATOM — 4D Animated Illustrated Notes</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root {
+  --primary: #143c66;
+  --secondary: #512080;
+  --accent: #b91c1c;
+  --teal: #0e7490;
+  --emerald: #047857;
+  --ink: #0f2238;
+  --paper: #fcfbf7;
+  --rule: rgba(59, 114, 173, 0.19);
+  --margin-red: rgba(190, 45, 45, 0.25);
+  --shadow-page: 0 28px 75px rgba(0, 0, 0, 0.22);
+  --shadow-card: 0 8px 24px rgba(15, 34, 56, 0.07);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Kalam', cursive;
+  background: #e9eef5;
+  background-image:
+    radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.12) 0%, transparent 45%),
+    linear-gradient(160deg, #eef3f9 0%, #dde6f2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 36px 24px 52px;
+  overflow-x: hidden;
+  font-size: 16.5px;
+  line-height: 1.66;
+  color: var(--ink);
+}
+
+.container {
+  width: 1320px;
+  min-width: 1320px;
+  margin: 0 auto;
+  padding: 44px 56px 56px 82px;
+  position: relative;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent 0, transparent 60px, var(--margin-red) 60px, var(--margin-red) 62px, transparent 62px, transparent 66px, var(--margin-red) 66px, var(--margin-red) 67.5px, transparent 67.5px),
+    repeating-linear-gradient(0deg, transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px);
+  background-size: 100% 100%, 100% 32px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-page), 0 0 0 1px rgba(15, 34, 56, 0.08);
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 6px 20px 22px;
+  margin-bottom: 30px;
+  border-bottom: 4px double var(--primary);
+  position: relative;
+}
+.date-stamp {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 2px 16px;
+  border: 2px solid rgba(185, 28, 28, 0.35);
+  border-radius: 8px;
+  background: #fff;
+}
+header h1 {
+  font-family: 'Caveat', cursive;
+  font-size: 4.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 2px;
+  line-height: 1.05;
+}
+
+/* SECTIONS */
+.content-section {
+  margin: 36px 0;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 8px;
+  border-bottom: 2.5px dashed rgba(20, 60, 102, 0.3);
+  gap: 14px;
+}
+.section-icon {
+  background: linear-gradient(135deg, #143c66, #512080);
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.35rem;
+  box-shadow: 0 6px 14px rgba(20, 60, 102, 0.24);
+  flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Caveat', cursive;
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(185, 28, 28, 0.35);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+/* CARDS */
+.content-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 14px;
+  padding: 24px 32px;
+  margin-bottom: 22px;
+  border: 1.5px solid rgba(20, 60, 102, 0.14);
+  box-shadow: var(--shadow-card);
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 16px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 16px 0; }
+.split-text-diag { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: center; }
+
+.mini-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(20, 60, 102, 0.16);
+  border-top: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 6px 16px rgba(15, 34, 56, 0.05);
+}
+.mini-card.purple { border-top-color: var(--secondary); }
+.mini-card.crimson { border-top-color: var(--accent); }
+.mini-card.teal { border-top-color: var(--teal); }
+.mini-card.emerald { border-top-color: var(--emerald); }
+
+.subheading {
+  font-family: 'Caveat', cursive;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 16px 0 8px;
+  display: inline-block;
+  border-bottom: 2px dotted var(--accent);
+}
+
+p { font-size: 1.09rem; color: #1a2d42; margin-bottom: 10px; }
+strong {
+  color: #091829;
+  font-weight: 700;
+  background: linear-gradient(180deg, transparent 58%, rgba(254, 240, 138, 0.68) 58%);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+ul.styled-list, ol.styled-list { list-style: none; padding-left: 10px; margin: 8px 0; }
+ul.styled-list li, ol.styled-list li {
+  position: relative;
+  padding: 5px 0 5px 30px;
+  font-size: 1.08rem;
+  color: #16293d;
+}
+ul.styled-list li::before {
+  content: "\f0a4";
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  left: 0;
+  top: 7px;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+ol.styled-list { counter-reset: item; }
+ol.styled-list li::before {
+  counter-increment: item;
+  content: counter(item) ")";
+  position: absolute;
+  left: 0;
+  top: 3px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+/* DERIVATION & FORMULA BOXES */
+.derivation-box {
+  background: #f8fbff;
+  border: 1.5px solid #cbdcf0;
+  border-left: 6px solid var(--primary);
+  border-radius: 6px 12px 12px 6px;
+  padding: 16px 24px;
+  margin: 14px 0;
+}
+.derivation-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0;
+  border-bottom: 1px dashed rgba(20, 60, 102, 0.18);
+  font-size: 1.12rem;
+}
+.derivation-step:last-child { border-bottom: none; }
+.eq-tag {
+  font-family: 'Caveat', cursive;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: #ffffff;
+  padding: 1px 12px;
+  border-radius: 14px;
+  border: 1px solid #cbdcf0;
+  white-space: nowrap;
+}
+
+.formula-box {
+  background: #fffdf0;
+  border: 1.5px solid #f3d673;
+  border-left: 6px solid #ca8a04;
+  padding: 14px 22px;
+  margin: 14px 0;
+  border-radius: 6px 12px 12px 6px;
+  text-align: center;
+}
+.formula-box p {
+  font-family: 'Caveat', cursive;
+  font-size: 1.65rem;
+  color: var(--ink);
+  margin: 3px 0;
+}
+
+.energy-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 14px 0;
+  background: #fff;
+  border: 1.5px solid #cbdcf0;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 1.05rem;
+}
+.energy-table th {
+  background: #f1f6fc;
+  color: var(--primary);
+  font-family: 'Caveat', cursive;
+  font-size: 1.45rem;
+  padding: 10px 14px;
+  border-bottom: 2px solid #cbdcf0;
+  border-right: 1px dashed #cbdcf0;
+  text-align: center;
+}
+.energy-table td {
+  padding: 9px 14px;
+  border-bottom: 1px dashed #d8e4f2;
+  border-right: 1px dashed #d8e4f2;
+  text-align: center;
+}
+.energy-table th:last-child, .energy-table td:last-child { border-right: none; }
+.energy-table tr:last-child td { border-bottom: none; }
+
+/* PURE WHITE STUDIO 4D DIAGRAM STAGE */
+.diagram-stage {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px 18px 14px;
+  margin: 18px 0;
+  border: 2px solid #d7e2ef;
+  box-shadow:
+    0 14px 34px rgba(15, 34, 56, 0.08),
+    inset 0 0 0 1px #ffffff;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.stage-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px 10px;
+  border-bottom: 1.5px solid #edf2f7;
+  margin-bottom: 10px;
+}
+.stage-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.badge-4d {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0369a1;
+  background: #f0f9ff;
+  border: 1.5px solid #bae6fd;
+  padding: 3px 11px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+.diagram-stage canvas {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 10px;
+}
+.diagram-caption {
+  font-family: 'Caveat', cursive;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-top: 10px;
+  display: inline-block;
+  padding: 2px 18px;
+  background: #f8f5ff;
+  border: 1px solid #e9d8fd;
+  border-radius: 20px;
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(15, 34, 56, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.28s ease;
+  z-index: 200;
+}
+.back-to-top.show { opacity: 1; visibility: visible; }
+.back-to-top:hover { transform: translateY(-4px) scale(1.06); }
+
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 34px;
+  border-top: 2px dashed rgba(20, 60, 102, 0.28);
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="date-stamp">05 Dec 25</div>
+    <h1>ATOM</h1>
+  </header>
+
+  <!-- ==================== 1. THOMSON'S MODEL OF AN ATOM ==================== -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-circle-dot"></i></div>
+      <h2 class="section-title">1. Thomson's Model of an Atom</h2>
+    </div>
+    <div class="content-card">
+      <div class="split-text-diag">
+        <div>
+          <p><strong>J.J. Thomson</strong> proposed that an atom is a <strong>sphere of positively charged matter</strong> with <strong>electrons embedded in it</strong>.</p>
+          <h3 class="subheading">Failure of Thomson's Model</h3>
+          <ol class="styled-list">
+            <li>It could not explain the origin of several spectral series in the case of hydrogen and other atoms.</li>
+            <li>It failed to explain the large-angle scattering of $\alpha$-particles.</li>
+          </ol>
+        </div>
+
+        <!-- 4D REALISTIC WHITE-BACKGROUND CANVAS 1: THOMSON'S MODEL -->
+        <div class="diagram-stage" style="margin:0">
+          <div class="stage-top-bar">
+            <span class="stage-title">Thomson's Atomic Sphere</span>
+            <span class="badge-4d">4D LIVE 3D-ROTATION</span>
+          </div>
+          <canvas id="cvThomson" data-w="470" data-h="300"></canvas>
+          <div class="diagram-caption">Positively Charged Sphere with Embedded Electrons</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ALPHA PARTICLE SCATTERING EXPERIMENT ==================== -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-radiation"></i></div>
+      <h2 class="section-title">2. Alpha Particle Scattering Experiment</h2>
+    </div>
+    <div class="content-card">
+      <!-- 4D REALISTIC WHITE-BACKGROUND CANVAS 2: ALPHA SCATTERING + GRAPH -->
+      <div class="diagram-stage">
+        <div class="stage-top-bar">
+          <span class="stage-title">Alpha ($\alpha$) Particle Scattering Apparatus &amp; Scattering Curve</span>
+          <span class="badge-4d">4D REAL-TIME SCATTERING</span>
+        </div>
+        <canvas id="cvAlpha" data-w="1120" data-h="380"></canvas>
+        <div class="diagram-caption">Radioactive Source (Pb Chamber) &rarr; Gold Foil &rarr; ZnS Sheet &amp; Detector + Scattering Angle Graph</div>
+      </div>
+
+      <h3 class="subheading">Observations</h3>
+      <ol class="styled-list">
+        <li>Most of the $\alpha$-particles pass straight through the gold foil.</li>
+        <li>A few $\alpha$-particles get deflected through $90^\circ$ or more.</li>
+        <li>A very few $\alpha$-particles, about <strong>1 in 20,000</strong>, get deflected through $180^\circ$.</li>
+      </ol>
+
+      <h3 class="subheading">Significance of Result</h3>
+      <ol class="styled-list">
+        <li>Most of the $\alpha$-particles pass straight through the foil, so <strong>most of the space within atoms must be empty</strong>.</li>
+        <li>To explain large-angle scattering of $\alpha$-particles, Rutherford suggested that all the positive charge and the mass of the atom is concentrated in a very small region, called the <strong>nucleus</strong> of the atom.</li>
+        <li>The nucleus is surrounded by a cloud of electrons, whose total negative charge is equal to the total positive charge on the nucleus so that the atom as a whole is <strong>electrically neutral</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ==================== RUTHERFORD'S MODEL, CLOSEST APPROACH & IMPACT PARAMETER ==================== -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-atom"></i></div>
+      <h2 class="section-title">Rutherford's Model of the Atom</h2>
+    </div>
+    <div class="content-card">
+      <ol class="styled-list">
+        <li>Most of the space inside an atom is empty.</li>
+        <li>The centre of an atom is called the <strong>Nucleus</strong>.</li>
+        <li>The electrons revolve around the nucleus in a circular orbit.</li>
+      </ol>
+
+      <!-- 4D REALISTIC WHITE-BACKGROUND CANVAS 3: DISTANCE OF CLOSEST APPROACH + IMPACT PARAMETER -->
+      <div class="diagram-stage">
+        <div class="stage-top-bar">
+          <span class="stage-title">Distance of Closest Approach ($r_0$) &amp; Impact Parameter ($b$)</span>
+          <span class="badge-4d">4D COULOMB TRAJECTORY</span>
+        </div>
+        <canvas id="cvClosest" data-w="1120" data-h="340"></canvas>
+        <div class="diagram-caption">Left: Head-on $\alpha$-Particle Halting at $r_0$ ($K.E. = U$) &nbsp;|&nbsp; Right: Hyperbolic Deflection vs. Impact Parameter $b$</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3 class="subheading" style="margin-top:0">Distance of Closest Approach ($r_0$)</h3>
+          <p>Energy associated with $\alpha$-particle: &nbsp; $K.E. = \dfrac{1}{2}mv^2$</p>
+          <p>Potential energy between $\alpha$-particle and nucleus of gold foil:</p>
+          <div class="derivation-box" style="margin:8px 0">
+            <div class="derivation-step"><span>$U = \dfrac{Kq_1q_2}{r} = \dfrac{K(2e)(Ze)}{r_0}$</span> <span class="eq-tag">Potential Energy</span></div>
+            <div class="derivation-step"><span>At distance of closest approach: &nbsp; $K.E. = U$</span> <span class="eq-tag">Conservation</span></div>
+            <div class="derivation-step"><span>$\dfrac{1}{2}mv^2 = \dfrac{2KZe^2}{r_0}$</span></div>
+            <div class="derivation-step"><span><strong>$r_0 = \dfrac{4KZe^2}{mv^2}$</strong></span> <span class="eq-tag">Closest Approach</span></div>
+          </div>
+        </div>
+
+        <div class="mini-card purple">
+          <h3 class="subheading" style="margin-top:0">(i) Impact Parameter ($b$)</h3>
+          <p><strong>Impact parameter</strong> is defined as the perpendicular distance of the velocity vector of the $\alpha$-particle from the centre of the nucleus when it is far away from the nucleus.</p>
+          <div class="formula-box" style="margin-top:16px">
+            <p>$$b = \frac{1}{4\pi\varepsilon_0}\frac{Ze^2\cot(\theta/2)}{K.E.}$$</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="subheading">Limitations of Rutherford's Model</h3>
+      <ol class="styled-list">
+        <li>His model failed to explain the <strong>stability of the atom</strong>.</li>
+        <li>Any charged particle that is moving in a circular path would undergo acceleration and radiate energy. Thus, the revolving electron would lose energy and finally fall into the nucleus.</li>
+      </ol>
+
+      <h3 class="subheading">Electron Orbit</h3>
+      <p>When electrons are continuously revolving around the nucleus in a particular orbit, centripetal force is provided by the electrostatic force of attraction:</p>
+      <div class="grid-2">
+        <div class="derivation-box" style="margin:6px 0">
+          <div class="derivation-step"><span>$F_e = F_c$</span> <span class="eq-tag">Force Balance</span></div>
+          <div class="derivation-step"><span>$\dfrac{Kq_1q_2}{r^2} = \dfrac{mv^2}{r} \implies \dfrac{1}{4\pi\varepsilon_0}\dfrac{(Ze)e}{r^2} = \dfrac{mv^2}{r}$</span></div>
+          <div class="derivation-step"><span>$mv^2 = \dfrac{Ze^2}{4\pi\varepsilon_0 r}$</span></div>
+          <div class="derivation-step"><span>Since $K.E. = \dfrac{1}{2}mv^2$: &nbsp; <strong>$K.E. = \dfrac{1}{8\pi\varepsilon_0}\dfrac{Ze^2}{r}$</strong></span> <span class="eq-tag">Kinetic Energy</span></div>
+        </div>
+
+        <div class="derivation-box" style="margin:6px 0">
+          <div class="derivation-step"><span>Potential energy of $e^-$: &nbsp; $U = \dfrac{Kq_1q_2}{r} = \dfrac{K(Ze)(-e)}{r}$</span></div>
+          <div class="derivation-step"><span><strong>$U = -\dfrac{1}{4\pi\varepsilon_0}\dfrac{Ze^2}{r}$</strong></span> <span class="eq-tag">Potential Energy</span></div>
+          <div class="derivation-step"><span>Total energy of $e^-$: &nbsp; $E_T = U + K.E.$</span></div>
+          <div class="derivation-step"><span>$E_T = -\dfrac{Ze^2}{4\pi\varepsilon_0 r} + \dfrac{Ze^2}{8\pi\varepsilon_0 r} = \mathbf{-\dfrac{Ze^2}{8\pi\varepsilon_0 r}}$</span> <span class="eq-tag">Total Energy</span></div>
+        </div>
+      </div>
+      <div class="formula-box">
+        <p>$E_T = -K.E.$ &nbsp;&nbsp;|&nbsp;&nbsp; $U = 2E_T$ &nbsp;&nbsp;|&nbsp;&nbsp; $U = -2K.E.$</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. BOHR'S POSTULATES ==================== -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-orbit"></i></div>
+      <h2 class="section-title">3. Bohr's Postulates</h2>
+    </div>
+    <div class="content-card">
+      <!-- 4D REALISTIC WHITE-BACKGROUND CANVAS 4: RUTHERFORD COLLAPSE VS BOHR 4D ATOM -->
+      <div class="diagram-stage">
+        <div class="stage-top-bar">
+          <span class="stage-title">Rutherford Classical Collapse vs. Bohr's Quantized Stationary Orbits &amp; Photon Transition</span>
+          <span class="badge-4d">4D QUANTUM ORBIT &amp; TRANSITION</span>
+        </div>
+        <canvas id="cvBohr" data-w="1120" data-h="380"></canvas>
+        <div class="diagram-caption">Left: Rutherford Spiral Instability &nbsp;|&nbsp; Right: Bohr's Stable Orbits, Angular Momentum Quantization &amp; $\Delta E = E_2 - E_1 = h\nu$</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="mini-card">
+          <h3 class="subheading" style="margin-top:0">1. Bohr's First Postulate</h3>
+          <p>First postulate states that electrons are continuously revolving around the nucleus in a particular orbit.</p>
+          <div class="formula-box" style="margin:10px 0 0;padding:10px">
+            <p style="font-size:1.45rem">$F_e = F_c \implies \dfrac{KZe^2}{r^2} = \dfrac{mv^2}{r}$</p>
+          </div>
+        </div>
+
+        <div class="mini-card purple">
+          <h3 class="subheading" style="margin-top:0">2. Bohr's Second Postulate</h3>
+          <p>This postulate tells about conservation of energy of revolving electrons. It states that angular momentum of an electron is always equal to an integral multiple of $\dfrac{h}{2\pi}$.</p>
+          <div class="formula-box" style="margin:10px 0 0;padding:10px">
+            <p style="font-size:1.45rem">$L = mvr = \dfrac{nh}{2\pi} \quad (n = 1, 2, 3, \dots)$</p>
+            <p style="font-size:1.25rem">$2\pi r = \dfrac{nh}{mv} = n\lambda \quad\left(\lambda = \dfrac{h}{mv}\right)$</p>
+          </div>
+        </div>
+
+        <div class="mini-card crimson">
+          <h3 class="subheading" style="margin-top:0">3. Bohr's Third Postulate</h3>
+          <p>It states that when we provide energy to the moving electron, it gets excited and moves in a higher energy orbit, revolves there for some time, and releases energy to move back to the ground state.</p>
+          <div class="formula-box" style="margin:10px 0 0;padding:10px">
+            <p style="font-size:1.5rem">$\Delta E = E_2 - E_1 = h\nu$</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VELOCITY, RADIUS & ENERGY OF nth ORBIT ==================== -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-square-root-variable"></i></div>
+      <h2 class="section-title">Velocity ($v_n$), Radius ($r_n$) &amp; Energy ($E_n$) of $n^{\text{th}}$ Orbit</h2>
+    </div>
+    <div class="content-card">
+      <!-- 4D REALISTIC WHITE-BACKGROUND CANVAS 5: QUANTIZED SHELL SCALING (r_n ~ n^2, v_n ~ 1/n, E_n ~ -13.6/n^2) -->
+      <div class="diagram-stage">
+        <div class="stage-top-bar">
+          <span class="stage-title">4D Quantized Orbit Scaling: Radius ($r_n \propto n^2$), Velocity ($v_n \propto 1/n$) &amp; Energy ($E_n = -13.6/n^2\text{ eV}$)</span>
+          <span class="badge-4d">4D REAL-TIME ORBITAL VELOCITY</span>
+        </div>
+        <canvas id="cvOrbits" data-w="1120" data-h="360"></canvas>
+        <div class="diagram-caption">Inner Orbits ($n=1$) Have Smaller Radius &amp; Higher Velocity; Outer Orbits ($n=2, 3, 4$) Expand as $n^2$ and Slow Down as $1/n$</div>
+      </div>
+
+      <div class="grid-2">
+        <!-- VELOCITY OF nth ORBIT -->
+        <div class="mini-card teal">
+          <h3 class="subheading" style="margin-top:0">Velocity of $n^{\text{th}}$ Orbit ($v_n$)</h3>
+          <p>According to Bohr's first postulate, when electrons are continuously revolving around the nucleus in a stable orbit, centripetal force is provided by electrostatic force of attraction:</p>
+          <div class="derivation-box" style="margin:8px 0">
+            <div class="derivation-step"><span>$F_c = F_e \implies \dfrac{mv_n^2}{r_n} = \dfrac{KZe^2}{r_n^2} \implies r_n = \dfrac{KZe^2}{mv_n^2}$</span> <span class="eq-tag">(1)</span></div>
+            <div class="derivation-step"><span>Acc. to Bohr's 2nd postulate: &nbsp; $L = mv_n r_n = \dfrac{nh}{2\pi} \implies r_n = \dfrac{nh}{2\pi m v_n}$</span> <span class="eq-tag">(2)</span></div>
+            <div class="derivation-step"><span>From eq. (1) and (2): &nbsp; $\dfrac{KZe^2}{mv_n^2} = \dfrac{nh}{2\pi m v_n}$</span></div>
+            <div class="derivation-step"><span><strong>$v_n = \dfrac{2\pi KZe^2}{nh}$</strong></span> <span class="eq-tag">$v_n \propto \dfrac{Z}{n}$</span></div>
+            <div class="derivation-step"><span>For hydrogen ($Z = 1$):</span> <strong>$v_n \propto \dfrac{1}{n}$</strong></div>
+          </div>
+        </div>
+
+        <!-- RADIUS OF nth ORBIT -->
+        <div class="mini-card">
+          <h3 class="subheading" style="margin-top:0">Radius of $n^{\text{th}}$ Orbit ($r_n$)</h3>
+          <p>According to Bohr's first and second postulates:</p>
+          <div class="derivation-box" style="margin:8px 0">
+            <div class="derivation-step"><span>$\dfrac{KZe^2}{r_n} = mv_n^2 \implies v_n^2 = \dfrac{KZe^2}{mr_n}$</span> <span class="eq-tag">(1)</span></div>
+            <div class="derivation-step"><span>$L = mv_n r_n = \dfrac{nh}{2\pi} \implies v_n = \dfrac{nh}{2\pi m r_n} \implies v_n^2 = \dfrac{n^2 h^2}{4\pi^2 m^2 r_n^2}$</span> <span class="eq-tag">(2)</span></div>
+            <div class="derivation-step"><span>From eq. (1) and (2): &nbsp; $\dfrac{KZe^2}{mr_n} = \dfrac{n^2 h^2}{4\pi^2 m^2 r_n^2}$</span></div>
+            <div class="derivation-step"><span><strong>$r_n = \dfrac{n^2 h^2}{4\pi^2 m KZe^2}$</strong></span> <span class="eq-tag">$r_n \propto \dfrac{n^2}{Z}$</span></div>
+            <div class="derivation-step"><span>For hydrogen ($Z = 1$):</span> <strong>$r_n \propto n^2$</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENERGY OF nth ORBIT -->
+      <h3 class="subheading">Energy of $n^{\text{th}}$ Orbit ($E_n$)</h3>
+      <p>Total energy of a moving $e^-$ in a particular orbit:</p>
+      <div class="derivation-box">
+        <div class="derivation-step"><span>$E_n = -\dfrac{Ze^2}{8\pi\varepsilon_0 r_n}$</span> <span class="eq-tag">(1)</span></div>
+        <div class="derivation-step"><span>Putting $r_n = \dfrac{n^2 h^2}{4\pi^2 m KZe^2}$ in eq. (1): &nbsp; $E_n = -\dfrac{Ze^2}{8\pi\varepsilon_0 \left(\dfrac{n^2 h^2}{4\pi^2 m KZe^2}\right)} = -\dfrac{Z^2 e^4 \cdot 4\pi^2 m K}{8\pi\varepsilon_0 n^2 h^2}$</span></div>
+        <div class="derivation-step"><span><strong>$E_n = -\dfrac{13.6\, Z^2}{n^2}\text{ eV}$</strong></span> <span class="eq-tag">$E_n \propto \dfrac{1}{n^2}$</span></div>
+        <div class="derivation-step"><span>For hydrogen ($Z = 1$):</span> <strong>$E_n = -\dfrac{13.6}{n^2}\text{ eV}$</strong></div>
+      </div>
+
+      <table class="energy-table">
+        <thead>
+          <tr>
+            <th>$E_1 \; (n=1)$</th>
+            <th>$E_2 \; (n=2)$</th>
+            <th>$E_3 \; (n=3)$</th>
+            <th>$E_4 \; (n=4)$</th>
+            <th>$E_5 \; (n=5)$</th>
+            <th>$E_\infty \; (n=\infty)$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>$-\dfrac{13.6}{1^2} = \mathbf{-13.6\text{ eV}}$</td>
+            <td>$-\dfrac{13.6}{2^2} = \mathbf{-3.4\text{ eV}}$</td>
+            <td>$-\dfrac{13.6}{9} = \mathbf{-1.51\text{ eV}}$</td>
+            <td>$-\dfrac{13.6}{16} = \mathbf{-0.85\text{ eV}}$</td>
+            <td>$-\dfrac{13.6}{25} = \mathbf{-0.54\text{ eV}}$</td>
+            <td>$-\dfrac{13.6}{\infty} = \mathbf{0\text{ eV}}$</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ==================== HYDROGEN SPECTRUM SERIES ==================== -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-rainbow"></i></div>
+      <h2 class="section-title">Hydrogen Spectrum Series</h2>
+    </div>
+    <div class="content-card">
+      <!-- 4D REALISTIC WHITE-BACKGROUND CANVAS 6: HYDROGEN SPECTRUM ENERGY LEVEL TRANSITIONS -->
+      <div class="diagram-stage">
+        <div class="stage-top-bar">
+          <span class="stage-title">Hydrogen Spectral Series: Lyman, Balmer, Paschen, Brackett &amp; Pfund Transitions</span>
+          <span class="badge-4d">4D LIVE PHOTON EMISSION</span>
+        </div>
+        <canvas id="cvSpectrum" data-w="1120" data-h="450"></canvas>
+        <div class="diagram-caption">Animated Quantum Jumps from $n = 7 \to 1$ Across Ultraviolet (Lyman), Visible (Balmer), and Infrared (Paschen, Brackett, Pfund) Regions</div>
+      </div>
+
+      <table class="energy-table">
+        <thead>
+          <tr>
+            <th>Spectral Series</th>
+            <th>Lower Level ($n_f$)</th>
+            <th>Electromagnetic Region</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Lyman Series</strong></td><td>$n_f = 1$</td><td>Ultraviolet</td></tr>
+          <tr><td><strong>Balmer Series</strong></td><td>$n_f = 2$</td><td>Visible</td></tr>
+          <tr><td><strong>Paschen Series</strong></td><td>$n_f = 3$</td><td>Infrared</td></tr>
+          <tr><td><strong>Brackett Series</strong></td><td>$n_f = 4$</td><td>Infrared</td></tr>
+          <tr><td><strong>Pfund Series</strong></td><td>$n_f = 5$</td><td>Infrared</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="subheading">Wave Number &amp; Rydberg's Formula</h3>
+      <p>According to Bohr's third postulate:</p>
+      <div class="derivation-box">
+        <div class="derivation-step"><span>$\Delta E = E_2 - E_1 = h\nu$</span></div>
+        <div class="derivation-step"><span>$\left(\dfrac{-13.6}{n_i^2}\right) - \left(\dfrac{-13.6}{n_f^2}\right) = h\nu$</span></div>
+        <div class="derivation-step"><span>$13.6\text{ eV}\left[\dfrac{1}{n_f^2} - \dfrac{1}{n_i^2}\right] = \dfrac{hc}{\lambda}$</span></div>
+        <div class="derivation-step"><span>$\dfrac{1}{\lambda} = \dfrac{13.6}{hc}\left[\dfrac{1}{n_f^2} - \dfrac{1}{n_i^2}\right]$</span></div>
+        <div class="derivation-step"><span><strong>$\dfrac{1}{\lambda} = R\left[\dfrac{1}{n_f^2} - \dfrac{1}{n_i^2}\right]$</strong></span> <span class="eq-tag">Rydberg's Constant: $R = 1.097 \times 10^7\text{ m}^{-1}$</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LIMITATIONS OF BOHR'S THEORY ==================== -->
+  <section class="content-section">
+    <div class="section-header">
+      <div class="section-icon"><i class="fas fa-triangle-exclamation"></i></div>
+      <h2 class="section-title">Limitations of Bohr's Theory</h2>
+    </div>
+    <div class="content-card">
+      <ol class="styled-list">
+        <li>This theory is applicable only to <strong>hydrogen-like single-electron atoms</strong> and fails in the case of atoms with two or more electrons.</li>
+        <li>In the spectrum of hydrogen, certain spectral lines are not single lines, but a group of closely spaced lines with slightly different frequencies. Bohr's theory could not explain these fine features of the hydrogen spectrum.</li>
+        <li>It does not explain why only <strong>circular orbits</strong> should be chosen when <strong>elliptical orbits</strong> are also possible.</li>
+        <li>It does not explain the further splitting of spectral lines in a magnetic field (<strong>Zeeman effect</strong>) or in an electric field (<strong>Stark effect</strong>).</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <p>ATOM &bull; Complete Illustrated Notes (05 Dec 25)</p>
+  </footer>
+</div>
+
+<div class="back-to-top" id="backToTop"><i class="fas fa-chevron-up"></i></div>
+
+<script>
+// Back to top button
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.pageYOffset > 350) backToTop.classList.add('show');
+  else backToTop.classList.remove('show');
+});
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Retina/HiDPI Canvas Setup Helper
+function setupCanvas(id) {
+  const cv = document.getElementById(id);
+  const w = parseInt(cv.dataset.w, 10);
+  const h = parseInt(cv.dataset.h, 10);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  cv.width = w * dpr;
+  cv.height = h * dpr;
+  cv.style.aspectRatio = `${w} / ${h}`;
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { cv, ctx, w, h };
+}
+
+// Helper: Draw realistic 3D studio-lit sphere on white background
+function draw3DSphere(ctx, x, y, r, colorLight, colorMid, colorDark, label) {
+  ctx.save();
+  const grad = ctx.createRadialGradient(x - r * 0.34, y - r * 0.34, r * 0.08, x, y, r);
+  grad.addColorStop(0, colorLight);
+  grad.addColorStop(0.45, colorMid);
+  grad.addColorStop(1, colorDark);
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  // Specular rim highlight
+  ctx.beginPath();
+  ctx.arc(x - r * 0.3, y - r * 0.32, r * 0.24, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  ctx.fill();
+  if (label) {
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `700 ${Math.max(10, r * 0.95)}px "JetBrains Mono", monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, x, y + 0.5);
+  }
+  ctx.restore();
+}
+
+function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.2) {
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  const head = 8;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+  ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawSubtleWhiteGrid(ctx, w, h) {
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(15, 34, 56, 0.045)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = 28; x < w; x += 28) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+  for (let y = 28; y < h; y += 28) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+  ctx.stroke();
+}
+
+// =========================================================================
+// 1. 4D THOMSON'S PLUM PUDDING SPHERE (True 3D Volumetric Rotation + Depth)
+// =========================================================================
+const thomson = setupCanvas('cvThomson');
+const thomsonElectrons = [];
+for (let i = 0; i < 16; i++) {
+  const phi = Math.acos(1 - 2 * (i + 0.5) / 16);
+  const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+  const rad = 0.35 + (i % 3) * 0.23;
+  thomsonElectrons.push({
+    x: rad * Math.sin(phi) * Math.cos(theta),
+    y: rad * Math.cos(phi),
+    z: rad * Math.sin(phi) * Math.sin(theta),
+    phase: i * 0.7
+  });
+}
+
+function renderThomson(t) {
+  const { ctx, w, h } = thomson;
+  drawSubtleWhiteGrid(ctx, w, h);
+
+  const cx = 195, cy = 148, R = 98;
+  // Soft studio shadow on white floor
+  const shGrad = ctx.createRadialGradient(cx, cy + R + 16, 10, cx, cy + R + 16, R * 0.92);
+  shGrad.addColorStop(0, 'rgba(15, 23, 42, 0.16)');
+  shGrad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+  ctx.fillStyle = shGrad;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy + R + 16, R * 0.9, 14, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  const rotY = t * 0.55;
+  const rotX = 0.25 * Math.sin(t * 0.4);
+  const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+  const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+  const pts = thomsonElectrons.map(e => {
+    const jitter = 0.025 * Math.sin(t * 2.5 + e.phase);
+    let x = e.x * (1 + jitter), y = e.y * (1 + jitter), z = e.z * (1 + jitter);
+    const x1 = x * cosY - z * sinY;
+    const z1 = x * sinY + z * cosY;
+    const y2 = y * cosX - z1 * sinX;
+    const z2 = y * sinX + z1 * cosX;
+    const scale = 1 / (1 - z2 * 0.22);
+    return { px: cx + x1 * R * scale, py: cy + y2 * R * scale, z: z2, s: scale };
+  }).sort((a, b) => a.z - b.z);
+
+  // Back half electrons
+  pts.filter(p => p.z < 0).forEach(p => {
+    ctx.globalAlpha = 0.45 + (p.z + 1) * 0.25;
+    draw3DSphere(ctx, p.px, p.py, 7.5 * p.s, '#e0f2fe', '#0284c7', '#075985', '−');
+  });
+  ctx.globalAlpha = 1;
+
+  // Translucent 3D Positively Charged Sphere
+  const spGrad = ctx.createRadialGradient(cx - 32, cy - 34, 10, cx, cy, R);
+  spGrad.addColorStop(0, 'rgba(255, 241, 242, 0.86)');
+  spGrad.addColorStop(0.38, 'rgba(251, 113, 133, 0.58)');
+  spGrad.addColorStop(0.78, 'rgba(225, 29, 72, 0.50)');
+  spGrad.addColorStop(1, 'rgba(136, 19, 55, 0.68)');
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.fillStyle = spGrad;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(190, 18, 60, 0.45)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Subtle + signs floating inside positive sphere
+  ctx.fillStyle = 'rgba(159, 18, 57, 0.45)';
+  ctx.font = '700 16px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  [[-42,-36],[46,-28],[-52,22],[40,42],[0,-56],[12,62]].forEach(([dx, dy]) => {
+    ctx.fillText('+', cx + dx, cy + dy);
+  });
+
+  // Front half electrons
+  pts.filter(p => p.z >= 0).forEach(p => {
+    draw3DSphere(ctx, p.px, p.py, 8.2 * p.s, '#ffffff', '#0ea5e9', '#0369a1', '−');
+  });
+
+  // Glassy surface reflection arc
+  ctx.beginPath();
+  ctx.arc(cx, cy, R - 5, -2.55, -1.65);
+  ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // Crisp labels on white
+  const frontE = pts[pts.length - 1];
+  ctx.strokeStyle = '#be123c';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(cx + R * 0.72, cy - R * 0.62);
+  ctx.lineTo(318, 72);
+  ctx.lineTo(334, 72);
+  ctx.stroke();
+  ctx.fillStyle = '#9f1239';
+  ctx.font = '700 18px "Caveat", cursive';
+  ctx.textAlign = 'left';
+  ctx.fillText('Positively', 340, 66);
+  ctx.fillText('charged matter', 340, 86);
+
+  ctx.strokeStyle = '#0369a1';
+  ctx.beginPath();
+  ctx.moveTo(frontE.px + 8, frontE.py);
+  ctx.lineTo(318, 198);
+  ctx.lineTo(334, 198);
+  ctx.stroke();
+  ctx.fillStyle = '#0369a1';
+  ctx.fillText('Embedded', 340, 194);
+  ctx.fillText('electrons (−)', 340, 214);
+}
+
+// =========================================================================
+// 2. 4D ALPHA PARTICLE SCATTERING EXPERIMENT + SCATTERING GRAPH (WHITE BG)
+// =========================================================================
+const alpha = setupCanvas('cvAlpha');
+const alphaParticles = [];
+const scintFlashes = [];
+let alphaSpawnTimer = 0;
+
+function spawnAlpha() {
+  const r = Math.random();
+  let mode = 'straight';
+  let angle = (Math.random() - 0.5) * 0.08;
+  if (r > 0.88) {
+    mode = 'back';
+    angle = Math.PI + (Math.random() - 0.5) * 0.25;
+  } else if (r > 0.66) {
+    mode = 'large';
+    const sign = Math.random() < 0.5 ? 1 : -1;
+    angle = sign * (0.45 + Math.random() * 1.45);
+  }
+  alphaParticles.push({
+    x: 162, y: 196 + (Math.random() - 0.5) * 8,
+    vx: 4.3, vy: 0,
+    scattered: false,
+    targetAngle: angle,
+    mode,
+    trail: []
+  });
+}
+
+function renderAlpha(t, dt) {
+  const { ctx, w, h } = alpha;
+  drawSubtleWhiteGrid(ctx, w, h);
+
+  // LEFT STAGE (0..710): 3D Experimental Apparatus on pure white
+  const foilX = 420, foilY = 196, screenR = 148;
+
+  // Curved 3D ZnS Fluorescent Screen
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(foilX, foilY, screenR, -2.55, 2.55);
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 14;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(foilX, foilY, screenR - 2, -2.55, 2.55);
+  ctx.strokeStyle = '#10b981';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.restore();
+
+  // Moving Detector / Microscope rotating gently around ZnS screen
+  const detAng = -0.75 + 0.55 * Math.sin(t * 0.6);
+  const dx = foilX + (screenR + 18) * Math.cos(detAng);
+  const dy = foilY + (screenR + 18) * Math.sin(detAng);
+  ctx.save();
+  ctx.translate(dx, dy);
+  ctx.rotate(detAng);
+  ctx.fillStyle = '#334155';
+  ctx.fillRect(0, -10, 44, 20);
+  ctx.fillStyle = '#64748b';
+  ctx.fillRect(42, -7, 16, 14);
+  ctx.restore();
+  ctx.fillStyle = '#0f2238';
+  ctx.font = '700 18px "Caveat", cursive';
+  ctx.textAlign = 'left';
+  ctx.fillText('Detector', dx + 20, dy - 16);
+
+  // Metallic Lead (Pb) Chamber with Radioactive Source
+  const pbGrad = ctx.createLinearGradient(34, 146, 34, 246);
+  pbGrad.addColorStop(0, '#64748b');
+  pbGrad.addColorStop(0.5, '#334155');
+  pbGrad.addColorStop(1, '#1e293b');
+  ctx.fillStyle = pbGrad;
+  ctx.beginPath();
+  ctx.roundRect(36, 146, 118, 100, 10);
+  ctx.fill();
+  // Collimator channel
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(108, 187, 50, 18);
+  // Glowing radioactive core
+  draw3DSphere(ctx, 88, 196, 17, '#fef08a', '#f59e0b', '#b45309', 'Ra');
+
+  // Collimator Lead Slit
+  ctx.fillStyle = '#475569';
+  ctx.fillRect(230, 142, 14, 44);
+  ctx.fillRect(230, 206, 14, 44);
+
+  // Shimmering 3D Thin Gold Foil Sheet
+  const goldGrad = ctx.createLinearGradient(foilX - 8, foilY - 62, foilX + 10, foilY + 62);
+  goldGrad.addColorStop(0, '#fef08a');
+  goldGrad.addColorStop(0.4, '#f59e0b');
+  goldGrad.addColorStop(0.75, '#eab308');
+  goldGrad.addColorStop(1, '#a16207');
+  ctx.save();
+  ctx.shadowColor = 'rgba(180, 83, 9, 0.28)';
+  ctx.shadowBlur = 10;
+  ctx.fillStyle = goldGrad;
+  ctx.beginPath();
+  ctx.moveTo(foilX - 4, foilY - 64);
+  ctx.lineTo(foilX + 10, foilY - 52);
+  ctx.lineTo(foilX + 10, foilY + 64);
+  ctx.lineTo(foilX - 4, foilY + 52);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#92400e';
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+  ctx.restore();
+
+  // Spawn & animate alpha particles
+  alphaSpawnTimer += dt;
+  if (alphaSpawnTimer > 0.14) {
+    spawnAlpha();
+    alphaSpawnTimer = 0;
+  }
+
+  for (let i = alphaParticles.length - 1; i >= 0; i--) {
+    const p = alphaParticles[i];
+    p.trail.push({ x: p.x, y: p.y });
+    if (p.trail.length > 14) p.trail.shift();
+
+    if (!p.scattered && p.x >= foilX) {
+      p.scattered = true;
+      const spd = 4.3;
+      p.vx = spd * Math.cos(p.targetAngle);
+      p.vy = spd * Math.sin(p.targetAngle);
+    }
+    p.x += p.vx;
+    p.y += p.vy;
+
+    // Draw trail
+    if (p.trail.length > 1) {
+      ctx.beginPath();
+      ctx.moveTo(p.trail[0].x, p.trail[0].y);
+      for (let k = 1; k < p.trail.length; k++) ctx.lineTo(p.trail[k].x, p.trail[k].y);
+      ctx.strokeStyle = p.mode === 'back' ? 'rgba(220,38,38,0.65)' : (p.mode === 'large' ? 'rgba(217,119,6,0.55)' : 'rgba(2,132,199,0.5)');
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+    }
+
+    // Draw particle orb
+    const col = p.mode === 'back' ? ['#fee2e2','#ef4444','#991b1b'] : (p.mode === 'large' ? ['#fef3c7','#f59e0b','#b45309'] : ['#e0f2fe','#0ea5e9','#0369a1']);
+    draw3DSphere(ctx, p.x, p.y, 4.4, col[0], col[1], col[2]);
+
+    // Check screen hit
+    const dist = Math.hypot(p.x - foilX, p.y - foilY);
+    if (p.scattered && dist >= screenR - 5) {
+      if (p.x > foilX - screenR * 0.85) {
+        scintFlashes.push({ x: p.x, y: p.y, life: 1 });
+      }
+      alphaParticles.splice(i, 1);
+    } else if (p.x < 160 && p.scattered) {
+      alphaParticles.splice(i, 1);
+    }
+  }
+
+  // Scintillation flashes on ZnS screen
+  for (let i = scintFlashes.length - 1; i >= 0; i--) {
+    const f = scintFlashes[i];
+    f.life -= dt * 1.8;
+    if (f.life <= 0) { scintFlashes.splice(i, 1); continue; }
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, 9 * (1.2 - f.life * 0.4), 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(16, 185, 129, ${f.life * 0.85})`;
+    ctx.fill();
+  }
+
+  // Apparatus Annotations
+  ctx.fillStyle = '#0f2238';
+  ctx.font = '700 18px "Caveat", cursive';
+  ctx.textAlign = 'center';
+  ctx.fillText('Pb Chamber', 95, 134);
+  ctx.fillText('Radioactive Substance', 95, 270);
+  ctx.fillStyle = '#0369a1';
+  ctx.fillText('α-particles', 200, 178);
+  ctx.fillStyle = '#92400e';
+  ctx.fillText('Gold Foil', foilX, 120);
+  ctx.fillStyle = '#047857';
+  ctx.fillText('ZnS Sheet', foilX + 90, 355);
+  ctx.fillStyle = '#dc2626';
+  ctx.font = '700 16px "Kalam", cursive';
+  ctx.fillText('180° (1 in 20,000)', 300, 224);
+
+  // RIGHT STAGE (730..1095): Scattering Graph N(θ) vs θ on Pure White
+  ctx.save();
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.roundRect(726, 26, 372, 326, 12);
+  ctx.fill();
+  ctx.stroke();
+
+  const gx0 = 782, gy0 = 298, gw = 286, gh = 224;
+  drawArrow(ctx, gx0, gy0, gx0 + gw, gy0, '#0f2238', 2.2);
+  drawArrow(ctx, gx0, gy0, gx0, gy0 - gh, '#0f2238', 2.2);
+
+  // Steep Rutherford curve N ∝ 1/sin^4(θ/2)
+  ctx.beginPath();
+  for (let i = 0; i <= 100; i++) {
+    const u = i / 100; // 0 to 1
+    const px = gx0 + 18 + u * (gw - 34);
+    const py = gy0 - 12 - (gh - 28) * Math.exp(-5.4 * u);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = '#b91c1c';
+  ctx.lineWidth = 3.5;
+  ctx.stroke();
+
+  // Animated tracing marker along curve
+  const uAnim = (t * 0.28) % 1;
+  const mx = gx0 + 18 + uAnim * (gw - 34);
+  const my = gy0 - 12 - (gh - 28) * Math.exp(-5.4 * uAnim);
+  draw3DSphere(ctx, mx, my, 6, '#fee2e2', '#ef4444', '#991b1b');
+
+  ctx.fillStyle = '#143c66';
+  ctx.font = '700 20px "Caveat", cursive';
+  ctx.textAlign = 'center';
+  ctx.fillText('Scattered α-Particles vs. Angle', 912, 56);
+  ctx.font = '700 16px "Kalam", cursive';
+  ctx.fillText('Scattering angle (θ) →', gx0 + gw / 2, 332);
+  ctx.save();
+  ctx.translate(752, gy0 - gh / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('No. of scattered α-particles →', 0, 0);
+  ctx.restore();
+  ctx.restore();
+}
+
+// =========================================================================
+// 3. 4D DISTANCE OF CLOSEST APPROACH (r0) & IMPACT PARAMETER (b) (WHITE BG)
+// =========================================================================
+const closest = setupCanvas('cvClosest');
+
+function renderClosest(t) {
+  const { ctx, w, h } = closest;
+  drawSubtleWhiteGrid(ctx, w, h);
+
+  // Divider
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([6, 6]);
+  ctx.beginPath();
+  ctx.moveTo(548, 18); ctx.lineTo(548, h - 18);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // --- LEFT PANEL: DISTANCE OF CLOSEST APPROACH (r0) ---
+  ctx.fillStyle = '#143c66';
+  ctx.font = '700 22px "Caveat", cursive';
+  ctx.textAlign = 'center';
+  ctx.fillText('Distance of Closest Approach (r₀)', 274, 34);
+
+  const nucX = 436, nucY = 166;
+  // Concentric electric field ripples around gold nucleus
+  for (let i = 1; i <= 3; i++) {
+    ctx.beginPath();
+    ctx.arc(nucX, nucY, 34 + i * 26 + ((t * 18) % 26), 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(217, 119, 6, ${0.22 - i * 0.05})`;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+  draw3DSphere(ctx, nucX, nucY, 30, '#fef08a', '#f59e0b', '#92400e', '+Ze');
+  ctx.fillStyle = '#92400e';
+  ctx.font = '700 18px "Caveat", cursive';
+  ctx.fillText('Gold Nucleus', nucX, nucY + 50);
+
+  // Alpha particle oscillating smoothly: approaches r0, slows down to v=0, rebounds
+  const cycle = (t * 0.55) % 2; // 0..1 approach, 1..2 rebound
+  const u = cycle <= 1 ? Math.sin(cycle * Math.PI / 2) : Math.sin((2 - cycle) * Math.PI / 2);
+  const startX = 68, stopX = 304;
+  const ax = startX + u * (stopX - startX);
+
+  // Axis line
+  ctx.strokeStyle = 'rgba(15, 34, 56, 0.25)';
+  ctx.setLineDash([5, 5]);
+  ctx.beginPath();
+  ctx.moveTo(46, nucY); ctx.lineTo(nucX - 32, nucY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Bracket showing r0 between stopX and nucX
+  ctx.strokeStyle = '#b91c1c';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(stopX, nucY + 26); ctx.lineTo(stopX, nucY + 40);
+  ctx.moveTo(nucX, nucY + 34); ctx.lineTo(nucX, nucY + 40);
+  ctx.moveTo(stopX, nucY + 38); ctx.lineTo(nucX, nucY + 38);
+  ctx.stroke();
+  ctx.fillStyle = '#b91c1c';
+  ctx.font = '700 19px "Caveat", cursive';
+  ctx.fillText('r₀ (Closest Approach)', (stopX + nucX) / 2, nucY + 60);
+
+  // Stop marker
+  ctx.beginPath();
+  ctx.arc(stopX, nucY, 5, 0, Math.PI * 2);
+  ctx.fillStyle = '#b91c1c';
+  ctx.fill();
+  ctx.font = '700 13px "Kalam", cursive';
+  ctx.fillText('v = 0 (K.E. = U)', stopX, nucY - 28);
+
+  // Draw live α-particle
+  draw3DSphere(ctx, ax, nucY, 13, '#fee2e2', '#ef4444', '#991b1b', 'α');
+  const dir = cycle <= 1 ? 1 : -1;
+  const speedFrac = Math.max(0.05, 1 - u);
+  drawArrow(ctx, ax + dir * 16, nucY, ax + dir * (16 + 44 * speedFrac), nucY, '#0284c7', 2.4);
+
+  // Live Energy Conversion Bars (K.E. <-> U)
+  const keFrac = Math.max(0.02, 1 - u * u);
+  const uFrac = 1 - keFrac;
+  ctx.fillStyle = '#f8fafc';
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.beginPath(); ctx.roundRect(42, 260, 464, 58, 10); ctx.fill(); ctx.stroke();
+
+  ctx.textAlign = 'left';
+  ctx.font = '700 13px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#0369a1';
+  ctx.fillText('K.E. (½mv²)', 56, 282);
+  ctx.fillStyle = '#e0f2fe'; ctx.fillRect(160, 270, 326, 13);
+  ctx.fillStyle = '#0284c7'; ctx.fillRect(160, 270, 326 * keFrac, 13);
+
+  ctx.fillStyle = '#b45309';
+  ctx.fillText('P.E. (U)', 56, 306);
+  ctx.fillStyle = '#fef3c7'; ctx.fillRect(160, 294, 326, 13);
+  ctx.fillStyle = '#f59e0b'; ctx.fillRect(160, 294, 326 * uFrac, 13);
+
+  // --- RIGHT PANEL: IMPACT PARAMETER (b) ---
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#512080';
+  ctx.font = '700 22px "Caveat", cursive';
+  ctx.fillText('Impact Parameter (b) & Deflection Angle (θ)', 834, 34);
+
+  const cx2 = 885, cy2 = 188;
+  draw3DSphere(ctx, cx2, cy2, 22, '#fef08a', '#f59e0b', '#92400e', '+Ze');
+  ctx.fillStyle = '#92400e';
+  ctx.font = '700 17px "Caveat", cursive';
+  ctx.fillText('Nucleus', cx2, cy2 + 40);
+
+  // Central axis
+  ctx.strokeStyle = '#94a3b8';
+  ctx.setLineDash([6, 4]);
+  ctx.beginPath(); ctx.moveTo(576, cy2); ctx.lineTo(1078, cy2); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 3 trajectories: small b (large θ), medium b, large b (small θ)
+  const paths = [
+    { b: -86, col: '#0284c7', endX: 1080, endY: 74, ctrlX: 895, ctrlY: 100 },
+    { b: -44, col: '#7c3aed', endX: 1020, endY: 42, ctrlX: 855, ctrlY: 142 },
+    { b: 48, col: '#059669', endX: 1045, endY: 318, ctrlX: 865, ctrlY: 238 }
+  ];
+
+  paths.forEach((tr, idx) => {
+    const sy = cy2 + tr.b;
+    ctx.beginPath();
+    ctx.moveTo(582, sy);
+    ctx.quadraticCurveTo(tr.ctrlX, tr.ctrlY, tr.endX, tr.endY);
+    ctx.strokeStyle = tr.col;
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+
+    // Animated particle along quadratic Bezier
+    const s = (t * 0.42 + idx * 0.33) % 1;
+    const inv = 1 - s;
+    const bx = inv * inv * 582 + 2 * inv * s * tr.ctrlX + s * s * tr.endX;
+    const by = inv * inv * sy + 2 * inv * s * tr.ctrlY + s * s * tr.endY;
+    draw3DSphere(ctx, bx, by, 6.5, '#ffffff', tr.col, '#0f172a');
+  });
+
+  // Explicit Impact Parameter b dimension indicator
+  const bxLine = 656;
+  ctx.strokeStyle = '#dc2626';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(bxLine, cy2); ctx.lineTo(bxLine, cy2 - 86);
+  ctx.stroke();
+  drawArrow(ctx, bxLine, cy2 - 43, bxLine, cy2 - 86, '#dc2626', 2);
+  drawArrow(ctx, bxLine, cy2 - 43, bxLine, cy2, '#dc2626', 2);
+  ctx.fillStyle = '#dc2626';
+  ctx.font = '700 20px "Caveat", cursive';
+  ctx.textAlign = 'right';
+  ctx.fillText('b (Impact', bxLine - 8, cy2 - 48);
+  ctx.fillText('Parameter)', bxLine - 8, cy2 - 28);
+
+  // Velocity vector initial tangent
+  ctx.strokeStyle = 'rgba(124, 58, 237, 0.4)';
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(582, cy2 - 44); ctx.lineTo(1060, cy2 - 44); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#512080';
+  ctx.font = '700 18px "Caveat", cursive';
+  ctx.textAlign = 'left';
+  ctx.fillText('θ (Scattering angle)', 930, 128);
+}
+
+// =========================================================================
+// 4. 4D RUTHERFORD COLLAPSE VS BOHR'S 3D QUANTIZED ATOM (WHITE BG)
+// =========================================================================
+const bohr = setupCanvas('cvBohr');
+const bohrTrail = [];
+
+function renderBohr(t) {
+  const { ctx, w, h } = bohr;
+  drawSubtleWhiteGrid(ctx, w, h);
+
+  // Divider
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([6, 6]);
+  ctx.beginPath(); ctx.moveTo(396, 18); ctx.lineTo(396, h - 18); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // --- LEFT: RUTHERFORD'S LIMITATION (Spiraling Electron Radiating Energy) ---
+  const rx = 198, ry = 196;
+  ctx.fillStyle = '#b91c1c';
+  ctx.font = '700 22px "Caveat", cursive';
+  ctx.textAlign = 'center';
+  ctx.fillText("Rutherford's Limitation: Unstable Atom", rx, 34);
+
+  // Draw decaying spiral track
+  ctx.beginPath();
+  for (let a = 0; a <= Math.PI * 6; a += 0.08) {
+    const rad = 112 * (1 - a / (Math.PI * 6.6));
+    const px = rx + rad * Math.cos(a);
+    const py = ry + rad * Math.sin(a) * 0.72;
+    if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = 'rgba(185, 28, 28, 0.35)';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([4, 4]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  draw3DSphere(ctx, rx, ry, 18, '#fef08a', '#f59e0b', '#92400e', '+');
+
+  // Animated spiralling electron falling into nucleus
+  const spProg = (t * 0.32) % 1;
+  const spAng = spProg * Math.PI * 6;
+  const spRad = 112 * (1 - spProg * 0.88);
+  const ex = rx + spRad * Math.cos(spAng);
+  const ey = ry + spRad * Math.sin(spAng) * 0.72;
+
+  // Radiating energy waves off accelerating electron
+  for (let r = 1; r <= 2; r++) {
+    ctx.beginPath();
+    ctx.arc(ex, ey, 8 + ((t * 42 + r * 14) % 28), 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(239, 68, 68, 0.45)';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  }
+  draw3DSphere(ctx, ex, ey, 8, '#e0f2fe', '#0284c7', '#075985', '−');
+
+  ctx.fillStyle = '#7f1d1d';
+  ctx.font = '700 15px "Kalam", cursive';
+  ctx.fillText('Accelerating e⁻ radiates energy', rx, 326);
+  ctx.fillText('& falls into the nucleus', rx, 348);
+
+  // --- RIGHT: 4D BOHR'S QUANTIZED ATOM + EXCITATION & PHOTON EMISSION ---
+  const bx = 746, by = 198;
+  ctx.fillStyle = '#143c66';
+  ctx.font = '700 23px "Caveat", cursive';
+  ctx.fillText("Bohr's Stable Orbits (1st, 2nd & 3rd Postulates)", bx, 34);
+
+  const tilt = 0.56;
+  const r1 = 82, r2 = 152, r3 = 216;
+
+  // 3D Perspective Quantized Orbits (n=1, 2, 3)
+  [
+    { r: r3, label: 'n = 3 (E₃)', col: 'rgba(124, 58, 237, 0.35)' },
+    { r: r2, label: 'n = 2 (E₂)', col: 'rgba(2, 132, 199, 0.55)' },
+    { r: r1, label: 'n = 1 (E₁ Ground)', col: 'rgba(5, 150, 105, 0.65)' }
+  ].forEach(orb => {
+    ctx.beginPath();
+    ctx.ellipse(bx, by, orb.r, orb.r * tilt, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = orb.col;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+    ctx.fillStyle = '#334155';
+    ctx.font = '700 14px "Kalam", cursive';
+    ctx.textAlign = 'left';
+    ctx.fillText(orb.label, bx + orb.r + 10, by + 4);
+  });
+
+  // 4-phase quantum cycle (0..2.2s orbit n=1, 2.2..3.2s absorb & jump to n=2, 3.2..5.5s orbit n=2, 5.5..6.8s drop to n=1 & emit photon)
+  const phase = t % 7.0;
+  let curR = r1;
+  let stateText = 'Ground State (n = 1): Stable Orbit (L = nh/2π)';
+  let photonMode = null; // 'absorb' or 'emit'
+  let photonProg = 0;
+
+  if (phase < 2.2) {
+    curR = r1;
+  } else if (phase < 3.1) {
+    const f = (phase - 2.2) / 0.9;
+    curR = r1 + (r2 - r1) * (f * f * (3 - 2 * f));
+    stateText = 'Absorbing Energy → Jumping to Higher Orbit (E₂)';
+    photonMode = 'absorb';
+    photonProg = f;
+  } else if (phase < 5.2) {
+    curR = r2;
+    stateText = 'Excited State (n = 2): Revolves Briefly';
+  } else if (phase < 6.2) {
+    const f = (phase - 5.2) / 1.0;
+    curR = r2 - (r2 - r1) * (f * f * (3 - 2 * f));
+    stateText = 'Dropping Back to Ground State → Releases ΔE = E₂ − E₁ = hν';
+    photonMode = 'emit';
+    photonProg = f;
+  } else {
+    curR = r1;
+    photonMode = 'emit';
+    photonProg = 1 + (phase - 6.2) * 0.8;
+  }
+
+  const eAng = t * 2.1;
+  const ex2 = bx + curR * Math.cos(eAng);
+  const ey2 = by + curR * Math.sin(eAng) * tilt;
+  const depth = Math.sin(eAng); // -1 back, +1 front
+  const eScale = 1 + depth * 0.22;
+
+  bohrTrail.push({ x: ex2, y: ey2 });
+  if (bohrTrail.length > 18) bohrTrail.shift();
+
+  // Draw Nucleus behind if electron in front, or vice versa
+  const drawNuc = () => draw3DSphere(ctx, bx, by, 22, '#fef08a', '#f59e0b', '#92400e', '+Ze');
+  const drawElec = () => {
+    for (let i = 1; i < bohrTrail.length; i++) {
+      ctx.beginPath();
+      ctx.moveTo(bohrTrail[i - 1].x, bohrTrail[i - 1].y);
+      ctx.lineTo(bohrTrail[i].x, bohrTrail[i].y);
+      ctx.strokeStyle = `rgba(2, 132, 199, ${(i / bohrTrail.length) * 0.45})`;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+    // Electrostatic centripetal force arrow toward nucleus
+    const ux = (bx - ex2) / Math.hypot(bx - ex2, by - ey2);
+    const uy = (by - ey2) / Math.hypot(bx - ex2, by - ey2);
+    drawArrow(ctx, ex2, ey2, ex2 + ux * 36, ey2 + uy * 36, '#dc2626', 2);
+    draw3DSphere(ctx, ex2, ey2, 10 * eScale, '#ffffff', '#0ea5e9', '#0369a1', 'e⁻');
+  };
+
+  if (depth < 0) { drawElec(); drawNuc(); }
+  else { drawNuc(); drawElec(); }
+
+  // Wavy Photon Animation (Absorbed or Emitted)
+  if (photonMode === 'absorb' && photonProg < 0.85) {
+    const px = ex2 - 115 * (1 - photonProg);
+    const py = ey2 - 55 * (1 - photonProg);
+    drawPhotonWave(ctx, px, py, ex2, ey2, '#059669', '+hν');
+  } else if (photonMode === 'emit') {
+    const dist = Math.min(1.5, photonProg);
+    const px1 = bx + 95 + dist * 40;
+    const py1 = by - 55 - dist * 25;
+    const px2 = px1 + 75;
+    const py2 = py1 - 36;
+    drawPhotonWave(ctx, px1, py1, px2, py2, '#dc2626', 'hν = E₂ − E₁');
+  }
+
+  // Live Status Pill on White
+  ctx.fillStyle = '#f0f9ff';
+  ctx.strokeStyle = '#bae6fd';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.roundRect(450, 330, 592, 34, 17); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#0369a1';
+  ctx.font = '700 16px "Kalam", cursive';
+  ctx.textAlign = 'center';
+  ctx.fillText(stateText, 746, 353);
+}
+
+function drawPhotonWave(ctx, x1, y1, x2, y2, color, label) {
+  const dx = x2 - x1, dy = y2 - y1;
+  const len = Math.hypot(dx, dy);
+  if (len < 12) return;
+  const ang = Math.atan2(dy, dx);
+  ctx.save();
+  ctx.translate(x1, y1);
+  ctx.rotate(ang);
+  ctx.beginPath();
+  for (let x = 0; x <= len - 8; x += 2) {
+    const y = Math.sin(x * 0.42) * 6;
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.6;
+  ctx.stroke();
+  drawArrow(ctx, len - 12, 0, len, 0, color, 2.4);
+  ctx.restore();
+  ctx.fillStyle = color;
+  ctx.font = '700 17px "Caveat", cursive';
+  ctx.textAlign = 'center';
+  ctx.fillText(label, (x1 + x2) / 2, (y1 + y2) / 2 - 12);
+}
+
+// =========================================================================
+// 5. 4D QUANTIZED ORBIT SCALING: r_n ~ n^2, v_n ~ 1/n, E_n = -13.6/n^2
+// =========================================================================
+const orbits = setupCanvas('cvOrbits');
+
+function renderOrbits(t) {
+  const { ctx, w, h } = orbits;
+  drawSubtleWhiteGrid(ctx, w, h);
+
+  const cx = 330, cy = 186;
+  const tilt = 0.66;
+  const shells = [
+    { n: 1, r: 34, vMult: 3.6, col: '#059669', E: '-13.6 eV' },
+    { n: 2, r: 78, vMult: 1.8, col: '#0284c7', E: '-3.4 eV' },
+    { n: 3, r: 142, vMult: 1.2, col: '#7c3aed', E: '-1.51 eV' },
+    { n: 4, r: 224, vMult: 0.9, col: '#d97706', E: '-0.85 eV' }
+  ];
+
+  // Draw orbits
+  shells.slice().reverse().forEach(sh => {
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, sh.r, sh.r * tilt, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = sh.col;
+    ctx.globalAlpha = 0.48;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  });
+
+  // Nucleus
+  draw3DSphere(ctx, cx, cy, 14, '#fef08a', '#f59e0b', '#92400e', '+');
+
+  // Orbiting electrons scaled by true v_n ∝ 1/n
+  shells.forEach((sh, i) => {
+    const a = t * sh.vMult + i * 1.3;
+    const x = cx + sh.r * Math.cos(a);
+    const y = cy + sh.r * Math.sin(a) * tilt;
+    const sc = 1 + Math.sin(a) * 0.22;
+    draw3DSphere(ctx, x, y, 7.5 * sc, '#ffffff', sh.col, '#0f172a', '−');
+  });
+
+  // Radius markers r1, r2, r3, r4
+  ctx.fillStyle = '#0f2238';
+  ctx.font = '700 15px "JetBrains Mono", monospace';
+  ctx.textAlign = 'center';
+  shells.forEach(sh => {
+    ctx.fillStyle = sh.col;
+    ctx.fillText(`n=${sh.n}`, cx + sh.r, cy - 10);
+  });
+
+  // RIGHT: LIVE COMPARATIVE SCALING PANEL ON WHITE
+  const px = 610;
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.roundRect(px, 24, 484, 312, 14); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = '#143c66';
+  ctx.font = '700 24px "Caveat", cursive';
+  ctx.textAlign = 'center';
+  ctx.fillText('Hydrogen Atom (Z = 1) Orbit Scaling', px + 242, 56);
+
+  const rows = [
+    { n: 'n = 1', rRatio: '1 r₁', vRatio: '1.00 v₁', eVal: '−13.6 eV', barR: 12, barV: 100, col: '#059669' },
+    { n: 'n = 2', rRatio: '4 r₁', vRatio: '0.50 v₁', eVal: '−3.40 eV', barR: 25, barV: 50, col: '#0284c7' },
+    { n: 'n = 3', rRatio: '9 r₁', vRatio: '0.33 v₁', eVal: '−1.51 eV', barR: 56, barV: 33, col: '#7c3aed' },
+    { n: 'n = 4', rRatio: '16 r₁', vRatio: '0.25 v₁', eVal: '−0.85 eV', barR: 100, barV: 25, col: '#d97706' }
+  ];
+
+  ctx.font = '700 13px "JetBrains Mono", monospace';
+  ctx.fillStyle = '#475569';
+  ctx.textAlign = 'left';
+  ctx.fillText('Orbit', px + 20, 88);
+  ctx.fillText('Radius (∝ n²)', px + 92, 88);
+  ctx.fillText('Velocity (∝ 1/n)', px + 236, 88);
+  ctx.fillText('Energy', px + 390, 88);
+
+  rows.forEach((row, idx) => {
+    const ry = 122 + idx * 54;
+    ctx.fillStyle = row.col;
+    ctx.font = '700 16px "Caveat", cursive';
+    ctx.fillText(row.n, px + 20, ry + 4);
+
+    // Radius bar
+    ctx.fillStyle = '#f1f5f9'; ctx.fillRect(px + 92, ry - 10, 120, 14);
+    ctx.fillStyle = row.col; ctx.fillRect(px + 92, ry - 10, 1.2 * row.barR, 14);
+    ctx.fillStyle = '#334155'; ctx.font = '700 12px "JetBrains Mono", monospace';
+    ctx.fillText(row.rRatio, px + 92, ry + 18);
+
+    // Velocity bar
+    ctx.fillStyle = '#f1f5f9'; ctx.fillRect(px + 236, ry - 10, 120, 14);
+    ctx.fillStyle = row.col; ctx.fillRect(px + 236, ry - 10, 1.2 * row.barV, 14);
+    ctx.fillStyle = '#334155';
+    ctx.fillText(row.vRatio, px + 236, ry + 18);
+
+    // Energy
+    ctx.fillStyle = '#0f2238';
+    ctx.font = '700 13.5px "JetBrains Mono", monospace';
+    ctx.fillText(row.eVal, px + 388, ry + 2);
+  });
+}
+
+// =========================================================================
+// 6. 4D HYDROGEN SPECTRUM SERIES (PURE WHITE BACKGROUND + ANIMATED PHOTONS)
+// =========================================================================
+const spectrum = setupCanvas('cvSpectrum');
+
+function renderSpectrum(t) {
+  const { ctx, w, h } = spectrum;
+  drawSubtleWhiteGrid(ctx, w, h);
+
+  // Energy levels y-coordinates (n = 1 at bottom, n = 7 & ∞ at top)
+  const levels = {
+    7: { y: 42, e: 'E₇ (−0.28 eV)' },
+    6: { y: 68, e: 'E₆ (−0.38 eV)' },
+    5: { y: 100, e: 'E₅ (−0.54 eV)' },
+    4: { y: 140, e: 'E₄ (−0.85 eV)' },
+    3: { y: 194, e: 'E₃ (−1.51 eV)' },
+    2: { y: 268, e: 'E₂ (−3.40 eV)' },
+    1: { y: 368, e: 'E₁ (−13.6 eV)' }
+  };
+
+  // Horizontal Energy Level Lines
+  Object.entries(levels).forEach(([n, obj]) => {
+    ctx.beginPath();
+    ctx.moveTo(96, obj.y);
+    ctx.lineTo(1002, obj.y);
+    ctx.strokeStyle = n === '1' ? '#0f2238' : '#64748b';
+    ctx.lineWidth = n === '1' ? 2.6 : 1.6;
+    ctx.stroke();
+
+    ctx.fillStyle = '#143c66';
+    ctx.font = '700 18px "Caveat", cursive';
+    ctx.textAlign = 'right';
+    ctx.fillText(`n = ${n}`, 84, obj.y + 5);
+
+    ctx.fillStyle = '#334155';
+    ctx.font = '700 13px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(obj.e, 1012, obj.y + 4);
+  });
+
+  // Series groups matching Page 8 of Atom.pdf
+  const series = [
+    { name: 'Lyman Series', region: 'Ultraviolet (n_f = 1)', nf: 1, from: [2,3,4,5,6,7], xStart: 132, dx: 24, colors: ['#7c3aed','#6d28d9','#5b21b6','#4c1d95','#6d28d9','#7c3aed'] },
+    { name: 'Balmer Series', region: 'Visible (n_f = 2)', nf: 2, from: [3,4,5,6,7], xStart: 356, dx: 28, colors: ['#ef4444','#06b6d4','#2563eb','#6d28d9','#7c3aed'] },
+    { name: 'Paschen Series', region: 'Infrared (n_f = 3)', nf: 3, from: [4,5,6,7], xStart: 564, dx: 30, colors: ['#d97706','#ea580c','#dc2626','#b91c1c'] },
+    { name: 'Brackett Series', region: 'Infrared (n_f = 4)', nf: 4, from: [5,6,7], xStart: 744, dx: 32, colors: ['#b45309','#c2410c','#991b1b'] },
+    { name: 'Pfund Series', region: 'Infrared (n_f = 5)', nf: 5, from: [6,7], xStart: 900, dx: 34, colors: ['#9a3412','#7f1d1d'] }
+  ];
+
+  series.forEach((ser, sIdx) => {
+    const midX = ser.xStart + ((ser.from.length - 1) * ser.dx) / 2;
+    ser.from.forEach((ni, i) => {
+      const x = ser.xStart + i * ser.dx;
+      const y1 = levels[ni].y;
+      const y2 = levels[ser.nf].y;
+      const col = ser.colors[i % ser.colors.length];
+
+      drawArrow(ctx, x, y1, x, y2 - 2, col, 2.4);
+
+      // Animated descending quantum photon pulse
+      const p = (t * 0.55 + sIdx * 0.19 + i * 0.13) % 1;
+      const py = y1 + p * (y2 - y1);
+      ctx.beginPath();
+      ctx.arc(x, py, 5.2, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(x, py, 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+    });
+
+    // Series Labels on crisp white pill
+    const ly = levels[ser.nf].y + 24;
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = ser.colors[0];
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(midX - 72, ly - 14, 144, 42, 8); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = ser.colors[0];
+    ctx.font = '700 18px "Caveat", cursive';
+    ctx.textAlign = 'center';
+    ctx.fillText(ser.name, midX, ly + 2);
+    ctx.fillStyle = '#334155';
+    ctx.font = '700 11.5px "Kalam", cursive';
+    ctx.fillText(ser.region, midX, ly + 20);
+  });
+
+  // Authentic Balmer Visible Spectral Line Strip at bottom
+  ctx.fillStyle = '#f8fafc';
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.beginPath(); ctx.roundRect(96, 412, 906, 26, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#143c66';
+  ctx.font = '700 13px "JetBrains Mono", monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('Balmer Visible Emission Lines:', 112, 429);
+  [
+    { x: 410, c: '#7c3aed', l: '410 nm' },
+    { x: 500, c: '#2563eb', l: '434 nm' },
+    { x: 635, c: '#06b6d4', l: '486 nm' },
+    { x: 840, c: '#ef4444', l: '656 nm' }
+  ].forEach(line => {
+    ctx.strokeStyle = line.c;
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(line.x, 415); ctx.lineTo(line.x, 435); ctx.stroke();
+    ctx.fillStyle = line.c;
+    ctx.font = '700 11px "JetBrains Mono", monospace';
+    ctx.fillText(line.l, line.x + 8, 429);
+  });
+}
+
+// Unified 60fps 4D Animation Loop
+let lastTime = performance.now();
+function animate(now) {
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+  const t = now / 1000;
+
+  renderThomson(t);
+  renderAlpha(t, dt);
+  renderClosest(t);
+  renderBohr(t);
+  renderOrbits(t);
+  renderSpectrum(t);
+
+  requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
