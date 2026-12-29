@@ -125,7 +125,7 @@ body.locking{overflow:hidden}dialog{margin:auto;padding:0;width:min(94vw,486px);
 .sheet-body .fallback-address{font-size:.9rem;margin-top:16px;display:flex;gap:6px;justify-content:center;align-items:center}
 .order-note{text-align:center;margin:12px auto 0;font-size:.86rem;color:var(--muted)}.order-tip:empty{display:none}
 #toast{z-index:999}.sheet-body .hint+.btn{margin-top:18px}.sheet-body .hint{font-size:.9rem}
-.order-tip{line-height:1.5}.practice-bottom p{line-height:1.6;font-size:.94rem;color:var(--muted);margin:.2rem 0 1rem}.daily:before{pointer-events:none}.sheet-body .access{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 16px}.sheet-body .access .btn{flex:1}.buy-warning{padding:14px 16px;border-radius:13px;background:#fff6df;color:#6a4200;line-height:1.6;font-size:.94rem}.buy-warning+.btn{margin-top:15px}</style>
+.order-tip{line-height:1.5}.practice-bottom p{line-height:1.6;font-size:.94rem;color:var(--muted);margin:.2rem 0 1rem}.daily:before{pointer-events:none}.sheet-body .access{display:flex;gap:9px;flex-wrap:wrap;margin:8px 0 16px}.sheet-body .access .btn{flex:1}.buy-warning{padding:14px 16px;border-radius:13px;background:#fff6df;color:#6a4200;line-height:1.6;font-size:.94rem}.buy-warning+.btn{margin-top:15px}#couponform,.couponbox{background:#f4f7fb;padding:15px;border-radius:14px;margin:18px 0;font-weight:700;font-size:14px}#couponform>div,.couponbox{display:flex;gap:9px;align-items:center}#couponform>div{margin-top:8px}#couponinput{flex:1;min-width:0;width:100%;padding:11px;border:1px solid #c5d2e0;border-radius:10px;font-size:16px;background:white}#couponform .btn{background:#102951;color:white;padding:11px 18px}.couponbox{color:#066449;background:#e6f8ee;flex-wrap:wrap}.couponbox button{margin-left:auto}</style>
 
 
 
@@ -418,21 +418,34 @@ function bag(){
  modal('Shopping bag',state.bag.length?state.bag.map(id=>orderLine(id,true)).join('')+`<div class="receipt-row"><strong>Subtotal</strong><strong>${money(total)}</strong></div>${btn('bag-checkout','Review order','navy full','bag')}${btn('close','Keep browsing','text-btn centered')}`:empty('bag','Your bag is empty','Open a book to add it to your bag.'))
 }
 
+let promo=''
+function quoteCart(ids,code){
+ const rate=code==='THP@786'?50:code==='mg786'?90:0
+ const full=ids.reduce((s,id)=>s+book(id).price*100,0)
+ const saving=Math.round(full*rate/100)
+ return {rate,subtotal:full/100,saving:saving/100,total:(full-saving)/100}
+}
+function applyPromo(raw){
+ const code=raw.trim()
+ if(code&&!quoteCart(checkoutIds,code).rate){$('#coupon-error').textContent='Invalid code. Check capital and small letters.';return}
+ renderCheckout(code)
+}
+function renderCheckout(code){
+ promo=code
+ const {rate,subtotal,saving,total}=quoteCart(checkoutIds,code)
+ checkoutTotal=total
+ const hi=checkoutIds.every(id=>book(id).medium==='Hindi')
+ const form=rate?`<div class="couponbox">${icon('check')} ${code} · ${rate}% off ${btn('remove-code','Remove','text-btn')}</div>`:`<form id="couponform"><label for="couponinput">${hi?'रेफरल कोड (वैकल्पिक)':'Referral code (optional)'}</label><div><input id="couponinput" maxlength="36" placeholder="Enter code" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="btn pale" type="submit">${hi?'लगाएँ':'Apply'}</button></div><p class="error" role="alert" id="coupon-error"></p></form>`
+ const lines=checkoutIds.map(id=>orderLine(id)).join('')+form+`<div class="receipt-row"><span>Subtotal</span><b>${money(subtotal)}</b></div>`+(rate?`<div class="receipt-row" style="color:#07684d"><span>Discount (${rate}%)</span><b>−${money(saving)}</b></div>`:'')+`<div class="receipt-row total" aria-live="polite"><strong>${hi?'कुल राशि':'Total'}</strong><strong>${money(total)}</strong></div>`
+ modal(hi?'भुगतान':'Checkout',lines+(location.protocol==='https:'?btn('pay','Pay '+money(total)+' with Razorpay','navy full','lock'):hint('Open the published HTTPS store to pay.')))
+}
 async function checkout(ids,direct=false){
  if(payLocked)return
  const wanted=[...new Set(ids)].filter(id=>book(id))
  if(!wanted.length)return
  checkoutIds=wanted.filter(id=>!owned(id))
  if(!checkoutIds.length){libraryTab='books';navigate('library');return}
- const items=checkoutIds.map(book)
- const total=checkoutTotal=items.reduce((sum,b)=>sum+b.price,0)
- const hi=items.every(b=>b.medium==='Hindi')
- const lines=checkoutIds.map(id=>orderLine(id)).join('')+`<div class="receipt-row total"><strong>Order total</strong><strong>${money(total)}</strong></div>`
-
-
- if(location.protocol!=='https:'){modal('Online checkout',lines+hint('Please open the published HTTPS store to pay.'));return}
- if(direct)return simplePay(checkoutIds.slice())
- modal('Checkout',lines+btn('pay','Pay '+money(total)+' with Razorpay','navy full','lock'))
+ renderCheckout('')
 }
 function pending(r){
  const msg='Payment verification request · '+r.id+' · '+r.names+' · '+money(r.amount)
@@ -440,17 +453,18 @@ function pending(r){
 }
 async function simplePay(ids){
  if(payLocked||!ids.length)return
- const names=ids.map(id=>descr(book(id))).join(', '),amount=ids.reduce((n,id)=>n+basePrices[id],0)
+ const names=ids.map(id=>descr(book(id))).join(', '),code=promo,{total:amount,rate}=quoteCart(ids,code)
+ if(amount!==checkoutTotal||location.protocol!=='https:')return renderCheckout(code)
  payLocked=true
  close()
  try{
  await loadCheckout()
- const gateway=new window.Razorpay({key:config.razorpayKeyId,amount:Math.round(amount*100),currency:'INR',name:'The Heaven Point',description:'Study materials · '+ids.join(', '),notes:{editions:ids.join(','),delivery:'Institute verification required'},theme:{color:'#091f42'},
+ const gateway=new window.Razorpay({key:config.razorpayKeyId,amount:Math.round(amount*100),currency:'INR',name:'The Heaven Point',description:'Study materials · '+ids.join(', '),notes:{referral:code||'none',discount_percent:String(rate),editions:ids.join(','),delivery:'Institute verification required'},theme:{color:'#091f42'},
  handler(response){
  payLocked=false
  const id=response.razorpay_payment_id
  if(!/^pay_[a-zA-Z0-9]+$/.test(id||'')){modal('Check payment',hint('Contact the institute before attempting another payment.'));return}
- const record={names,amount,id}
+ const record={names:names+(rate?' · '+code+' ('+rate+'% off)':''),amount,id}
  state.references=[record,...(state.references||[]).filter(r=>r.id!==id)].slice(0,20)
  state.bag=state.bag.filter(k=>!ids.includes(k));persist();chrome();if(page==='library')library()
  modal('Payment reference',pending(record))
@@ -610,7 +624,8 @@ async function action(a,id,p,el){
  case 'remove':state.bag=state.bag.filter(k=>k!==id);bag();break
  case 'buy':await checkout([id],true);break
  case 'bag-checkout':await checkout(state.bag);break
- case 'pay':await simplePay(checkoutIds.slice());break
+ case 'remove-code':renderCheckout('');break
+ case 'pay':if(!promo&&$('#couponinput')?.value?.trim()){applyPromo($('#couponinput').value);break}await simplePay(checkoutIds.slice());break
  case 'print':window.print();break
  case 'receipt':receipt(orders()[n]);break
  case 'library':libraryTab='books';navigate('library');break
@@ -626,6 +641,7 @@ async function action(a,id,p,el){
 }
 
 async function submit(f){
+ if(f.id==='couponform')return applyPromo($('#couponinput').value)
  if(f.id==='filters'){filter=Object.fromEntries(new FormData(f));close();products()}
 }
 let checkoutLoader
