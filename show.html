@@ -1,1798 +1,1807 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-  <meta name="description" content="THP Dandiya & Garba Night – Premium 3D Student Pass | The Heaven Point Coaching Classes">
-  <meta name="theme-color" content="#0a0118">
-  <title>THP Dandiya Pass · Premium 3D</title>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>THP-STARLET CUET 2027 — Pre-Registration</title>
 
-  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 
-  <script src="https://cdn.tailwindcss.com"></script>
+<!-- Razorpay -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800;900&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
-    html {
-      scroll-behavior: smooth;
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
-      overflow-y: auto;
-      min-height: 100%;
-      font-size: 15px;
-    }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: #0a0118;
-      color: #f5e6ff;
-      min-height: 100vh;
-      overflow-x: hidden;
-      overflow-y: auto;
-      position: relative;
-      letter-spacing: -0.01em;
-    }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0a0118; }
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #d4af37 0%, #8b1a94 50%, #d4af37 100%);
-      border-radius: 10px;
-    }
+<!-- QR for slip -->
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
-    /* ═══════════════════════════════════════════════════════════ */
-    /* LUXURY BACKGROUND - OPTIMIZED */
-    /* ═══════════════════════════════════════════════════════════ */
-    .bg-luxury {
-      background: 
-        radial-gradient(ellipse 100% 60% at 20% 0%, rgba(139,26,148,0.35) 0%, transparent 55%),
-        radial-gradient(ellipse 100% 60% at 80% 100%, rgba(212,175,55,0.2) 0%, transparent 55%),
-        linear-gradient(135deg, #0a0118 0%, #1a0428 25%, #2d0a3d 50%, #1a0428 75%, #0a0118 100%);
-      position: relative;
-      min-height: 100vh;
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'sans-serif']
+      },
+      colors: {
+        med: {
+          50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',
+          400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',
+          800:'#065f46',900:'#064e3b'
+        }
+      }
     }
+  }
+}
+</script>
 
-    .glow-orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.35;
-      pointer-events: none;
-      z-index: 0;
-      will-change: transform;
-    }
-    .orb-1 { width: 350px; height: 350px; background: radial-gradient(circle, #8b1a94, transparent); top: -100px; left: -100px; animation: orbFloat 25s ease-in-out infinite; }
-    .orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, #d4af37, transparent); bottom: -150px; right: -150px; animation: orbFloat 25s ease-in-out infinite; animation-delay: -12s; }
-    @keyframes orbFloat {
-      0%,100% { transform: translate(0,0) scale(1); }
-      50% { transform: translate(30px,-30px) scale(1.05); }
-    }
+<style>
+  *{ -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body { font-family:'Inter',sans-serif; background:#f7f9fb; color:#0f172a; }
+  .font-display { font-family:'Plus Jakarta Sans',sans-serif; }
 
-    #starfield {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-      contain: strict;
-    }
-    .star {
-      position: absolute;
-      background: white;
-      border-radius: 50%;
-      animation: starTwinkle 4s ease-in-out infinite;
-      will-change: opacity;
-    }
-    @keyframes starTwinkle {
-      0%,100% { opacity: 0.15; }
-      50% { opacity: 0.85; }
-    }
+  .m-input {
+    width:100%; padding:12px 14px; border-radius:10px;
+    border:1.5px solid #dbe2ea; font-size:13px; background:#fff;
+    transition:border-color .15s, box-shadow .15s; outline:none;
+    font-weight:500; color:#0f172a;
+  }
+  .m-input::placeholder { color:#9aa6b2; font-weight:400; }
+  .m-input:focus { border-color:#059669; box-shadow:0 0 0 3px rgba(5,150,105,.12); }
+  .m-label { display:block; font-size:11.5px; font-weight:700; color:#334155; margin-bottom:6px; }
 
-    #petalsContainer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-      contain: strict;
-    }
-    .petal {
-      position: absolute;
-      pointer-events: none;
-      will-change: transform;
-      filter: drop-shadow(0 0 6px rgba(212,175,55,0.4));
-    }
-    @keyframes petalFall {
-      0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
-      10% { opacity: 0.75; }
-      90% { opacity: 0.75; }
-      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
-    }
+  .admin-input {
+    width:100%; padding:10px 12px; border-radius:8px;
+    background:#111827; border:1px solid #273244;
+    color:#e5e7eb; font-size:12px; outline:none; font-weight:500;
+  }
+  .admin-input:focus { border-color:#10b981; }
+  .admin-input option { background:#111827; color:#e5e7eb; }
 
-    /* ═══════════════════════════════════════════════════════════ */
-    /* HERO */
-    /* ═══════════════════════════════════════════════════════════ */
-    .hero-title {
-      font-family: 'Cinzel', serif;
-      font-weight: 900;
-      font-size: clamp(1.6rem, 6.5vw, 3.2rem);
-      background: linear-gradient(135deg, #fff8dc 0%, #d4af37 25%, #f4d03f 50%, #d4af37 75%, #8b6914 100%);
-      background-size: 200% 200%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: goldShimmer 8s ease infinite;
-      line-height: 1.05;
-      letter-spacing: 3px;
-      text-align: center;
-      filter: drop-shadow(0 0 30px rgba(212,175,55,0.35));
-      margin-bottom: 10px;
-      will-change: background-position;
-    }
-    @keyframes goldShimmer {
-      0%,100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
+  .skeleton {
+    background:#eef2f6;
+    animation:pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.55} }
 
-    .hero-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .divider-line {
-      width: 60px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #d4af37, transparent);
-    }
-    .divider-icon {
-      color: #d4af37;
-      font-size: 10px;
-      letter-spacing: 3px;
-      font-weight: 700;
-      font-family: 'Orbitron', sans-serif;
-    }
+  .badge { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; padding:3px 8px; border-radius:6px; }
+  .badge-green { background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; }
+  .badge-amber { background:#fef3c7; color:#92400e; border:1px solid #fcd34d; }
+  .badge-red { background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; }
+  .badge-blue { background:#e0e7ff; color:#3730a3; border:1px solid #c7d2fe; }
 
-    .hero-sub {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      font-size: clamp(0.6rem, 1.8vw, 0.85rem);
-      color: #e0b0ff;
-      letter-spacing: 8px;
-      text-transform: uppercase;
-      text-align: center;
-      text-shadow: 0 0 25px rgba(224,176,255,0.5);
-      margin-bottom: 16px;
-    }
+  .card { background:#fff; border:1px solid #e6ebf1; border-radius:14px; }
+  .card-flat { box-shadow:none; }
 
-    /* ═══════════════════════════════════════════════════════════ */
-    /* PREMIUM BANNER IMAGE - OPTIMIZED */
-    /* ═══════════════════════════════════════════════════════════ */
-    @keyframes borderGlow {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-    @keyframes bannerPulse {
-      0%,100% { opacity: 0.6; }
-      50% { opacity: 1; }
-    }
+  .progress-track { height:8px; background:#eef2f6; border-radius:999px; overflow:hidden; }
+  .progress-fill { height:100%; background:#059669; border-radius:999px; }
 
-    .banner-wrap {
-      position: relative;
-      max-width: 400px;
-      width: 92%;
-      margin: 0 auto 22px;
-    }
-    .banner-glow {
-      position: absolute;
-      inset: -25px;
-      background: radial-gradient(ellipse, rgba(212,175,55,0.35) 0%, rgba(139,26,148,0.25) 45%, transparent 75%);
-      filter: blur(22px);
-      pointer-events: none;
-      border-radius: 30px;
-      animation: bannerPulse 4s ease-in-out infinite;
-    }
-    .banner-frame {
-      position: relative;
-      border-radius: 20px;
-      padding: 2.5px;
-      background: linear-gradient(135deg, #f4d03f 0%, #d4af37 20%, #8b1a94 50%, #d4af37 80%, #f4d03f 100%);
-      background-size: 300% 300%;
-      animation: borderGlow 6s ease infinite;
-      box-shadow: 
-        0 20px 50px rgba(0,0,0,0.55),
-        0 0 40px rgba(212,175,55,0.4);
-      will-change: background-position;
-    }
-    .banner-frame img {
-      width: 100%;
-      height: auto;
-      border-radius: 18px;
-      display: block;
-    }
+  .modal-overlay {
+    position:fixed; inset:0; background:rgba(15,23,42,.55);
+    z-index:60; display:flex; align-items:center; justify-content:center;
+    padding:16px; overflow-y:auto;
+  }
+  .modal-card {
+    background:#fff; border-radius:16px; width:100%; max-width:480px;
+    overflow:hidden; max-height:94vh; overflow-y:auto;
+    box-shadow:0 24px 60px rgba(15,23,42,.28);
+  }
+  .modal-dark {
+    background:#0b1220; border:1px solid #1f2a3a; border-radius:16px;
+    width:100%; max-width:820px; max-height:94vh; overflow-y:auto;
+    color:#e5e7eb; box-shadow:0 24px 60px rgba(0,0,0,.6);
+  }
 
-    /* ═══════════════════════════════════════════════════════════ */
-    /* LOGO */
-    /* ═══════════════════════════════════════════════════════════ */
-    .logo-wrap {
-      position: relative;
-      width: 110px;
-      height: 110px;
-      margin: 0 auto 20px;
-    }
-    .logo-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, #d4af37, #8b1a94, #e91e63, #d4af37, #f4d03f, #d4af37);
-      animation: rotateSlow 10s linear infinite;
-      box-shadow: 0 0 50px rgba(212,175,55,0.5);
-      will-change: transform;
-    }
-    @keyframes rotateSlow { to { transform: rotate(360deg); } }
-    .logo-inner-ring {
-      position: absolute;
-      inset: 4px;
-      border-radius: 50%;
-      background: #0a0118;
-    }
-    .logo-img {
-      position: absolute;
-      inset: 8px;
-      border-radius: 50%;
-      object-fit: cover;
-      z-index: 2;
-    }
+  .step-dot { width:10px; height:10px; border-radius:999px; background:#e2e8f0; transition:all .2s; }
+  .step-dot.active { background:#059669; }
+  .step-dot.done { background:#10b981; }
 
-    /* ═══════════════════════════════════════════════════════════ */
-    /* INFO CARDS */
-    /* ═══════════════════════════════════════════════════════════ */
-    .info-card {
-      background: linear-gradient(135deg, rgba(26,4,40,0.75) 0%, rgba(45,10,61,0.65) 100%);
-      border: 1px solid rgba(212,175,55,0.25);
-      border-radius: 16px;
-      padding: 16px 12px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      position: relative;
-      overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
-    }
-    .info-card:hover {
-      border-color: rgba(212,175,55,0.6);
-      transform: translateY(-3px);
-      box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 30px rgba(212,175,55,0.15);
-    }
+  .profile-upload {
+    width:88px; height:88px; border-radius:14px; margin:0 auto;
+    border:1.5px dashed #a7f3d0; background:#f0fdf4;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; overflow:hidden;
+  }
+  .profile-upload:hover { border-color:#10b981; }
+  .profile-upload img { width:100%; height:100%; object-fit:cover; }
 
-    .info-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 10px;
-      box-shadow: 0 0 20px currentColor;
-    }
+  .slip {
+    background:#fff; border:1.5px dashed #10b981; border-radius:14px; padding:18px;
+  }
 
-    /* ═══════════════════════════════════════════════════════════ */
-    /* FORM */
-    /* ═══════════════════════════════════════════════════════════ */
-    .form-panel {
-      background: linear-gradient(135deg, rgba(26,4,40,0.85) 0%, rgba(45,10,61,0.75) 100%);
-      border: 1.5px solid rgba(212,175,55,0.3);
-      border-radius: 26px;
-      padding: 26px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 
-        0 24px 60px rgba(0,0,0,0.5),
-        inset 0 1px 1px rgba(255,255,255,0.1);
-      position: relative;
-      overflow: hidden;
-    }
-    .form-panel::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: 
-        repeating-linear-gradient(45deg, transparent 0, transparent 4px, rgba(212,175,55,0.02) 4px, rgba(212,175,55,0.02) 5px);
-      pointer-events: none;
-      border-radius: 26px;
-    }
+  .seat-bar { height:10px; background:#e5e7eb; border-radius:999px; overflow:hidden; }
+  .seat-fill { height:100%; background:#f59e0b; }
 
-    .form-label {
-      display: block;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 9.5px;
-      font-weight: 700;
-      color: #d4af37;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 2.5px;
-    }
+  .flat-section { border-top:1px solid #eef2f6; }
 
-    .form-input {
-      background: rgba(10,1,24,0.7);
-      border: 1.5px solid rgba(212,175,55,0.2);
-      color: #fff8e7;
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      width: 100%;
-      font-family: 'Inter', inherit;
-      transition: all 0.25s;
-      position: relative;
-      z-index: 2;
-    }
-    .form-input:focus {
-      outline: none;
-      border-color: #d4af37;
-      background: rgba(212,175,55,0.08);
-      box-shadow: 0 0 0 4px rgba(212,175,55,0.12);
-    }
-    .form-input::placeholder { color: rgba(255,248,231,0.25); }
+  .faculty-card {
+    background:#fff; border:1px solid #e6ebf1; border-radius:14px; overflow:hidden;
+  }
+  .faculty-card:hover { border-color:#a7f3d0; }
 
-    select.form-input {
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23d4af37' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 16px center;
-      padding-right: 40px;
-      cursor: pointer;
-    }
-    select.form-input option { background: #1a0428; color: #fff8e7; }
+  .countdown-box {
+    background:#fff; border:1px solid #e6ebf1; border-radius:8px;
+    padding:6px 10px; text-align:center; min-width:50px;
+  }
+  .countdown-box .num { font-size:18px; font-weight:800; color:#0f172a; line-height:1; font-variant-numeric:tabular-nums; }
+  .countdown-box .lbl { font-size:8px; color:#64748b; text-transform:uppercase; margin-top:2px; font-weight:700; letter-spacing:.06em; }
 
-    .photo-upload {
-      width: 140px;
-      height: 170px;
-      border-radius: 16px;
-      border: 2px dashed rgba(212,175,55,0.4);
-      background: rgba(212,175,55,0.03);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.3s;
-      margin: 0 auto;
-      overflow: hidden;
-      position: relative;
-    }
-    .photo-upload:hover {
-      border-color: #d4af37;
-      background: rgba(212,175,55,0.08);
-      box-shadow: 0 0 30px rgba(212,175,55,0.25);
-    }
-    .photo-upload img { width: 100%; height: 100%; object-fit: cover; }
-    .photo-upload input { display: none; }
-
-    /* ═══════════════════════════════════════════════════════════ */
-    /* BUTTONS */
-    /* ═══════════════════════════════════════════════════════════ */
-    .btn-royal {
-      background: linear-gradient(135deg, #8b1a94 0%, #5a0a5a 50%, #2d0a3d 100%);
-      color: #fff8dc;
-      padding: 15px 30px;
-      border-radius: 50px;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      border: none;
-      cursor: pointer;
-      box-shadow: 
-        0 10px 40px rgba(139,26,148,0.4),
-        inset 0 1px 1px rgba(255,255,255,0.15);
-      transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-royal::before {
-      content: '';
-      position: absolute;
-      top: 0; left: -100%;
-      width: 100%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
-      transition: left 0.7s;
-    }
-    .btn-royal:hover:not(:disabled)::before { left: 100%; }
-    .btn-royal:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 
-        0 15px 40px rgba(139,26,148,0.6),
-        inset 0 1px 1px rgba(255,255,255,0.2);
-    }
-    .btn-royal:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
-      color: #0a0118;
-      box-shadow: 
-        0 10px 40px rgba(212,175,55,0.5),
-        inset 0 1px 1px rgba(255,255,255,0.6);
-    }
-
-    /* ═══════════════════════════════════════════════════════════ */
-    /* 3D CARD */
-    /* ═══════════════════════════════════════════════════════════ */
-    .card-stage {
-      perspective: 1800px;
-      padding: 30px 20px;
-      margin: 10px auto;
-      max-width: 580px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 380px;
-      touch-action: pan-y;
-      position: relative;
-    }
-
-    .card-3d {
-      width: 100%;
-      max-width: 480px;
-      aspect-ratio: 1.586 / 1;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.06s linear;
-      cursor: grab;
-      will-change: transform;
-    }
-    .card-3d:active { cursor: grabbing; }
-    .card-3d.dragging { transition: none; }
-
-    .card-face {
-      position: absolute;
-      inset: 0;
-      border-radius: 18px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      overflow: hidden;
-      transform-style: preserve-3d;
-      isolation: isolate;
-    }
-
-    .card-front {
-      background: linear-gradient(125deg, #0d0221 0%, #1a0428 20%, #2d0a3d 40%, #4a0e5c 55%, #2d0a3d 70%, #1a0428 85%, #0d0221 100%);
-      border: 1px solid rgba(212,175,55,0.35);
-      padding: 18px 20px 16px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .card-front::before {
-      content: '';
-      position: absolute;
-      top: -40%; left: -20%;
-      width: 90%; height: 90%;
-      background: radial-gradient(circle, rgba(212,175,55,0.22) 0%, transparent 65%);
-      pointer-events: none;
-      z-index: 1;
-    }
-    .card-front::after {
-      content: '';
-      position: absolute;
-      bottom: -40%; right: -20%;
-      width: 90%; height: 90%;
-      background: radial-gradient(circle, rgba(139,26,148,0.35) 0%, transparent 65%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .card-pattern {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      opacity: 0.35;
-      background-image: 
-        repeating-linear-gradient(45deg, rgba(212,175,55,0.08) 0, rgba(212,175,55,0.08) 1px, transparent 1px, transparent 6px),
-        repeating-linear-gradient(-45deg, rgba(212,175,55,0.06) 0, rgba(212,175,55,0.06) 1px, transparent 1px, transparent 8px);
-    }
-
-    .card-sheen {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      background: linear-gradient(115deg, transparent 35%, rgba(255,248,220,0.14) 48%, rgba(255,255,255,0.22) 50%, rgba(255,248,220,0.14) 52%, transparent 65%);
-      background-size: 250% 250%;
-      animation: sheenMove 8s ease-in-out infinite;
-      mix-blend-mode: overlay;
-    }
-    @keyframes sheenMove {
-      0% { background-position: 0% 0%; }
-      100% { background-position: -200% -200%; }
-    }
-
-    .card-top {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .brand-block { display: flex; align-items: center; gap: 10px; }
-    .brand-logo-frame {
-      position: relative;
-      width: 36px;
-      height: 36px;
-      flex-shrink: 0;
-    }
-    .brand-logo-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, #d4af37, #8b1a94, #d4af37);
-    }
-    .brand-logo-inner {
-      position: absolute;
-      inset: 2px;
-      border-radius: 50%;
-      background: #0d0221;
-    }
-    .brand-logo-img {
-      position: absolute;
-      inset: 3px;
-      width: calc(100% - 6px);
-      height: calc(100% - 6px);
-      border-radius: 50%;
-      object-fit: cover;
-      z-index: 2;
-    }
-
-    .brand-text { line-height: 1; }
-    .brand-name {
-      font-family: 'Cinzel', serif;
-      font-weight: 900;
-      font-size: 13px;
-      color: #f4d03f;
-      letter-spacing: 1.8px;
-      margin-bottom: 3px;
-    }
-    .brand-tag {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 6.5px;
-      font-weight: 700;
-      color: #b794f6;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      opacity: 0.85;
-    }
-
-    .contactless-icon {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 3px;
-    }
-    .contactless-symbol {
-      font-size: 14px;
-      color: rgba(212,175,55,0.6);
-      transform: rotate(-90deg);
-    }
-    .card-tier {
-      font-family: 'Cinzel', serif;
-      font-size: 8px;
-      font-weight: 700;
-      color: #d4af37;
-      letter-spacing: 2px;
-    }
-
-    .chip-section {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .emv-chip {
-      width: 36px;
-      height: 28px;
-      background: linear-gradient(135deg, #e8c547 0%, #f4d03f 25%, #d4af37 50%, #b8941f 75%, #d4af37 100%);
-      border-radius: 5px;
-      position: relative;
-      box-shadow: 
-        0 0 15px rgba(212,175,55,0.6),
-        inset 0 -2px 3px rgba(0,0,0,0.3),
-        inset 0 1px 2px rgba(255,255,255,0.7);
-      border: 0.5px solid #8b6914;
-    }
-    .emv-chip::before {
-      content: '';
-      position: absolute;
-      inset: 3px;
-      background-image: 
-        linear-gradient(90deg, transparent 30%, rgba(0,0,0,0.35) 30%, rgba(0,0,0,0.35) 31%, transparent 31%, transparent 65%, rgba(0,0,0,0.35) 65%, rgba(0,0,0,0.35) 66%, transparent 66%),
-        linear-gradient(0deg, transparent 45%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.35) 46%, transparent 46%);
-      border-radius: 3px;
-    }
-    .emv-chip::after {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 14px; height: 18px;
-      border: 0.5px solid rgba(0,0,0,0.4);
-      border-radius: 3px;
-      background: linear-gradient(135deg, #f4d03f, #b8941f);
-    }
-
-    .chip-label {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 6.5px;
-      font-weight: 700;
-      color: rgba(212,175,55,0.75);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .card-mid {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      gap: 14px;
-      flex: 1;
-      margin-bottom: 12px;
-    }
-
-    .photo-frame-3d {
-      position: relative;
-      width: 84px;
-      height: 104px;
-      border-radius: 10px;
-      flex-shrink: 0;
-      overflow: hidden;
-      background: linear-gradient(135deg, #1a0428, #2d0a3d);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow:
-        0 0 0 1px #d4af37,
-        0 0 0 3px rgba(13,2,33,1),
-        0 0 0 4px rgba(212,175,55,0.6),
-        0 0 0 6px rgba(13,2,33,0.8),
-        0 8px 20px rgba(0,0,0,0.5);
-    }
-    .photo-frame-3d img { width: 100%; height: 100%; object-fit: cover; }
-    .photo-placeholder { font-size: 40px; color: rgba(212,175,55,0.4); }
-    .photo-frame-3d::before,
-    .photo-frame-3d::after {
-      content: '';
-      position: absolute;
-      width: 10px; height: 10px;
-      border: 1px solid rgba(212,175,55,0.8);
-      z-index: 3;
-      pointer-events: none;
-    }
-    .photo-frame-3d::before { top: 3px; left: 3px; border-right: none; border-bottom: none; }
-    .photo-frame-3d::after { bottom: 3px; right: 3px; border-left: none; border-top: none; }
-
-    .info-block {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .field-group { margin-bottom: 8px; }
-    .field-label {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 6.5px;
-      font-weight: 700;
-      color: rgba(212,175,55,0.85);
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      margin-bottom: 2px;
-    }
-    .field-value {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 0.4px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .field-name { font-size: 15px; color: #fff8dc; letter-spacing: 0.8px; }
-    .field-class { font-size: 11px; color: #e0b0ff; }
-
-    .meta-row-3d {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(212,175,55,0.15);
-      margin-top: 4px;
-    }
-    .meta-cell { min-width: 0; }
-    .meta-value { font-size: 9px; letter-spacing: 0.5px; }
-    .meta-value.gold { color: #f4d03f; }
-    .meta-value.white { color: #ffffff; }
-
-    .hologram-3d {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: conic-gradient(from 0deg, #d4af37 0%, #e879f9 20%, #8b1a94 40%, #d4af37 60%, #f4d03f 80%, #d4af37 100%);
-      z-index: 6;
-      padding: 2px;
-      box-shadow:
-        0 0 20px rgba(212,175,55,0.6),
-        inset 0 0 10px rgba(255,255,255,0.3);
-    }
-    .hologram-3d::before {
-      content: '';
-      position: absolute;
-      inset: 2px;
-      border-radius: 50%;
-      background: 
-        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5) 0%, transparent 30%),
-        radial-gradient(circle, #0d0221 0%, #1a0428 100%);
-    }
-    .hologram-inner-text {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cinzel', serif;
-      font-weight: 900;
-      font-size: 10px;
-      color: #d4af37;
-      letter-spacing: 0.5px;
-      z-index: 3;
-    }
-
-    .card-footer-3d {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 10px;
-      border-top: 1px solid rgba(212,175,55,0.2);
-    }
-    .footer-venue {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 7.5px;
-      color: rgba(224,176,255,0.7);
-      letter-spacing: 1.5px;
-      font-weight: 600;
-    }
-    .footer-venue strong { color: #d4af37; font-weight: 800; }
-    .footer-date-badge {
-      background: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
-      color: #0a0118;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 8.5px;
-      font-weight: 900;
-      padding: 5px 11px;
-      border-radius: 20px;
-      letter-spacing: 0.5px;
-      box-shadow: 
-        0 0 15px rgba(212,175,55,0.5),
-        inset 0 1px 1px rgba(255,255,255,0.7);
-      white-space: nowrap;
-    }
-
-    .ornament {
-      position: absolute;
-      pointer-events: none;
-      z-index: 4;
-      opacity: 0.15;
-    }
-    .orn-1 { top: 55%; left: 8px; font-size: 22px; transform: rotate(-12deg); }
-    .orn-2 { bottom: 60px; right: 18px; font-size: 16px; transform: rotate(15deg); }
-
-    .card-back {
-      background: linear-gradient(135deg, #0d0221 0%, #1a0428 50%, #0d0221 100%);
-      border: 1px solid rgba(212,175,55,0.35);
-      transform: rotateY(180deg);
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .mag-stripe-3d {
-      width: 100%;
-      height: 52px;
-      margin-top: 22px;
-      background: linear-gradient(180deg, #0a0a0a 0%, #1a1a1a 15%, #000 50%, #1a1a1a 85%, #0a0a0a 100%);
-      border-top: 0.5px solid #2a2a2a;
-      border-bottom: 0.5px solid #2a2a2a;
-      position: relative;
-    }
-
-    .sig-strip {
-      margin: 14px 20px 0;
-      height: 34px;
-      background: repeating-linear-gradient(45deg, #f5f0e0 0, #f5f0e0 6px, #ffffff 6px, #ffffff 12px);
-      border: 1px solid #b8b8b8;
-      border-radius: 3px;
-      display: flex;
-      align-items: center;
-      padding-left: 10px;
-      font-family: 'Cinzel', serif;
-      font-style: italic;
-      font-weight: 700;
-      color: #2a1a30;
-      font-size: 13px;
-      letter-spacing: 2px;
-      overflow: hidden;
-    }
-
-    .last4-digits {
-      margin: 14px 20px 0;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-      font-family: 'Orbitron', sans-serif;
-    }
-    .last4-label { font-size: 8px; color: rgba(212,175,55,0.7); letter-spacing: 1.5px; font-weight: 700; }
-    .last4-value {
-      font-size: 14px; font-weight: 800; color: #d4af37;
-      letter-spacing: 3px;
-    }
-
-    .back-center {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 24px;
-      text-align: center;
-    }
-    .back-brand-mini {
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 12px;
-      color: #d4af37;
-      letter-spacing: 3px;
-      margin-bottom: 3px;
-    }
-    .back-sub {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 7px;
-      font-weight: 700;
-      color: rgba(224,176,255,0.7);
-      letter-spacing: 2.5px;
-      margin-bottom: 10px;
-    }
-    .back-icon-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 8px;
-      color: rgba(212,175,55,0.6);
-      font-size: 14px;
-    }
-    .back-terms {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 6px;
-      color: rgba(224,176,255,0.45);
-      letter-spacing: 0.8px;
-      line-height: 1.8;
-      text-transform: uppercase;
-      max-width: 90%;
-    }
-    .back-terms strong { color: #d4af37; }
-
-    .card-shadow-3d {
-      position: absolute;
-      bottom: -20px;
-      left: 5%;
-      right: 5%;
-      height: 40px;
-      background: radial-gradient(ellipse, rgba(212,175,55,0.35) 0%, transparent 70%);
-      filter: blur(18px);
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    .drag-hint {
-      text-align: center;
-      margin-top: 24px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 9px;
-      color: rgba(224,176,255,0.5);
-      letter-spacing: 4px;
-      font-weight: 700;
-      animation: pulseHint 3s ease-in-out infinite;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-transform: uppercase;
-    }
-    .drag-hint i {
-      font-size: 12px;
-      color: #d4af37;
-    }
-    @keyframes pulseHint { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
-
-    /* MODAL */
-    .modal-luxury {
-      opacity: 0;
-      pointer-events: none;
-      visibility: hidden;
-      transition: opacity 0.3s, visibility 0.3s;
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(10,1,24,0.96);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-    .modal-luxury.active {
-      opacity: 1;
-      pointer-events: all;
-      visibility: visible;
-    }
-
-    .loading-spinner {
-      width: 56px;
-      height: 56px;
-      border: 2px solid rgba(212,175,55,0.15);
-      border-top-color: #d4af37;
-      border-right-color: #8b1a94;
-      border-radius: 50%;
-      animation: spin 0.9s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .loading-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(10,1,24,0.98);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      z-index: 300;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 22px;
-    }
-    .loading-overlay.active { display: flex; }
-
-    .toast-luxury { animation: toastSlide 0.4s cubic-bezier(0.16,1,0.3,1); }
-    @keyframes toastSlide {
-      from { opacity: 0; transform: translateY(20px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    #renderContainer {
-      position: fixed;
-      left: -99999px;
-      top: 0;
-      width: 960px;
-      height: 606px;
-      pointer-events: none;
-      z-index: -1;
-      opacity: 0;
-    }
-
-    @media (max-width: 480px) {
-      .banner-wrap { max-width: 320px; width: 94%; }
-      .card-front { padding: 14px 16px 12px; }
-      .brand-logo-frame { width: 30px; height: 30px; }
-      .brand-name { font-size: 11px; }
-      .brand-tag { font-size: 5.5px; }
-      .emv-chip { width: 30px; height: 24px; }
-      .card-mid { gap: 10px; margin-bottom: 8px; }
-      .photo-frame-3d { width: 68px; height: 84px; }
-      .field-name { font-size: 13px; }
-      .field-class { font-size: 10px; }
-      .hologram-3d { width: 34px; height: 34px; top: 10px; right: 10px; }
-      .hologram-inner-text { font-size: 8px; }
-      .card-stage { padding: 20px 12px; min-height: 320px; }
-      .meta-value { font-size: 8px; }
-      .footer-venue { font-size: 6.5px; }
-      .footer-date-badge { font-size: 7.5px; padding: 4px 9px; }
-      .orn-1 { font-size: 16px; }
-      .orn-2 { font-size: 12px; }
-    }
-  </style>
+  ::-webkit-scrollbar { width:8px; height:8px; }
+  ::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:8px; }
+</style>
 </head>
-<body class="bg-luxury">
 
-  <div class="glow-orb orb-1"></div>
-  <div class="glow-orb orb-2"></div>
-  <div id="starfield"></div>
-  <div id="petalsContainer"></div>
+<body>
 
-  <div class="relative z-10 min-h-screen flex flex-col items-center px-4 py-8">
+<!-- ═══════════════ TOP STRIP ═══════════════ -->
+<div class="bg-med-700 text-white text-[11px] py-1.5 px-4 text-center font-semibold">
+  <i class="fas fa-fire text-amber-300 mr-1"></i>
+  Pre-Registration Open · Top 50 Batch · Offer valid till <strong>25 January 2027</strong>
+</div>
 
-    <section class="text-center w-full max-w-4xl pt-2">
-      <div class="logo-wrap">
-        <div class="logo-ring"></div>
-        <div class="logo-inner-ring"></div>
-        <img src="https://yt3.googleusercontent.com/nHjc3A8TUF5l3dRNsp3kOOTR4ohZ_bevwjYy9srIocNI6yc048jxN_W1GDWDfHCqIILfe5eNqQ=s900-c-k-c0x00ffffff-no-rj" alt="The Heaven Point" class="logo-img">
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="sticky top-0 z-50 bg-white border-b border-gray-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+
+    <a href="#" class="flex items-center gap-2.5 flex-shrink-0">
+      <div class="w-9 h-9 bg-med-600 rounded-lg flex items-center justify-center">
+        <span class="text-white font-black text-base">⚕</span>
       </div>
-
-      <h1 class="hero-title">Dandiya &amp; Garba</h1>
-      
-      <div class="hero-divider">
-        <div class="divider-line"></div>
-        <div class="divider-icon">◆ NAVRATRI 2026 ◆</div>
-        <div class="divider-line"></div>
+      <div class="leading-tight">
+        <div class="font-display font-extrabold text-sm text-gray-900">THP-STARLET</div>
+        <div class="text-[9px] font-bold text-med-600 tracking-widest uppercase">CUET 2027 · Offline</div>
       </div>
+    </a>
 
-      <p class="hero-sub">Premium Student Pass</p>
+    <div class="hidden lg:flex items-center gap-1">
+      <a href="#" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-med-50 text-med-700">Home</a>
+      <a href="#faculty" class="px-3 py-1.5 rounded-md text-xs font-medium text-gray-500 hover:text-med-700 hover:bg-med-50 transition">Faculty</a>
+      <a href="#seats" class="px-3 py-1.5 rounded-md text-xs font-medium text-gray-500 hover:text-med-700 hover:bg-med-50 transition">Seats</a>
+      <a href="#offer" class="px-3 py-1.5 rounded-md text-xs font-medium text-gray-500 hover:text-med-700 hover:bg-med-50 transition">Offer</a>
+      <a href="#faq" class="px-3 py-1.5 rounded-md text-xs font-medium text-gray-500 hover:text-med-700 hover:bg-med-50 transition">FAQ</a>
 
-      <div class="banner-wrap">
-        <div class="banner-glow"></div>
-        <div class="banner-frame">
-          <img src="https://i.ibb.co/rWBQW4N/04c61b18-f663-43cb-8dbc-b897958d0300.png" 
-               alt="Premium Student Pass Banner"
-               loading="eager">
-        </div>
+      <button onclick="App.openAdmin()" id="adminBtn" class="hidden bg-amber-100 hover:bg-amber-200 text-amber-700 px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5">
+        <i class="fas fa-cog text-[10px]"></i>Admin
+      </button>
+
+      <button onclick="App.openAuth('signin')" id="signinBtn" class="border border-med-200 text-med-700 hover:bg-med-50 px-4 py-2 rounded-md text-xs font-semibold transition flex items-center gap-1.5">
+        <i class="fas fa-sign-in-alt text-[10px]"></i>Sign In
+      </button>
+
+      <button onclick="App.openAuth('signup')" id="enrollBtn" class="bg-med-600 hover:bg-med-700 text-white px-4 py-2 rounded-md text-xs font-semibold transition flex items-center gap-1.5">
+        <i class="fas fa-rocket text-[10px]"></i>Pre-Register
+      </button>
+
+      <div id="userMenu" class="hidden items-center gap-2">
+        <button onclick="App.openProfile()" class="flex items-center gap-2 bg-med-50 hover:bg-med-100 px-2.5 py-1.5 rounded-full transition">
+          <img id="headerAvatar" class="w-7 h-7 rounded-full object-cover border border-med-500" alt="Profile">
+          <span id="userName" class="text-xs font-semibold text-med-700">User</span>
+        </button>
+        <button onclick="App.logout()" class="w-8 h-8 bg-red-50 hover:bg-red-100 rounded-md flex items-center justify-center transition" title="Logout">
+          <i class="fas fa-sign-out-alt text-red-500 text-xs"></i>
+        </button>
       </div>
+    </div>
 
-      <div class="inline-flex items-center gap-2.5 bg-gradient-to-r from-fuchsia-600/20 to-purple-600/20 backdrop-blur-md px-4 py-2 rounded-full border border-yellow-400/30 mb-5">
-        <span class="w-1.5 h-1.5 bg-yellow-400 rounded-full animate-pulse"></span>
-        <span class="text-white/90 text-[10px] font-bold tracking-[0.25em] uppercase">Exclusive For Students</span>
-        <span class="w-1.5 h-1.5 bg-yellow-400 rounded-full animate-pulse"></span>
-      </div>
-    </section>
-
-    <section class="grid grid-cols-2 md:grid-cols-4 gap-3 w-full max-w-4xl mt-6 mb-8">
-      <div class="info-card text-center">
-        <div class="info-icon" style="color: #d946ef; background: linear-gradient(135deg, #d946ef, #a21caf);">
-          <i class="fas fa-calendar-day text-white text-sm"></i>
-        </div>
-        <div class="text-[9px] text-yellow-400 font-bold tracking-[0.25em] uppercase mb-1">Date</div>
-        <div class="text-white font-bold text-sm">16 Oct 2026</div>
-      </div>
-      <div class="info-card text-center">
-        <div class="info-icon" style="color: #d4af37; background: linear-gradient(135deg, #f4d03f, #d4af37);">
-          <i class="fas fa-clock text-purple-900 text-sm"></i>
-        </div>
-        <div class="text-[9px] text-yellow-400 font-bold tracking-[0.25em] uppercase mb-1">Time</div>
-        <div class="text-white font-bold text-sm">6:00 – 8:30 PM</div>
-      </div>
-      <div class="info-card text-center">
-        <div class="info-icon" style="color: #a21caf; background: linear-gradient(135deg, #c026d3, #701a75);">
-          <i class="fas fa-map-marker-alt text-white text-sm"></i>
-        </div>
-        <div class="text-[9px] text-yellow-400 font-bold tracking-[0.25em] uppercase mb-1">Venue</div>
-        <div class="text-white font-bold text-xs leading-tight">The Heaven Point<br>Coaching Classes</div>
-      </div>
-      <div class="info-card text-center">
-        <div class="info-icon" style="color: #f4d03f; background: linear-gradient(135deg, #ff8c42, #d4af37);">
-          <i class="fas fa-ticket-alt text-purple-900 text-sm"></i>
-        </div>
-        <div class="text-[9px] text-yellow-400 font-bold tracking-[0.25em] uppercase mb-1">Entry</div>
-        <div class="text-white font-bold text-sm">Free Pass</div>
-      </div>
-    </section>
-
-    <section class="w-full max-w-3xl pb-10">
-
-      <div id="formSection">
-        <div class="text-center mb-6">
-          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-2">
-            Get Your <span style="background: linear-gradient(135deg, #f4d03f, #d946ef); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">3D Pass</span>
-          </h2>
-          <p class="text-purple-200/60 text-sm">Fill details and get your premium ATM-style Dandiya pass</p>
-        </div>
-
-        <div class="form-panel">
-          <div class="mb-6">
-            <label class="form-label text-center block"><i class="fas fa-camera mr-1.5"></i> Your Photo</label>
-            <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
-              <img id="photoPreview" style="display:none;" alt="Preview">
-              <div id="photoPlaceholder" class="text-center">
-                <i class="fas fa-user-circle" style="font-size:44px; color: rgba(212,175,55,0.5); display:block; margin-bottom:6px;"></i>
-                <div class="text-yellow-400 text-[10px] font-bold tracking-[0.25em] uppercase">Tap to Upload</div>
-                <div class="text-purple-200/40 text-[9px] mt-1">JPG / PNG · 5MB Max</div>
-              </div>
-              <input type="file" id="photoInput" accept="image/*" onchange="Pass.handlePhoto(event)">
-            </div>
-          </div>
-
-          <div class="mb-4">
-            <label class="form-label"><i class="fas fa-user mr-1.5"></i> Full Name</label>
-            <input type="text" id="studentName" class="form-input" placeholder="Priya Sharma" maxlength="30">
-          </div>
-
-          <div class="mb-4">
-            <label class="form-label"><i class="fas fa-graduation-cap mr-1.5"></i> Class</label>
-            <select id="studentClass" class="form-input">
-              <option value="">Select your class</option>
-              <option value="Class 3">Class 3</option>
-              <option value="Class 4">Class 4</option>
-              <option value="Class 5">Class 5</option>
-              <option value="Class 6">Class 6</option>
-              <option value="Class 7">Class 7</option>
-              <option value="Class 8">Class 8</option>
-              <option value="Class 9">Class 9</option>
-              <option value="Class 10">Class 10</option>
-              <option value="Class 11">Class 11</option>
-              <option value="Class 12">Class 12</option>
-              <option value="Dropper">Dropper</option>
-            </select>
-          </div>
-
-          <div class="mb-6">
-            <label class="form-label">
-              <i class="fas fa-phone mr-1.5"></i> Mobile 
-              <span style="text-transform:none; font-weight:500; color:rgba(255,248,231,0.35); letter-spacing:0;">(Optional)</span>
-            </label>
-            <input type="tel" id="studentPhone" class="form-input" placeholder="9876543210" maxlength="10">
-          </div>
-
-          <button onclick="Pass.generate()" id="generateBtn" class="btn-royal w-full">
-            <i class="fas fa-ticket-alt mr-2"></i>Generate My Pass
-          </button>
-
-          <div class="text-center mt-4 text-purple-200/40 text-[10px] tracking-wider">
-            <i class="fas fa-lock mr-1"></i>Secured &amp; encrypted
-          </div>
-        </div>
-
-        <div class="text-center mt-8">
-          <div class="inline-block bg-gradient-to-r from-purple-700/30 to-fuchsia-700/30 backdrop-blur-md px-5 py-3 rounded-full border border-yellow-400/25">
-            <div class="text-[8px] text-yellow-400 tracking-[0.4em] uppercase font-bold mb-0.5">Powered By</div>
-            <div class="text-white font-bold text-sm" style="font-family: 'Cinzel', serif; letter-spacing: 1.5px;">The Heaven Point Coaching Classes</div>
-          </div>
-        </div>
-      </div>
-
-      <div id="passSection" style="display:none;">
-        <div class="text-center mb-4">
-          <div class="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500/90 to-teal-600/90 px-4 py-1.5 rounded-full mb-4 shadow-lg shadow-emerald-500/30 backdrop-blur-sm">
-            <i class="fas fa-check-circle text-white text-xs"></i>
-            <span class="text-white text-[10px] font-bold tracking-[0.2em] uppercase">Pass Ready</span>
-          </div>
-          <h2 class="font-display font-extrabold text-2xl text-white mb-2">
-            Your <span style="background: linear-gradient(135deg, #f4d03f, #d946ef); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">3D Pass</span>
-          </h2>
-          <p class="text-purple-200/60 text-xs tracking-widest uppercase">Drag to explore · 360° Interactive</p>
-        </div>
-
-        <div class="card-stage" id="cardStage">
-          <div class="card-3d" id="card3D">
-            <div class="card-face card-front">
-              <div class="card-pattern"></div>
-              <div class="card-sheen"></div>
-              <div class="ornament orn-1">🪔</div>
-              <div class="ornament orn-2">🌺</div>
-
-              <div class="hologram-3d">
-                <div class="hologram-inner-text">THP</div>
-              </div>
-
-              <div class="card-top">
-                <div class="brand-block">
-                  <div class="brand-logo-frame">
-                    <div class="brand-logo-ring"></div>
-                    <div class="brand-logo-inner"></div>
-                    <img src="https://yt3.googleusercontent.com/nHjc3A8TUF5l3dRNsp3kOOTR4ohZ_bevwjYy9srIocNI6yc048jxN_W1GDWDfHCqIILfe5eNqQ=s900-c-k-c0x00ffffff-no-rj" class="brand-logo-img" alt="Logo">
-                  </div>
-                  <div class="brand-text">
-                    <div class="brand-name">HEAVEN POINT</div>
-                    <div class="brand-tag">Coaching · Est. 2020</div>
-                  </div>
-                </div>
-                <div class="contactless-icon">
-                  <div class="contactless-symbol"><i class="fas fa-wifi"></i></div>
-                  <div class="card-tier">◆ PREMIUM</div>
-                </div>
-              </div>
-
-              <div class="chip-section">
-                <div class="emv-chip"></div>
-                <div class="chip-label">Navratri Edition · 2026</div>
-              </div>
-
-              <div class="card-mid">
-                <div class="photo-frame-3d">
-                  <img id="passPhoto" style="display:none;" alt="Student">
-                  <i class="fas fa-user-circle photo-placeholder" id="passPhotoPlaceholder"></i>
-                </div>
-
-                <div class="info-block">
-                  <div class="field-group">
-                    <div class="field-label">Card Holder</div>
-                    <div class="field-value field-name" id="passName">—</div>
-                  </div>
-                  <div class="field-group">
-                    <div class="field-label">Class</div>
-                    <div class="field-value field-class" id="passClass">—</div>
-                  </div>
-                  <div class="meta-row-3d">
-                    <div class="meta-cell">
-                      <div class="field-label">Pass ID</div>
-                      <div class="field-value meta-value gold" id="passId">—</div>
-                    </div>
-                    <div class="meta-cell">
-                      <div class="field-label">Valid</div>
-                      <div class="field-value meta-value white">16/10/26</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="card-footer-3d">
-                <div class="footer-venue"><strong>◆</strong> VENUE: THE HEAVEN POINT</div>
-                <div class="footer-date-badge">6:00–8:30 PM</div>
-              </div>
-            </div>
-
-            <div class="card-face card-back">
-              <div class="mag-stripe-3d"></div>
-              <div class="sig-strip">
-                <span class="signature-text" id="signatureText">— Signature —</span>
-              </div>
-              <div class="last4-digits">
-                <span class="last4-label">PASS ····</span>
-                <span class="last4-value" id="last4Digits">0000</span>
-              </div>
-              <div class="back-center">
-                <div class="back-brand-mini">THE HEAVEN POINT</div>
-                <div class="back-sub">DANDIYA &amp; GARBA NIGHT 2026</div>
-                <div class="back-icon-row">
-                  <i class="fas fa-star"></i>
-                  <i class="fas fa-om"></i>
-                  <i class="fas fa-star"></i>
-                </div>
-                <div class="back-terms">
-                  <strong>This pass is property of THP</strong><br>
-                  Valid only for enrolled students · Non-transferable<br>
-                  Present at entry · Screenshot acceptable<br>
-                  Report lost pass to front desk
-                </div>
-              </div>
-            </div>
-
-            <div class="card-shadow-3d"></div>
-          </div>
-        </div>
-
-        <div class="drag-hint">
-          <i class="fas fa-hand-pointer"></i>
-          <span>Drag to Rotate · 360°</span>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-3 mt-8 max-w-md mx-auto">
-          <button onclick="Pass.download()" id="downloadBtn" class="btn-royal btn-gold flex-1">
-            <i class="fas fa-download mr-2"></i>Download
-          </button>
-          <button onclick="Pass.reset()" class="btn-royal flex-1" style="background: linear-gradient(135deg, #2d0a3d, #0a0118);">
-            <i class="fas fa-redo mr-2"></i>New Pass
-          </button>
-        </div>
-
-        <div class="text-center mt-5 text-purple-200/50 text-[10px] tracking-wider">
-          <i class="fas fa-info-circle mr-1"></i>
-          Download or screenshot — show at entry gate
-        </div>
-      </div>
-    </section>
-
-    <footer class="mt-8 mb-6 text-center w-full">
-      <div class="text-purple-200/30 text-[10px] tracking-[0.3em] uppercase">
-        © 2026 The Heaven Point Coaching Classes
-      </div>
-      <div class="text-purple-200/20 text-[9px] mt-1 tracking-widest">
-        Crafted with <span style="color:#d4af37;">♛</span> for our students
-      </div>
-    </footer>
-  </div>
-
-  <div class="modal-luxury" id="successModal">
-    <div style="max-width: 420px; width: 100%; text-align: center; animation: toastSlide 0.5s cubic-bezier(0.16,1,0.3,1);">
-      <div style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, #d4af37, #f4d03f, #d4af37); display: flex; align-items: center; justify-content: center; margin: 0 auto 22px; box-shadow: 0 0 80px rgba(212,175,55,0.7);">
-        <i class="fas fa-crown" style="font-size: 42px; color: #0a0118;"></i>
-      </div>
-      <h2 style="font-family: 'Cinzel', serif; font-weight: 900; font-size: 1.6rem; color: white; margin-bottom: 10px; letter-spacing: 3px;">PASS CREATED</h2>
-      <p style="color: rgba(224,176,255,0.7); font-size: 0.85rem; margin-bottom: 26px;">Your 3D Dandiya Pass is ready. Drag to explore and download!</p>
-      <button onclick="Pass.closeSuccess()" class="btn-royal" style="width: 100%;">
-        <i class="fas fa-arrow-down mr-2"></i>View My Pass
+    <div class="lg:hidden flex items-center gap-1.5">
+      <button id="menuToggle" onclick="App.toggleMobileMenu()" class="w-9 h-9 bg-med-50 rounded-md flex items-center justify-center text-med-700">
+        <i class="fas fa-bars" id="menuIcon"></i>
       </button>
     </div>
   </div>
 
-  <div class="loading-overlay" id="loadingOverlay">
-    <div class="loading-spinner"></div>
-    <div style="color: #d4af37; font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; font-size: 11px;">
-      <span id="loadingText">Processing...</span>
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-gray-200 bg-white px-4 py-4">
+    <div id="mobileUserInfo" class="hidden mb-4 p-3 bg-med-600 rounded-xl text-white">
+      <div class="flex items-center gap-3">
+        <img id="mobileAvatar" class="w-12 h-12 rounded-full object-cover border-2 border-white/30" alt="Profile">
+        <div class="flex-1 min-w-0">
+          <div class="font-bold text-sm truncate" id="mobileUserName">User</div>
+          <div class="text-white/80 text-[10px] truncate" id="mobileUserEmail">email</div>
+        </div>
+      </div>
+      <button onclick="App.openProfile()" class="w-full mt-3 bg-white/20 hover:bg-white/30 text-white py-2 rounded-lg text-xs font-semibold transition">
+        <i class="fas fa-user-edit mr-1"></i>Edit Profile
+      </button>
+    </div>
+
+    <nav class="flex flex-col gap-1.5">
+      <a href="#" class="px-3 py-2.5 rounded-lg text-sm font-semibold bg-med-50 text-med-700 flex items-center gap-3">
+        <i class="fas fa-home w-5"></i>Home
+      </a>
+      <a href="#faculty" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 flex items-center gap-3">
+        <i class="fas fa-chalkboard-teacher w-5"></i>Faculty
+      </a>
+      <a href="#seats" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 flex items-center gap-3">
+        <i class="fas fa-chair w-5"></i>Seats
+      </a>
+      <a href="#offer" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 flex items-center gap-3">
+        <i class="fas fa-gift w-5"></i>Offer
+      </a>
+      <a href="#faq" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 flex items-center gap-3">
+        <i class="fas fa-question-circle w-5"></i>FAQ
+      </a>
+      <button onclick="App.openAdmin()" id="mobileAdminBtn" class="hidden px-3 py-2.5 rounded-lg text-sm font-medium text-amber-700 bg-amber-50 text-left flex items-center gap-3">
+        <i class="fas fa-cog w-5"></i>Admin Panel
+      </button>
+
+      <div class="mt-3 pt-3 border-t border-gray-100 space-y-2" id="mobileAuthButtons">
+        <button onclick="App.openAuth('signup')" class="w-full bg-med-600 text-white py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2">
+          <i class="fas fa-rocket"></i>Pre-Register Now
+        </button>
+        <button onclick="App.openAuth('signin')" class="w-full border-2 border-med-200 text-med-700 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-center gap-2">
+          <i class="fas fa-sign-in-alt"></i>Sign In
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+  <!-- ── PERSONAL DASHBOARD ── -->
+  <section id="personalDashboard" class="hidden card p-6">
+    <div class="flex items-start justify-between flex-wrap gap-4 mb-5">
+      <div class="flex items-center gap-4">
+        <img id="dashAvatar" class="w-16 h-16 rounded-xl object-cover border border-gray-200" alt="Profile">
+        <div>
+          <div class="text-gray-500 text-xs mb-0.5" id="dashTimeGreeting">Good Morning</div>
+          <h1 class="text-xl sm:text-2xl font-extrabold font-display text-gray-900" id="dashGreeting">Hello, Student! 👋</h1>
+          <p class="text-gray-500 text-xs mt-1" id="dashSubtext">You are pre-registered for CUET 2027</p>
+        </div>
+      </div>
+      <button onclick="App.openProfile()" class="border border-gray-200 hover:bg-gray-50 px-4 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-2">
+        <i class="fas fa-user-edit"></i>Edit Profile
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+      <div class="border border-gray-200 rounded-xl p-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <i class="fas fa-graduation-cap text-med-600 text-sm"></i>
+          <span class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Class</span>
+        </div>
+        <div class="font-bold text-xl" id="dashClass">12th</div>
+      </div>
+      <div class="border border-gray-200 rounded-xl p-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <i class="fas fa-fire text-orange-500 text-sm"></i>
+          <span class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Streak</span>
+        </div>
+        <div class="font-bold text-xl" id="dashStreak">Day 1</div>
+      </div>
+      <div class="border border-gray-200 rounded-xl p-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <i class="fas fa-trophy text-amber-500 text-sm"></i>
+          <span class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Rank</span>
+        </div>
+        <div class="font-bold text-xl" id="dashRank">#--</div>
+      </div>
+      <div class="border border-gray-200 rounded-xl p-4">
+        <div class="flex items-center justify-between mb-1.5">
+          <i class="fas fa-star text-emerald-600 text-sm"></i>
+          <span class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Points</span>
+        </div>
+        <div class="font-bold text-xl" id="dashPoints">0</div>
+      </div>
+    </div>
+
+    <div class="border border-gray-200 rounded-xl p-4 mb-4">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <i class="fas fa-chart-line text-med-600 text-sm"></i>
+          <span class="text-sm font-semibold">Referral Progress</span>
+        </div>
+        <span class="text-xs font-bold text-med-600" id="dashProgressPct">0%</span>
+      </div>
+      <div class="progress-track mb-2">
+        <div id="dashProgressBar" class="progress-fill" style="width:0%"></div>
+      </div>
+      <div class="flex items-center justify-between text-[11px]">
+        <span class="text-gray-500" id="dashProgressText">Refer 2 friends to get 100% FREE</span>
+        <span class="text-med-600 font-semibold">₹4,000 → ₹0</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <button onclick="scrollToFaculty()" class="border border-gray-200 hover:border-med-300 hover:bg-med-50 rounded-lg p-3 text-center transition">
+        <i class="fas fa-chalkboard-teacher text-gray-700 text-base mb-1"></i>
+        <div class="text-[10px] font-semibold text-gray-700">Faculty</div>
+      </button>
+      <button onclick="App.openReferralModal()" class="border border-gray-200 hover:border-med-300 hover:bg-med-50 rounded-lg p-3 text-center transition">
+        <i class="fas fa-gift text-gray-700 text-base mb-1"></i>
+        <div class="text-[10px] font-semibold text-gray-700">Refer & Earn</div>
+      </button>
+      <button onclick="document.getElementById('seats').scrollIntoView({behavior:'smooth'})" class="border border-gray-200 hover:border-med-300 hover:bg-med-50 rounded-lg p-3 text-center transition">
+        <i class="fas fa-chair text-gray-700 text-base mb-1"></i>
+        <div class="text-[10px] font-semibold text-gray-700">Seats</div>
+      </button>
+      <button onclick="App.logout()" class="border border-red-200 hover:bg-red-50 rounded-lg p-3 text-center transition">
+        <i class="fas fa-sign-out-alt text-red-600 text-base mb-1"></i>
+        <div class="text-[10px] font-semibold text-red-600">Logout</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ── HERO (flat) ── -->
+  <section id="guestHero" class="card p-6 sm:p-10">
+    <div class="max-w-3xl">
+      <span class="badge badge-green mb-4"><i class="fas fa-map-marker-alt"></i>Offline Coaching · Top 50 Batch</span>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display text-gray-900 leading-tight mb-4">
+        Crack <span class="text-med-600">CUET UG 2027</span><br/>Get admission in BHU · DU · AU
+      </h1>
+      <p class="text-gray-600 text-sm sm:text-base mb-6 leading-relaxed">
+        Offline classroom coaching with India's top CUET specialists. Limited to <strong class="text-gray-900">50 seats only</strong>. Pre-register now and lock your seat.
+      </p>
+
+      <div class="flex flex-wrap gap-3 mb-6">
+        <button onclick="App.openAuth('signup')" class="bg-med-600 hover:bg-med-700 text-white px-6 py-3 rounded-lg font-bold text-sm transition flex items-center gap-2">
+          <i class="fas fa-rocket"></i>Pre-Register @ ₹4,000
+        </button>
+        <button onclick="App.openAuth('signin')" class="border border-gray-300 hover:bg-gray-50 text-gray-700 px-6 py-3 rounded-lg font-semibold text-sm transition flex items-center gap-2">
+          <i class="fas fa-sign-in-alt"></i>Sign In
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5 text-xs text-gray-500">
+        <span class="flex items-center gap-1.5"><i class="fas fa-user-graduate text-med-600"></i>Offline classroom</span>
+        <span class="flex items-center gap-1.5"><i class="fas fa-users text-med-600"></i>Top 50 seats only</span>
+        <span class="flex items-center gap-1.5"><i class="fas fa-gift text-med-600"></i>Refer 2 → FREE</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SEATS SECTION ── -->
+  <section id="seats" class="scroll-mt-20">
+    <div class="card p-5 sm:p-6">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+        <div>
+          <span class="badge badge-red mb-2"><i class="fas fa-exclamation-triangle"></i>Limited Seats</span>
+          <h2 class="text-xl sm:text-2xl font-bold font-display text-gray-900">Top 50 Batch</h2>
+          <p class="text-xs text-gray-500 mt-0.5">Only 50 students will be admitted. First come, first served.</p>
+        </div>
+        <div class="text-right">
+          <div class="text-3xl font-extrabold font-display text-amber-600" id="seatsLeftBig">42</div>
+          <div class="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Seats Left</div>
+        </div>
+      </div>
+
+      <div class="seat-bar mb-3">
+        <div class="seat-fill" id="seatFill" style="width:16%"></div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs">
+        <span class="text-gray-600 font-semibold"><span id="seatsBooked">8</span> booked</span>
+        <span class="text-gray-500">50 total seats</span>
+        <span class="text-gray-600 font-semibold"><span id="seatsLeft">42</span> left</span>
+      </div>
+
+      <!-- Seat grid -->
+      <div class="grid grid-cols-10 gap-1.5 mt-5" id="seatGrid"></div>
+
+      <div class="flex items-center gap-4 mt-4 text-[10px] text-gray-500 flex-wrap">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-red-500 inline-block"></span>Booked</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Available</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span>Few left</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── OFFER ── -->
+  <section id="offer" class="scroll-mt-20">
+    <div class="card p-5 sm:p-6" style="background:#fffbeb; border-color:#fde68a;">
+      <span class="badge badge-amber mb-3"><i class="fas fa-fire"></i>Limited Time · Valid till 25 January 2027</span>
+      <h2 class="text-xl sm:text-2xl font-bold font-display text-gray-900 mb-2">
+        Refer & Earn — Get up to <span class="text-med-600">100% FREE</span>
+      </h2>
+      <p class="text-sm text-gray-600 mb-5">Base fees ₹4,000. Bring friends and your fee drops.</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-white border border-gray-200 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">No Referral</span>
+            <i class="fas fa-user text-gray-400 text-xs"></i>
+          </div>
+          <div class="text-2xl font-extrabold font-display text-gray-900">₹4,000</div>
+          <div class="text-[11px] text-gray-500 mt-1">Full fees</div>
+        </div>
+
+        <div class="bg-white border-2 border-amber-300 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-700">1 Referral</span>
+            <i class="fas fa-user-plus text-amber-600 text-xs"></i>
+          </div>
+          <div class="text-2xl font-extrabold font-display text-gray-900">₹2,000</div>
+          <div class="text-[11px] text-amber-700 font-bold mt-1">50% OFF</div>
+        </div>
+
+        <div class="bg-white border-2 border-emerald-300 rounded-xl p-4">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-med-700">2 Referrals</span>
+            <i class="fas fa-crown text-med-600 text-xs"></i>
+          </div>
+          <div class="text-2xl font-extrabold font-display text-gray-900">₹0</div>
+          <div class="text-[11px] text-med-700 font-bold mt-1">100% FREE</div>
+        </div>
+      </div>
+
+      <!-- Countdown -->
+      <div class="mt-5 pt-4 border-t border-amber-200 flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <div class="text-[10px] uppercase tracking-widest font-bold text-gray-500 mb-1.5">Offer ends in</div>
+          <div class="flex gap-2">
+            <div class="countdown-box"><div class="num" id="ocDays">--</div><div class="lbl">Days</div></div>
+            <div class="countdown-box"><div class="num" id="ocHours">--</div><div class="lbl">Hrs</div></div>
+            <div class="countdown-box"><div class="num" id="ocMins">--</div><div class="lbl">Min</div></div>
+            <div class="countdown-box"><div class="num" id="ocSecs">--</div><div class="lbl">Sec</div></div>
+          </div>
+        </div>
+        <button onclick="App.openAuth('signup')" class="bg-med-600 hover:bg-med-700 text-white px-5 py-2.5 rounded-lg font-bold text-sm transition flex items-center gap-2">
+          <i class="fas fa-bolt"></i>Claim Offer
+        </button>
+      </div>
+
+      <p class="text-[11px] text-gray-600 mt-4">
+        <i class="fas fa-info-circle mr-1"></i>
+        Offer valid only till <strong>25 January 2027</strong>. Referral must complete their own pre-registration for discount to apply.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── FACULTY ── -->
+  <section id="faculty" class="scroll-mt-20">
+    <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+      <div>
+        <span class="badge badge-green mb-2"><i class="fas fa-chalkboard-teacher"></i>Expert Faculty</span>
+        <h2 class="text-xl sm:text-2xl font-bold font-display text-gray-900">Meet Your Teachers</h2>
+        <p class="text-xs text-gray-500 mt-0.5">CUET specialists · BHU · DU · AU admission experts</p>
+      </div>
+      <span class="text-xs text-gray-400 font-semibold">6 teachers</span>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="facultyContainer"></div>
+  </section>
+
+  <!-- ── WHY THP ── -->
+  <section class="card p-5 sm:p-6">
+    <span class="badge badge-green mb-3"><i class="fas fa-star"></i>Why THP-STARLET</span>
+    <h2 class="text-xl sm:text-2xl font-bold font-display text-gray-900 mb-4">Offline coaching, real results</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="border border-gray-200 rounded-xl p-4">
+        <div class="w-9 h-9 bg-med-100 rounded-lg flex items-center justify-center mb-2">
+          <i class="fas fa-user-md text-med-700 text-sm"></i>
+        </div>
+        <div class="font-bold text-sm mb-1">CUET Specialists</div>
+        <div class="text-[11px] text-gray-500">6 expert teachers for all subjects</div>
+      </div>
+      <div class="border border-gray-200 rounded-xl p-4">
+        <div class="w-9 h-9 bg-med-100 rounded-lg flex items-center justify-center mb-2">
+          <i class="fas fa-users text-med-700 text-sm"></i>
+        </div>
+        <div class="font-bold text-sm mb-1">Top 50 Batch</div>
+        <div class="text-[11px] text-gray-500">Small batch, personal attention</div>
+      </div>
+      <div class="border border-gray-200 rounded-xl p-4">
+        <div class="w-9 h-9 bg-med-100 rounded-lg flex items-center justify-center mb-2">
+          <i class="fas fa-map-marker-alt text-med-700 text-sm"></i>
+        </div>
+        <div class="font-bold text-sm mb-1">Offline Classroom</div>
+        <div class="text-[11px] text-gray-500">Face-to-face learning, no online</div>
+      </div>
+      <div class="border border-gray-200 rounded-xl p-4">
+        <div class="w-9 h-9 bg-med-100 rounded-lg flex items-center justify-center mb-2">
+          <i class="fas fa-gift text-med-700 text-sm"></i>
+        </div>
+        <div class="font-bold text-sm mb-1">Refer 2 → FREE</div>
+        <div class="text-[11px] text-gray-500">₹4,000 → ₹2,000 → ₹0</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section id="faq" class="scroll-mt-20 card p-5 sm:p-6">
+    <span class="badge badge-blue mb-3"><i class="fas fa-question-circle"></i>FAQ</span>
+    <h2 class="text-xl sm:text-2xl font-bold font-display text-gray-900 mb-4">Frequently Asked Questions</h2>
+
+    <div class="divide-y divide-gray-100" id="faqContainer">
+      <div class="faq-item py-3">
+        <button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between">
+          <span class="font-semibold text-sm text-gray-900">How does the referral discount work?</span>
+          <i class="fas fa-plus text-med-600 text-xs"></i>
+        </button>
+        <div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">
+          Base fees ₹4,000. Bring 1 friend → ₹2,000 (50% off). Bring 2 friends → ₹0 (100% free). Referral must complete their own pre-registration.
+        </div>
+      </div>
+
+      <div class="faq-item py-3">
+        <button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between">
+          <span class="font-semibold text-sm text-gray-900">When does the offer expire?</span>
+          <i class="fas fa-plus text-med-600 text-xs"></i>
+        </button>
+        <div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">
+          Valid only till <strong>25 January 2027</strong>. After that, standard ₹4,000 applies with no referral discounts.
+        </div>
+      </div>
+
+      <div class="faq-item py-3">
+        <button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between">
+          <span class="font-semibold text-sm text-gray-900">Is this online or offline coaching?</span>
+          <i class="fas fa-plus text-med-600 text-xs"></i>
+        </button>
+        <div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">
+          This is <strong>offline classroom coaching</strong>. No online live classes. Top 50 batch with face-to-face teaching.
+        </div>
+      </div>
+
+      <div class="faq-item py-3">
+        <button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between">
+          <span class="font-semibold text-sm text-gray-900">How many seats are available?</span>
+          <i class="fas fa-plus text-med-600 text-xs"></i>
+        </button>
+        <div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">
+          Only <strong>50 seats total</strong>. Around 8 already booked. First come, first served.
+        </div>
+      </div>
+
+      <div class="faq-item py-3">
+        <button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between">
+          <span class="font-semibold text-sm text-gray-900">What payment methods are accepted?</span>
+          <i class="fas fa-plus text-med-600 text-xs"></i>
+        </button>
+        <div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">
+          UPI, credit/debit cards, net banking, and wallets via Razorpay. All payments are secure.
+        </div>
+      </div>
+
+      <div class="faq-item py-3">
+        <button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between">
+          <span class="font-semibold text-sm text-gray-900">Will I get a payment slip?</span>
+          <i class="fas fa-plus text-med-600 text-xs"></i>
+        </button>
+        <div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">
+          Yes. After successful payment, you get a downloadable slip with QR code, plus confirmation via email & SMS.
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="mt-10 border-t border-gray-200 py-8 px-6 bg-white">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
+    <div>
+      <div class="flex items-center gap-2 mb-2">
+        <div class="w-8 h-8 bg-med-600 rounded-md flex items-center justify-center">
+          <span class="text-white font-black text-sm">⚕</span>
+        </div>
+        <div>
+          <div class="font-display font-extrabold text-sm">THP-STARLET</div>
+          <div class="text-[9px] font-bold text-med-600 tracking-widest uppercase">CUET 2027</div>
+        </div>
+      </div>
+      <p class="text-xs text-gray-500">Offline coaching · Top 50 batch.</p>
+      <div class="mt-2 text-xs text-gray-600">
+        <i class="fas fa-phone mr-2 text-med-600"></i>
+        <a href="tel:+919648837922" class="hover:text-med-600">+91 96488 37922</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="font-bold text-sm mb-2">Quick Links</div>
+      <div class="flex flex-col gap-1.5 text-xs text-gray-600">
+        <a href="#faculty" class="hover:text-med-600">Faculty</a>
+        <a href="#seats" class="hover:text-med-600">Seats</a>
+        <a href="#offer" class="hover:text-med-600">Offer</a>
+        <a href="#faq" class="hover:text-med-600">FAQ</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="font-bold text-sm mb-2">Offer Validity</div>
+      <p class="text-xs text-gray-500">Refer & Earn valid till <strong class="text-med-600">25 January 2027</strong>.</p>
     </div>
   </div>
 
-  <div id="renderContainer"></div>
+  <div class="max-w-6xl mx-auto mt-6 pt-5 border-t border-gray-100 text-center text-[11px] text-gray-400">
+    © 2027 THP-STARLET · CUET Pre-Registration Portal
+  </div>
+</footer>
 
-  <div class="fixed bottom-6 right-4 sm:right-6 flex flex-col gap-2 z-[400]" id="toastContainer"></div>
+<!-- ═══════════════ AUTH MODAL ═══════════════ -->
+<div id="authModal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="bg-med-600 p-5 text-white relative">
+      <button onclick="App.closeAuth()" class="absolute top-3 right-3 w-8 h-8 bg-white/20 hover:bg-white/30 rounded-md flex items-center justify-center transition">
+        <i class="fas fa-times text-xs"></i>
+      </button>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+          <span class="text-xl">⚕</span>
+        </div>
+        <div>
+          <div class="font-display font-extrabold text-base">THP CUET 2027</div>
+          <div class="text-white/80 text-[10px]">Pre-Registration Portal</div>
+        </div>
+      </div>
+    </div>
 
-  <script>
-    (function() {
-      const fb = {
-        apiKey: "AIzaSyASP6S4EE4p40LBrzrTW8CBcKRmPo-lrck",
-        authDomain: "neet-d6d95.firebaseapp.com",
-        projectId: "neet-d6d95",
-        storageBucket: "neet-d6d95.firebasestorage.app",
-        messagingSenderId: "54376928116",
-        appId: "1:54376928116:web:e29e44073162ec1c301221"
-      };
-      firebase.initializeApp(fb);
-      const db = firebase.firestore();
-      const IMGBB_API_KEY = "53fb01955a45c5462724b8f7d238500a";
+    <div class="p-5 pb-2">
+      <div class="flex gap-1 bg-gray-100 rounded-lg p-1">
+        <button id="tabSignin" onclick="App.switchAuthTab('signin')" class="flex-1 py-2 rounded-md text-xs font-bold text-gray-500 transition">
+          Sign In
+        </button>
+        <button id="tabSignup" onclick="App.switchAuthTab('signup')" class="flex-1 py-2 rounded-md text-xs font-bold bg-med-600 text-white transition">
+          Register
+        </button>
+      </div>
+    </div>
 
-      let photoFile = null;
-      let photoDataUrl = null;
-      let currentPassId = '';
-      let currentStudentData = null;
+    <!-- SIGN IN -->
+    <div id="signinView" class="px-5 pb-6 hidden">
+      <div class="text-center mb-4">
+        <h3 class="text-lg font-bold font-display text-gray-900">Welcome Back</h3>
+        <p class="text-xs text-gray-500 mt-1">Sign in to continue</p>
+      </div>
+      <div class="space-y-3">
+        <div><label class="m-label">Email *</label><input type="email" id="signinEmail" class="m-input" placeholder="you@example.com"></div>
+        <div><label class="m-label">Password *</label><input type="password" id="signinPassword" class="m-input" placeholder="Your password"></div>
+      </div>
+      <button onclick="App.signIn()" id="signinSubmitBtn" class="w-full mt-4 bg-med-600 hover:bg-med-700 text-white py-3 rounded-lg font-bold text-sm transition flex items-center justify-center gap-2">
+        <i class="fas fa-sign-in-alt"></i>Sign In
+      </button>
+      <div class="text-center mt-3">
+        <button onclick="App.switchAuthTab('signup')" class="text-xs text-med-600 font-semibold">New here? Register →</button>
+      </div>
+    </div>
 
-      let rotateX = 0, rotateY = 0;
-      let isDragging = false;
-      let startX = 0, startY = 0, startRotX = 0, startRotY = 0;
-      let autoSpin = true, autoAngle = 0;
-      let autoSpinInterval = null;
+    <!-- SIGN UP -->
+    <div id="signupView" class="px-5 pb-6">
+      <div class="flex justify-center gap-2 pt-3 pb-3" id="stepIndicator">
+        <div class="step-dot active" id="stepDot1"></div>
+        <div class="step-dot" id="stepDot2"></div>
+        <div class="step-dot" id="stepDot3"></div>
+      </div>
 
-      function initCard3D() {
-        const card = document.getElementById('card3D');
-        const stage = document.getElementById('cardStage');
-        if (!card || !stage) return;
+      <!-- STEP 1 -->
+      <div id="step1">
+        <div class="text-center mb-4">
+          <h3 class="text-lg font-bold font-display text-gray-900">Create Profile</h3>
+          <p class="text-xs text-gray-500 mt-1">Step 1 of 3</p>
+        </div>
 
-        // Slower auto-spin (50ms = 20 FPS for transform only)
-        autoSpinInterval = setInterval(() => {
-          if (!autoSpin || isDragging) return;
-          autoAngle = (autoAngle + 0.35) % 360;
-          rotateY = Math.sin(autoAngle * Math.PI / 180) * 6;
-          rotateX = Math.cos(autoAngle * Math.PI / 180) * 1.5;
-          applyRotation();
-        }, 50);
-
-        const onStart = (x, y) => {
-          isDragging = true; autoSpin = false;
-          startX = x; startY = y;
-          startRotX = rotateX; startRotY = rotateY;
-          card.classList.add('dragging');
-        };
-        const onMove = (x, y) => {
-          if (!isDragging) return;
-          const dx = x - startX, dy = y - startY;
-          rotateY = startRotY + dx * 0.5;
-          rotateX = Math.max(-60, Math.min(60, startRotX - dy * 0.5));
-          applyRotation();
-        };
-        const onEnd = () => {
-          isDragging = false;
-          card.classList.remove('dragging');
-          setTimeout(() => { autoSpin = true; autoAngle = 0; }, 2500);
-        };
-
-        stage.addEventListener('mousedown', e => onStart(e.clientX, e.clientY), { passive: true });
-        window.addEventListener('mousemove', e => { if (isDragging) onMove(e.clientX, e.clientY); }, { passive: true });
-        window.addEventListener('mouseup', onEnd, { passive: true });
-
-        stage.addEventListener('touchstart', e => {
-          const t = e.touches[0]; onStart(t.clientX, t.clientY);
-        }, { passive: true });
-        window.addEventListener('touchmove', e => {
-          if (!isDragging) return;
-          const t = e.touches[0]; onMove(t.clientX, t.clientY);
-        }, { passive: true });
-        window.addEventListener('touchend', onEnd, { passive: true });
-      }
-
-      function applyRotation() {
-        const card = document.getElementById('card3D');
-        if (card) card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-      }
-
-      function toast(msg, type = 'info') {
-        const c = document.getElementById('toastContainer');
-        const icons = { success: '✓', error: '✕', warning: '!', info: 'i' };
-        const colors = { success: '#10b981', error: '#ef4444', warning: '#f59e0b', info: '#3b82f6' };
-        const d = document.createElement('div');
-        d.className = 'toast-luxury';
-        d.style.cssText = `background: linear-gradient(135deg, #1a0428, #0a0118); border-left: 3px solid ${colors[type]}; border-radius: 10px; padding: 13px 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-size: 12.5px; font-weight: 500; color: #f5e6ff; display: flex; align-items: center; gap: 10px; max-width: 340px; border: 1px solid rgba(212,175,55,0.25);`;
-        d.innerHTML = `<span style="display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: ${colors[type]}; color: white; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; flex-shrink: 0;">${icons[type]}</span><span style="flex: 1;">${msg}</span>`;
-        c.appendChild(d);
-        setTimeout(() => {
-          d.style.opacity = '0'; d.style.transform = 'translateX(80px)'; d.style.transition = 'all 0.4s';
-          setTimeout(() => d.remove(), 400);
-        }, 3000);
-      }
-
-      function showLoading(text) {
-        document.getElementById('loadingText').textContent = text || 'Processing...';
-        document.getElementById('loadingOverlay').classList.add('active');
-      }
-      function hideLoading() {
-        document.getElementById('loadingOverlay').classList.remove('active');
-      }
-
-      function createStarfield() {
-        const c = document.getElementById('starfield');
-        const frag = document.createDocumentFragment();
-        for (let i = 0; i < 40; i++) {
-          const s = document.createElement('div');
-          s.className = 'star';
-          const size = Math.random() * 2 + 0.5;
-          s.style.width = size + 'px';
-          s.style.height = size + 'px';
-          s.style.left = Math.random() * 100 + '%';
-          s.style.top = Math.random() * 100 + '%';
-          s.style.animationDelay = (Math.random() * 4) + 's';
-          s.style.animationDuration = (Math.random() * 2 + 3) + 's';
-          frag.appendChild(s);
-        }
-        c.appendChild(frag);
-      }
-
-      function createPetals() {
-        const c = document.getElementById('petalsContainer');
-        const petals = ['🌸', '🌺', '🌼', '🏵️', '✨', '🪔'];
-        setInterval(() => {
-          // Limit to 12 petals max
-          if (c.children.length > 12) return;
-          const p = document.createElement('div');
-          p.className = 'petal';
-          p.textContent = petals[Math.floor(Math.random() * petals.length)];
-          p.style.left = Math.random() * 100 + '%';
-          p.style.top = '-100px';
-          p.style.fontSize = (Math.random() * 14 + 12) + 'px';
-          const dur = Math.random() * 6 + 14;
-          p.style.animation = `petalFall ${dur}s linear`;
-          c.appendChild(p);
-          setTimeout(() => p.remove(), dur * 1000 + 500);
-        }, 1800);
-      }
-
-      function resizeImage(file, maxSize = 400, quality = 0.9) {
-        return new Promise(resolve => {
-          const reader = new FileReader();
-          reader.onload = e => {
-            const img = new Image();
-            img.onload = () => {
-              const canvas = document.createElement('canvas');
-              const size = Math.min(img.width, img.height);
-              const ox = (img.width - size) / 2, oy = (img.height - size) / 2;
-              canvas.width = maxSize; canvas.height = maxSize;
-              canvas.getContext('2d').drawImage(img, ox, oy, size, size, 0, 0, maxSize, maxSize);
-              canvas.toBlob(blob => resolve(new File([blob], 'photo.jpg', { type: 'image/jpeg' })), 'image/jpeg', quality);
-            };
-            img.src = e.target.result;
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      async function uploadToImgBB(file) {
-        if (!file) return '';
-        const fd = new FormData();
-        fd.append('image', file);
-        try {
-          const r = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: 'POST', body: fd });
-          const j = await r.json();
-          return j.success ? j.data.url : '';
-        } catch (e) { return ''; }
-      }
-
-      async function handlePhoto(e) {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        if (file.size > 5 * 1024 * 1024) return toast('Image too large (max 5MB)', 'error');
-        if (!file.type.startsWith('image/')) return toast('Please select an image', 'error');
-        try {
-          const resized = await resizeImage(file, 400, 0.9);
-          photoFile = resized;
-          const reader = new FileReader();
-          reader.onload = ev => {
-            photoDataUrl = ev.target.result;
-            document.getElementById('photoPreview').src = ev.target.result;
-            document.getElementById('photoPreview').style.display = 'block';
-            document.getElementById('photoPlaceholder').style.display = 'none';
-          };
-          reader.readAsDataURL(resized);
-          toast('Photo added', 'success');
-        } catch (err) { toast('Failed to process photo', 'error'); }
-      }
-
-      async function generate() {
-        const name = document.getElementById('studentName').value.trim();
-        const studentClass = document.getElementById('studentClass').value;
-        const phone = document.getElementById('studentPhone').value.trim();
-
-        if (!photoFile) return toast('Please upload your photo', 'warning');
-        if (!name || name.length < 2) return toast('Please enter a valid name', 'warning');
-        if (name.length > 30) return toast('Name too long (max 30)', 'warning');
-        if (!studentClass) return toast('Please select your class', 'warning');
-        if (phone && phone.length !== 10) return toast('Enter valid 10-digit mobile', 'warning');
-
-        const btn = document.getElementById('generateBtn');
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Generating...';
-        showLoading('Uploading Photo...');
-
-        try {
-          let uploadedUrl = photoDataUrl;
-          try {
-            const url = await uploadToImgBB(photoFile);
-            if (url) uploadedUrl = url;
-          } catch (e) { console.warn('ImgBB failed, using base64'); }
-
-          const ts = Date.now().toString(36).toUpperCase();
-          const rand = Math.random().toString(36).substr(2, 4).toUpperCase();
-          const passId = `THP-${ts.slice(-4)}-${rand}`;
-          currentPassId = passId;
-
-          showLoading('Saving Pass...');
-
-          const studentData = {
-            passId, name, studentClass,
-            phone: phone || '',
-            photoUrl: uploadedUrl,
-            eventName: 'THP Dandiya & Garba Night 2026',
-            eventDate: '16/10/2026',
-            eventTime: '6:00 PM - 8:30 PM',
-            venue: 'The Heaven Point Coaching Classes',
-            status: 'registered',
-            registeredAt: firebase.firestore.FieldValue.serverTimestamp()
-          };
-
-          await db.collection('dandiyaPasses').add(studentData);
-          currentStudentData = studentData;
-
-          updatePassCard(studentData);
-
-          document.getElementById('formSection').style.display = 'none';
-          document.getElementById('passSection').style.display = 'block';
-
-          rotateX = 0; rotateY = 0; autoSpin = true; autoAngle = 0;
-          applyRotation();
-
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-
-          setTimeout(() => document.getElementById('successModal').classList.add('active'), 400);
-
-          hideLoading();
-          toast('Pass created successfully', 'success');
-        } catch (e) {
-          console.error('Generate error:', e);
-          hideLoading();
-          toast('Error: ' + e.message, 'error');
-        } finally {
-          btn.disabled = false;
-          btn.innerHTML = '<i class="fas fa-ticket-alt mr-2"></i>Generate My Pass';
-        }
-      }
-
-      function updatePassCard(data) {
-        document.getElementById('passName').textContent = data.name;
-        document.getElementById('passClass').textContent = data.studentClass;
-        document.getElementById('passId').textContent = data.passId;
-        document.getElementById('last4Digits').textContent = data.passId.split('-').pop() || '0000';
-        document.getElementById('signatureText').textContent = data.name;
-
-        const img = document.getElementById('passPhoto');
-        const ph = document.getElementById('passPhotoPlaceholder');
-        if (data.photoUrl) {
-          img.src = data.photoUrl;
-          img.style.display = 'block';
-          ph.style.display = 'none';
-        }
-      }
-
-      function closeSuccess() {
-        document.getElementById('successModal').classList.remove('active');
-      }
-
-      async function download() {
-        const btn = document.getElementById('downloadBtn');
-        const orig = btn.innerHTML;
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating...';
-        showLoading('Creating HD Pass...');
-
-        try {
-          const renderContainer = document.getElementById('renderContainer');
-          renderContainer.innerHTML = buildStaticCardHTML();
-
-          await new Promise(r => setTimeout(r, 300));
-
-          const imgs = renderContainer.querySelectorAll('img');
-          await Promise.all(Array.from(imgs).map(img => {
-            if (img.complete) return Promise.resolve();
-            return new Promise(res => {
-              img.onload = res; img.onerror = res;
-              setTimeout(res, 2000);
-            });
-          }));
-
-          await new Promise(r => setTimeout(r, 150));
-
-          const card2d = renderContainer.querySelector('.static-card-front');
-          const canvas = await html2canvas(card2d, {
-            scale: 3, useCORS: true, allowTaint: true,
-            backgroundColor: null, logging: false,
-            width: 960, height: 606,
-            windowWidth: 960, windowHeight: 606
-          });
-
-          canvas.toBlob(blob => {
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            const safe = (currentStudentData?.name || 'Student').replace(/[^a-z0-9]/gi, '_');
-            a.download = `THP_Dandiya_Pass_${safe}_${currentPassId}.png`;
-            document.body.appendChild(a); a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            renderContainer.innerHTML = '';
-            hideLoading();
-            btn.disabled = false;
-            btn.innerHTML = orig;
-            toast('Pass downloaded', 'success');
-          }, 'image/png', 0.95);
-        } catch (e) {
-          console.error('Download error:', e);
-          hideLoading();
-          btn.disabled = false;
-          btn.innerHTML = orig;
-          toast('Download failed', 'error');
-        }
-      }
-
-      function buildStaticCardHTML() {
-        const data = currentStudentData;
-        const photoHtml = data.photoUrl
-          ? `<img src="${data.photoUrl}" style="width:100%;height:100%;object-fit:cover;display:block;" crossorigin="anonymous">`
-          : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:60px;color:rgba(212,175,55,0.4);">&#xf2bd;</div>`;
-
-        return `
-          <div class="static-card-front" style="
-            width: 960px; height: 606px; border-radius: 36px;
-            background: linear-gradient(125deg, #0d0221 0%, #1a0428 20%, #2d0a3d 40%, #4a0e5c 55%, #2d0a3d 70%, #1a0428 85%, #0d0221 100%);
-            border: 2px solid rgba(212,175,55,0.5);
-            padding: 40px 44px 34px;
-            display: flex; flex-direction: column; position: relative;
-            box-shadow: 0 40px 80px rgba(0,0,0,0.7); overflow: hidden;
-            font-family: 'Inter', sans-serif; box-sizing: border-box;
-          ">
-            <div style="position:absolute;top:-40%;left:-20%;width:90%;height:90%;background:radial-gradient(circle, rgba(212,175,55,0.25) 0%, transparent 65%);pointer-events:none;"></div>
-            <div style="position:absolute;bottom:-40%;right:-20%;width:90%;height:90%;background:radial-gradient(circle, rgba(139,26,148,0.4) 0%, transparent 65%);pointer-events:none;"></div>
-            <div style="position:absolute;inset:0;opacity:0.35;pointer-events:none;background-image:repeating-linear-gradient(45deg, rgba(212,175,55,0.08) 0, rgba(212,175,55,0.08) 2px, transparent 2px, transparent 12px), repeating-linear-gradient(-45deg, rgba(212,175,55,0.06) 0, rgba(212,175,55,0.06) 2px, transparent 2px, transparent 16px);"></div>
-            <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg, transparent 35%, rgba(255,248,220,0.14) 48%, rgba(255,255,255,0.22) 50%, rgba(255,248,220,0.14) 52%, transparent 65%);mix-blend-mode:overlay;"></div>
-            <div style="position:absolute;top:55%;left:16px;font-size:44px;transform:rotate(-12deg);opacity:0.15;pointer-events:none;">🪔</div>
-            <div style="position:absolute;bottom:120px;right:36px;font-size:32px;transform:rotate(15deg);opacity:0.15;pointer-events:none;">🌺</div>
-
-            <div style="position:absolute;top:28px;right:28px;width:84px;height:84px;border-radius:50%;background:conic-gradient(from 0deg, #d4af37 0%, #e879f9 20%, #8b1a94 40%, #d4af37 60%, #f4d03f 80%, #d4af37 100%);padding:4px;box-shadow:0 0 50px rgba(212,175,55,0.65);z-index:6;display:flex;align-items:center;justify-content:center;">
-              <div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.5) 0%, transparent 30%), radial-gradient(circle, #0d0221 0%, #1a0428 100%);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:900;font-size:22px;color:#d4af37;letter-spacing:1px;">THP</div>
+        <div class="mb-4">
+          <div class="profile-upload" onclick="document.getElementById('profileInput').click()">
+            <img id="profilePreview" class="hidden" alt="Profile">
+            <div id="profilePlaceholder" class="text-center">
+              <i class="fas fa-camera text-med-500 text-xl mb-1"></i>
+              <div class="text-[10px] text-gray-500 font-medium">Upload</div>
             </div>
+            <input type="file" id="profileInput" accept="image/*" class="hidden" onchange="App.handleProfileImage(event)">
+          </div>
+        </div>
 
-            <div style="position:relative;z-index:10;display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:28px;">
-              <div style="display:flex;align-items:center;gap:20px;">
-                <div style="position:relative;width:72px;height:72px;flex-shrink:0;">
-                  <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg, #d4af37, #8b1a94, #d4af37);"></div>
-                  <div style="position:absolute;inset:4px;border-radius:50%;background:#0d0221;"></div>
-                  <img src="https://yt3.googleusercontent.com/nHjc3A8TUF5l3dRNsp3kOOTR4ohZ_bevwjYy9srIocNI6yc048jxN_W1GDWDfHCqIILfe5eNqQ=s900-c-k-c0x00ffffff-no-rj" crossorigin="anonymous" style="position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);border-radius:50%;object-fit:cover;z-index:2;">
-                </div>
-                <div style="line-height:1;">
-                  <div style="font-family:'Cinzel',serif;font-weight:900;font-size:26px;color:#f4d03f;letter-spacing:3.6px;margin-bottom:6px;">HEAVEN POINT</div>
-                  <div style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;color:#b794f6;letter-spacing:5px;text-transform:uppercase;">COACHING · EST. 2020</div>
-                </div>
-              </div>
-              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-                <div style="font-size:28px;color:rgba(212,175,55,0.6);transform:rotate(-90deg);line-height:1;">📶</div>
-                <div style="font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:#d4af37;letter-spacing:4px;">◆ PREMIUM</div>
-              </div>
-            </div>
+        <div class="space-y-3">
+          <div><label class="m-label">Full Name *</label><input type="text" id="regName" class="m-input" placeholder="Rahul Sharma"></div>
+          <div><label class="m-label">Email *</label><input type="email" id="regEmail" class="m-input" placeholder="you@example.com"></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="m-label">Mobile *</label><input type="tel" id="regPhone" class="m-input" placeholder="9876543210" maxlength="10"></div>
+            <div><label class="m-label">Class</label><select id="regClass" class="m-input"><option value="11th">11th</option><option value="12th" selected>12th</option><option value="Dropper">Dropper</option></select></div>
+          </div>
+          <div><label class="m-label">Target Year</label><select id="regTarget" class="m-input"><option value="CUET 2027" selected>CUET 2027</option><option value="CUET 2028">CUET 2028</option></select></div>
+        </div>
 
-            <div style="position:relative;z-index:10;display:flex;align-items:center;gap:16px;margin-bottom:24px;">
-              <div style="width:72px;height:56px;background:linear-gradient(135deg, #e8c547 0%, #f4d03f 25%, #d4af37 50%, #b8941f 75%, #d4af37 100%);border-radius:10px;position:relative;box-shadow:0 0 40px rgba(212,175,55,0.7), inset 0 -4px 6px rgba(0,0,0,0.3);border:1px solid #8b6914;">
-                <div style="position:absolute;inset:6px;background-image:linear-gradient(90deg, transparent 30%, rgba(0,0,0,0.35) 30%, rgba(0,0,0,0.35) 31%, transparent 31%, transparent 65%, rgba(0,0,0,0.35) 65%, rgba(0,0,0,0.35) 66%, transparent 66%), linear-gradient(0deg, transparent 45%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.35) 46%, transparent 46%);border-radius:6px;"></div>
-                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:28px;height:36px;border:1px solid rgba(0,0,0,0.4);border-radius:6px;background:linear-gradient(135deg, #f4d03f, #b8941f);"></div>
-              </div>
-              <div style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:rgba(212,175,55,0.85);letter-spacing:4px;text-transform:uppercase;">NAVRATRI EDITION · 2026</div>
-            </div>
+        <button onclick="App.goToStep(2)" class="w-full mt-4 bg-med-600 hover:bg-med-700 text-white py-3 rounded-lg font-bold text-sm transition flex items-center justify-center gap-2">
+          Continue <i class="fas fa-arrow-right text-xs"></i>
+        </button>
+      </div>
 
-            <div style="position:relative;z-index:10;display:flex;gap:28px;flex:1;margin-bottom:24px;">
-              <div style="position:relative;width:168px;height:208px;border-radius:20px;flex-shrink:0;overflow:hidden;background:linear-gradient(135deg, #1a0428, #2d0a3d);box-shadow:0 0 0 2px #d4af37, 0 0 0 6px rgba(13,2,33,1), 0 0 0 8px rgba(212,175,55,0.6), 0 0 0 12px rgba(13,2,33,0.8), 0 20px 50px rgba(0,0,0,0.5);">
-                ${photoHtml}
-              </div>
-              <div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;">
-                <div style="margin-bottom:16px;">
-                  <div style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:rgba(212,175,55,0.85);letter-spacing:4.4px;text-transform:uppercase;margin-bottom:6px;">CARD HOLDER</div>
-                  <div style="font-family:'Orbitron',sans-serif;font-weight:800;font-size:34px;color:#fff8dc;letter-spacing:1.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(data.name)}</div>
-                </div>
-                <div style="margin-bottom:16px;">
-                  <div style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:rgba(212,175,55,0.85);letter-spacing:4.4px;text-transform:uppercase;margin-bottom:6px;">CLASS</div>
-                  <div style="font-family:'Orbitron',sans-serif;font-weight:700;font-size:24px;color:#e0b0ff;letter-spacing:1px;">${escapeHtml(data.studentClass)}</div>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-top:14px;border-top:1px solid rgba(212,175,55,0.15);">
-                  <div>
-                    <div style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;color:rgba(212,175,55,0.85);letter-spacing:4px;text-transform:uppercase;margin-bottom:5px;">PASS ID</div>
-                    <div style="font-family:'Orbitron',sans-serif;font-weight:800;font-size:17px;color:#f4d03f;letter-spacing:1px;">${escapeHtml(data.passId)}</div>
-                  </div>
-                  <div>
-                    <div style="font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;color:rgba(212,175,55,0.85);letter-spacing:4px;text-transform:uppercase;margin-bottom:5px;">VALID</div>
-                    <div style="font-family:'Orbitron',sans-serif;font-weight:800;font-size:17px;color:#ffffff;letter-spacing:1px;">16/10/26</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <!-- STEP 2 -->
+      <div id="step2" class="hidden">
+        <div class="text-center mb-4">
+          <h3 class="text-lg font-bold font-display text-gray-900">Secure Account</h3>
+          <p class="text-xs text-gray-500 mt-1">Step 2 of 3</p>
+        </div>
 
-            <div style="position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid rgba(212,175,55,0.2);">
-              <div style="font-family:'Orbitron',sans-serif;font-size:15px;color:rgba(224,176,255,0.7);letter-spacing:3px;font-weight:600;">
-                <strong style="color:#d4af37;font-weight:800;">◆</strong> VENUE: THE HEAVEN POINT
-              </div>
-              <div style="background:linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);color:#0a0118;font-family:'Orbitron',sans-serif;font-size:17px;font-weight:900;padding:10px 22px;border-radius:40px;letter-spacing:1px;white-space:nowrap;">
-                6:00–8:30 PM
-              </div>
+        <div class="space-y-3">
+          <div>
+            <label class="m-label">Password *</label>
+            <input type="password" id="regPassword" class="m-input" placeholder="Min 6 chars" oninput="App.checkStrength(this.value)">
+            <div class="flex gap-1 mt-2">
+              <div class="h-1 flex-1 bg-gray-200 rounded" id="strengthBar1"></div>
+              <div class="h-1 flex-1 bg-gray-200 rounded" id="strengthBar2"></div>
+              <div class="h-1 flex-1 bg-gray-200 rounded" id="strengthBar3"></div>
             </div>
           </div>
-        `;
-      }
+          <div>
+            <label class="m-label">Confirm *</label>
+            <input type="password" id="regPassword2" class="m-input" placeholder="Re-enter" oninput="App.checkMatch()">
+            <div id="matchMsg" class="text-[11px] mt-1.5 font-semibold"></div>
+          </div>
+          <div class="pt-3 border-t border-gray-100">
+            <label class="m-label">Referral Code (Optional)</label>
+            <input type="text" id="referralCode" class="m-input" placeholder="Enter code — get ₹2,000 OFF" oninput="App.checkReferral()">
+            <div id="referralMsg" class="text-[11px] mt-1.5 font-semibold"></div>
+          </div>
+        </div>
 
-      function escapeHtml(str) {
-        const div = document.createElement('div');
-        div.textContent = str || '';
-        return div.innerHTML;
-      }
+        <div class="flex gap-3 mt-4">
+          <button onclick="App.goToStep(1)" class="flex-1 py-3 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm transition">
+            <i class="fas fa-arrow-left mr-1"></i>Back
+          </button>
+          <button onclick="App.goToStep(3)" class="flex-1 py-3 rounded-lg bg-med-600 hover:bg-med-700 text-white font-bold text-sm transition">
+            Continue <i class="fas fa-arrow-right ml-1"></i>
+          </button>
+        </div>
+      </div>
 
-      function reset() {
-        if (!confirm('Create a new pass? Your current one is saved in our records.')) return;
-        document.getElementById('studentName').value = '';
-        document.getElementById('studentClass').value = '';
-        document.getElementById('studentPhone').value = '';
-        document.getElementById('photoPreview').style.display = 'none';
-        document.getElementById('photoPlaceholder').style.display = 'block';
-        document.getElementById('photoInput').value = '';
-        photoFile = null; photoDataUrl = null;
-        currentPassId = ''; currentStudentData = null;
-        document.getElementById('formSection').style.display = 'block';
-        document.getElementById('passSection').style.display = 'none';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        toast('Ready for a new pass', 'info');
-      }
+      <!-- STEP 3 -->
+      <div id="step3" class="hidden">
+        <div class="text-center mb-4">
+          <h3 class="text-lg font-bold font-display text-gray-900">Complete Payment</h3>
+          <p class="text-xs text-gray-500 mt-1">Step 3 of 3</p>
+        </div>
 
-      document.getElementById('successModal').addEventListener('click', e => {
-        if (e.target === e.currentTarget) closeSuccess();
+        <div class="bg-med-50 border border-med-200 rounded-xl p-4 mb-4">
+          <div class="flex justify-between items-center pb-3 border-b border-med-200 mb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 bg-white rounded-lg flex items-center justify-center">
+                <i class="fas fa-crown text-amber-500 text-sm"></i>
+              </div>
+              <div>
+                <div class="font-bold text-gray-900 text-sm">CUET 2027 Offline</div>
+                <div class="text-[10px] text-gray-500">Top 50 Batch · Pre-Registration</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div id="finalAmount" class="text-2xl font-extrabold text-med-700">₹4,000</div>
+              <div id="originalAmount" class="text-[10px] text-gray-400 line-through hidden">₹4,000</div>
+            </div>
+          </div>
+          <ul class="text-xs text-gray-700 space-y-1.5">
+            <li><i class="fas fa-check-circle text-med-600 mr-2"></i>Offline classroom coaching (Top 50 batch)</li>
+            <li><i class="fas fa-check-circle text-med-600 mr-2"></i>All subjects · 6 expert teachers</li>
+            <li><i class="fas fa-check-circle text-med-600 mr-2"></i>Study material + mock tests</li>
+          </ul>
+        </div>
+
+        <div class="bg-gray-50 rounded-lg p-3 mb-4 flex items-center gap-3">
+          <div id="summaryAvatar" class="w-10 h-10 bg-med-600 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">?</div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-gray-900 text-xs truncate" id="summaryName">—</div>
+            <div class="text-[10px] text-gray-500 truncate" id="summaryEmail">—</div>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5 mb-3 text-[11px] text-amber-800 font-semibold">
+          <i class="fas fa-info-circle mr-1"></i>
+          Offer valid till <strong>25 Jan 2027</strong>. Refer 1 → ₹2,000 · Refer 2 → ₹0.
+        </div>
+
+        <div class="flex gap-3">
+          <button onclick="App.goToStep(2)" class="flex-1 py-3 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm transition">
+            <i class="fas fa-arrow-left mr-1"></i>Back
+          </button>
+          <button id="payNowBtn" onclick="App.startPayment()" class="flex-1 py-3 rounded-lg bg-med-600 hover:bg-med-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+            <i class="fas fa-credit-card"></i>Pay <span id="payBtnAmount">₹4,000</span>
+          </button>
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-gray-100 text-center">
+          <div class="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1.5">Secure payments via Razorpay</div>
+          <div class="flex items-center justify-center gap-3 text-gray-400 text-lg">
+            <i class="fab fa-cc-visa"></i>
+            <i class="fab fa-cc-mastercard"></i>
+            <i class="fas fa-mobile-alt text-base"></i>
+            <i class="fas fa-university text-base"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PROFILE MODAL ═══════════════ -->
+<div id="profileModal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="p-5">
+      <div class="flex justify-end">
+        <button onclick="App.closeProfile()" class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-md flex items-center justify-center transition">
+          <i class="fas fa-times text-xs text-gray-500"></i>
+        </button>
+      </div>
+      <div class="text-center mb-4">
+        <h3 class="text-lg font-bold font-display text-gray-900">My Profile</h3>
+      </div>
+      <div class="flex justify-center mb-4">
+        <div class="profile-upload" onclick="document.getElementById('editProfileInput').click()">
+          <img id="editProfilePreview" alt="Profile">
+          <input type="file" id="editProfileInput" accept="image/*" class="hidden" onchange="App.handleEditImage(event)">
+        </div>
+      </div>
+      <div class="space-y-3">
+        <div><label class="m-label">Full Name</label><input type="text" id="editName" class="m-input"></div>
+        <div><label class="m-label">Email</label><input type="email" id="editEmail" class="m-input bg-gray-50" readonly></div>
+        <div><label class="m-label">Mobile</label><input type="tel" id="editPhone" class="m-input" maxlength="10"></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="m-label">Class</label><select id="editClass" class="m-input"><option value="11th">11th</option><option value="12th">12th</option><option value="Dropper">Dropper</option></select></div>
+          <div><label class="m-label">Target</label><select id="editTarget" class="m-input"><option value="CUET 2027">CUET 2027</option><option value="CUET 2028">CUET 2028</option></select></div>
+        </div>
+        <div class="bg-med-50 border border-med-200 rounded-lg p-3 flex items-center gap-3">
+          <div class="w-10 h-10 bg-amber-400 rounded-lg flex items-center justify-center">
+            <i class="fas fa-crown text-white text-sm"></i>
+          </div>
+          <div>
+            <div class="font-bold text-med-700 text-sm">Pre-Registered ✨</div>
+            <div class="text-[10px] text-med-600">Valid till CUET 2027</div>
+          </div>
+        </div>
+        <button onclick="App.saveProfile()" id="saveProfileBtn" class="w-full bg-med-600 hover:bg-med-700 text-white py-3 rounded-lg font-bold text-sm transition">
+          <i class="fas fa-save mr-1"></i>Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ REFERRAL MODAL ═══════════════ -->
+<div id="referralModal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="p-5">
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <h3 class="text-lg font-bold font-display text-gray-900">Refer & Earn</h3>
+          <p class="text-xs text-gray-500 mt-1">Bring friends → reduce your fee</p>
+        </div>
+        <button onclick="App.closeReferralModal()" class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-md flex items-center justify-center transition">
+          <i class="fas fa-times text-xs text-gray-500"></i>
+        </button>
+      </div>
+
+      <div class="bg-med-50 border border-med-200 rounded-xl p-4 mb-4 text-center">
+        <div class="text-[10px] font-bold text-med-700 uppercase tracking-widest mb-1">Your Referral Code</div>
+        <div id="myReferralCode" class="text-2xl font-extrabold font-display text-med-700 tracking-widest">—</div>
+        <button onclick="App.copyReferral()" class="mt-3 bg-med-600 hover:bg-med-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition">
+          <i class="fas fa-copy mr-1"></i>Copy Code
+        </button>
+      </div>
+
+      <div class="space-y-2 mb-4">
+        <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-gray-200 rounded-md flex items-center justify-center"><i class="fas fa-user text-gray-600 text-xs"></i></div>
+            <div>
+              <div class="font-bold text-xs">0 Referrals</div>
+              <div class="text-[10px] text-gray-500">Full price ₹4,000</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-gray-600">₹4,000</span>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-amber-50 border border-amber-200">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-amber-100 rounded-md flex items-center justify-center"><i class="fas fa-user-plus text-amber-600 text-xs"></i></div>
+            <div>
+              <div class="font-bold text-xs">1 Referral</div>
+              <div class="text-[10px] text-gray-500">50% OFF</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-amber-600">₹2,000</span>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-emerald-100 rounded-md flex items-center justify-center"><i class="fas fa-crown text-emerald-600 text-xs"></i></div>
+            <div>
+              <div class="font-bold text-xs">2 Referrals</div>
+              <div class="text-[10px] text-gray-500">100% FREE</div>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-emerald-600">₹0</span>
+        </div>
+      </div>
+
+      <button onclick="App.shareReferral()" class="w-full bg-med-600 hover:bg-med-700 text-white py-3 rounded-lg font-bold text-sm transition flex items-center justify-center gap-2">
+        <i class="fab fa-whatsapp"></i>Share on WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SLIP MODAL ═══════════════ -->
+<div id="slipModal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="p-5">
+      <div class="text-center mb-4">
+        <div class="w-14 h-14 bg-med-600 rounded-full flex items-center justify-center mx-auto mb-2">
+          <i class="fas fa-check text-white text-xl"></i>
+        </div>
+        <h3 class="text-lg font-bold font-display text-gray-900">Pre-Registration Done! 🎉</h3>
+        <p class="text-xs text-gray-500 mt-1">Your payment was successful</p>
+      </div>
+
+      <div class="slip mb-3" id="slipContent"></div>
+
+      <p class="text-[11px] text-med-700 bg-med-50 rounded-md p-2 mb-3 text-center font-semibold">
+        <i class="fas fa-envelope mr-1"></i>
+        Confirmation sent to your email & mobile (SMS)
+      </p>
+
+      <div class="flex gap-2">
+        <button onclick="App.downloadSlip()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-2.5 rounded-lg font-bold text-xs transition">
+          <i class="fas fa-download mr-1"></i>Download
+        </button>
+        <button onclick="App.closeSlip()" class="flex-1 bg-med-600 hover:bg-med-700 text-white py-2.5 rounded-lg font-bold text-xs transition">
+          Go to Dashboard →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN MODAL ═══════════════ -->
+<div id="adminModal" class="modal-overlay hidden" style="align-items:flex-start;">
+  <div class="modal-dark">
+    <div class="flex items-center justify-between p-5 border-b border-gray-800">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-med-600 rounded-lg flex items-center justify-center">
+          <i class="fas fa-cog text-white text-sm"></i>
+        </div>
+        <div>
+          <div class="font-bold text-sm text-white">Admin Panel</div>
+          <div class="text-[10px] text-gray-400">Manage Registrations</div>
+        </div>
+      </div>
+      <button onclick="App.closeAdmin()" class="w-8 h-8 bg-gray-800 hover:bg-gray-700 rounded-md text-gray-400 transition">
+        <i class="fas fa-times text-xs"></i>
+      </button>
+    </div>
+
+    <div class="p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+          <i class="fas fa-users text-med-400"></i>
+          Pre-Registrations
+        </h3>
+        <span class="text-[10px] text-gray-400 font-semibold" id="adminUserCount">0</span>
+      </div>
+      <div id="adminUsersList" class="flex flex-col gap-2"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ SCRIPT ═══════════════ -->
+<script>
+/* ═══════════════════════════════════════════════
+   FIREBASE CONFIG (neet-d6d95)
+═══════════════════════════════════════════════ */
+const firebaseConfig = {
+  apiKey: "AIzaSyASP6S4EE4p40LBrzrTW8CBcKRmPo-lrck",
+  authDomain: "neet-d6d95.firebaseapp.com",
+  projectId: "neet-d6d95",
+  storageBucket: "neet-d6d95.firebasestorage.app",
+  messagingSenderId: "54376928116",
+  appId: "1:54376928116:web:e29e44073162ec1c301221"
+};
+
+let db, auth, FIREBASE_READY = false;
+try {
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.firestore();
+  auth = firebase.auth();
+  FIREBASE_READY = true;
+} catch (e) { console.warn("Firebase init failed", e); }
+
+/* ═══════════════════════════════════════════════
+   CONFIG
+═══════════════════════════════════════════════ */
+const CONFIG = {
+  BASE_FEE: 4000,
+  OFFER_DEADLINE: new Date("2027-01-25T23:59:59"),
+  ADMIN_EMAILS: ["admin@thp-starlet.com"],
+  RAZORPAY_KEY: "rzp_live_T7tknhqLrGXKDS",
+  IMGBB_KEY: "53fb01955a45c5462724b8f7d238500a",
+  WHATSAPP_GROUP: "https://chat.whatsapp.com/HbSNkHQ3xAIF7SVk9VX4AJ",
+  TOTAL_SEATS: 50,
+  BOOKED_SEATS: 8
+};
+
+/* ═══════════════════════════════════════════════
+   FACULTY (as per your list)
+═══════════════════════════════════════════════ */
+const FACULTY = [
+  { name:"Mohit Sir",  subject:"Chemistry / Biology",       tag:"CUET Specialist",  img:"https://ui-avatars.com/api/?name=Mohit&background=059669&color=fff&size=200" },
+  { name:"Rohit Sir",  subject:"History / Civics / Art",    tag:"CUET Specialist",  img:"https://ui-avatars.com/api/?name=Rohit&background=059669&color=fff&size=200" },
+  { name:"Akash Sir",  subject:"Commerce",                   tag:"CUET Specialist",  img:"https://ui-avatars.com/api/?name=Akash&background=059669&color=fff&size=200" },
+  { name:"Shivam Sir", subject:"Maths / Physics",           tag:"CUET Specialist",  img:"https://ui-avatars.com/api/?name=Shivam&background=059669&color=fff&size=200" },
+  { name:"Kajal Maam", subject:"General Aptitude / Reasoning", tag:"CUET Specialist", img:"https://ui-avatars.com/api/?name=Kajal&background=059669&color=fff&size=200" },
+  { name:"Satyam Sir", subject:"Language (Hindi & English)", tag:"CUET Specialist", img:"https://ui-avatars.com/api/?name=Satyam&background=059669&color=fff&size=200" }
+];
+
+/* ═══════════════════════════════════════════════
+   APP
+═══════════════════════════════════════════════ */
+const App = {
+  currentUser: null,
+  userProfile: null,
+  authMode: "signup",
+  currentStep: 1,
+  profileImage: null,
+  editImage: null,
+  isAdmin: false,
+  registrationsCache: [],
+  pendingDiscount: 0,
+  referralCount: 0,
+  bookedSeats: CONFIG.BOOKED_SEATS,
+
+  async init() {
+    this.renderFaculty();
+    this.renderSeatGrid();
+    this.startOfferCountdown();
+    this.loadSeatCount();
+
+    if (FIREBASE_READY) {
+      auth.onAuthStateChanged(async (user) => {
+        if (user) {
+          this.currentUser = user;
+          await this.loadUserProfile(user.uid);
+          await this.loadReferralCount();
+          this.showLoggedInUI();
+        } else {
+          this.currentUser = null;
+          this.showLoggedOutUI();
+        }
       });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSuccess(); });
-      document.getElementById('studentName').addEventListener('keypress', e => {
-        if (e.key === 'Enter') document.getElementById('studentClass').focus();
-      });
+    }
 
-      // Init
-      createStarfield();
-      createPetals();
-      initCard3D();
+    document.querySelectorAll(".modal-overlay").forEach(el => {
+      el.addEventListener("click", (e) => { if (e.target === el) el.classList.add("hidden"); });
+    });
+  },
 
-      window.Pass = { handlePhoto, generate, download, reset, closeSuccess };
+  toggleMobileMenu() {
+    const m = document.getElementById("mobileMenu");
+    const icon = document.getElementById("menuIcon");
+    m.classList.toggle("hidden");
+    icon.classList.toggle("fa-bars");
+    icon.classList.toggle("fa-times");
+  },
 
-      console.log('%c🎉 THP Premium Dandiya Pass — Fast & Smooth', 'color: #d4af37; font-size: 14px; font-weight: bold;');
-    })();
-  </script>
+  renderFaculty() {
+    const c = document.getElementById("facultyContainer");
+    c.innerHTML = FACULTY.map(f => `
+      <div class="faculty-card">
+        <div class="aspect-square overflow-hidden bg-gray-100">
+          <img src="${f.img}" alt="${f.name}" class="w-full h-full object-cover">
+        </div>
+        <div class="p-3">
+          <div class="font-bold text-xs text-gray-900 truncate">${f.name}</div>
+          <div class="text-[10px] text-med-600 font-semibold mt-0.5 leading-snug">${f.subject}</div>
+          <div class="text-[9px] text-gray-400 mt-1">${f.tag}</div>
+        </div>
+      </div>
+    `).join("");
+  },
+
+  /* ── SEATS ─────────────────────────────────── */
+  renderSeatGrid() {
+    const grid = document.getElementById("seatGrid");
+    const booked = this.bookedSeats;
+    const total = CONFIG.TOTAL_SEATS;
+    let html = "";
+    for (let i = 1; i <= total; i++) {
+      let cls = "bg-emerald-500";
+      if (i <= booked) cls = "bg-red-500";
+      else if (i <= booked + 3) cls = "bg-amber-400";
+      html += `<div class="aspect-square rounded ${cls}" title="Seat ${i}"></div>`;
+    }
+    grid.innerHTML = html;
+    this.updateSeatUI();
+  },
+
+  updateSeatUI() {
+    const booked = this.bookedSeats;
+    const left = CONFIG.TOTAL_SEATS - booked;
+    document.getElementById("seatsBooked").textContent = booked;
+    document.getElementById("seatsLeft").textContent = left;
+    document.getElementById("seatsLeftBig").textContent = left;
+    document.getElementById("seatFill").style.width = ((booked / CONFIG.TOTAL_SEATS) * 100) + "%";
+  },
+
+  async loadSeatCount() {
+    if (!FIREBASE_READY) return;
+    try {
+      const snap = await db.collection("cuetRegistrations").get();
+      const count = snap.size + CONFIG.BOOKED_SEATS;
+      this.bookedSeats = Math.min(CONFIG.TOTAL_SEATS, count);
+      this.renderSeatGrid();
+    } catch (e) { /* silent */ }
+  },
+
+  /* ── OFFER COUNTDOWN ───────────────────────── */
+  startOfferCountdown() {
+    const update = () => {
+      const now = new Date();
+      let diff = CONFIG.OFFER_DEADLINE - now;
+      if (diff < 0) diff = 0;
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("ocDays").textContent = String(d).padStart(2,"0");
+      document.getElementById("ocHours").textContent = String(h).padStart(2,"0");
+      document.getElementById("ocMins").textContent = String(m).padStart(2,"0");
+      document.getElementById("ocSecs").textContent = String(s).padStart(2,"0");
+    };
+    update();
+    setInterval(update, 1000);
+  },
+
+  toggleFaq(btn) {
+    const item = btn.closest(".faq-item");
+    const ans = item.querySelector(".faq-a");
+    const icon = btn.querySelector("i");
+    ans.classList.toggle("hidden");
+    icon.classList.toggle("fa-plus");
+    icon.classList.toggle("fa-minus");
+  },
+
+  /* ═══════════════════════════════════════════
+     AUTH MODAL
+  ═══════════════════════════════════════════ */
+  openAuth(mode) {
+    document.getElementById("authModal").classList.remove("hidden");
+    this.switchAuthTab(mode || "signup");
+  },
+  closeAuth() {
+    document.getElementById("authModal").classList.add("hidden");
+    this.currentStep = 1;
+    this.goToStep(1);
+  },
+  switchAuthTab(mode) {
+    this.authMode = mode;
+    const tabSignin = document.getElementById("tabSignin");
+    const tabSignup = document.getElementById("tabSignup");
+    const signinView = document.getElementById("signinView");
+    const signupView = document.getElementById("signupView");
+
+    if (mode === "signin") {
+      tabSignin.classList.add("bg-med-600","text-white");
+      tabSignin.classList.remove("text-gray-500");
+      tabSignup.classList.remove("bg-med-600","text-white");
+      tabSignup.classList.add("text-gray-500");
+      signinView.classList.remove("hidden");
+      signupView.classList.add("hidden");
+    } else {
+      tabSignup.classList.add("bg-med-600","text-white");
+      tabSignup.classList.remove("text-gray-500");
+      tabSignin.classList.remove("bg-med-600","text-white");
+      tabSignin.classList.add("text-gray-500");
+      signupView.classList.remove("hidden");
+      signinView.classList.add("hidden");
+    }
+  },
+
+  goToStep(n) {
+    if (n === 2 && !this.validateStep1()) return;
+    if (n === 3 && !this.validateStep2()) return;
+
+    this.currentStep = n;
+    document.getElementById("step1").classList.toggle("hidden", n !== 1);
+    document.getElementById("step2").classList.toggle("hidden", n !== 2);
+    document.getElementById("step3").classList.toggle("hidden", n !== 3);
+
+    [1,2,3].forEach(i => {
+      const dot = document.getElementById("stepDot"+i);
+      dot.classList.toggle("active", i === n);
+      dot.classList.toggle("done", i < n);
+    });
+
+    if (n === 3) {
+      this.updateSummary();
+      this.updateAmount();
+    }
+  },
+
+  validateStep1() {
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const phone = document.getElementById("regPhone").value.trim();
+    if (!name) { alert("Please enter your full name"); return false; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { alert("Please enter a valid email"); return false; }
+    if (!/^\d{10}$/.test(phone)) { alert("Mobile must be 10 digits"); return false; }
+    return true;
+  },
+
+  validateStep2() {
+    const p1 = document.getElementById("regPassword").value;
+    const p2 = document.getElementById("regPassword2").value;
+    if (p1.length < 6) { alert("Password must be at least 6 characters"); return false; }
+    if (p1 !== p2) { alert("Passwords do not match"); return false; }
+    return true;
+  },
+
+  checkStrength(v) {
+    const bars = [document.getElementById("strengthBar1"), document.getElementById("strengthBar2"), document.getElementById("strengthBar3")];
+    let score = 0;
+    if (v.length >= 6) score++;
+    if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+    if (/\d/.test(v) && /[^a-zA-Z0-9]/.test(v)) score++;
+    const colors = ["bg-red-500","bg-amber-500","bg-med-600"];
+    bars.forEach((b,i) => {
+      b.className = "h-1 flex-1 rounded " + (i < score ? colors[score-1] : "bg-gray-200");
+    });
+  },
+  checkMatch() {
+    const p1 = document.getElementById("regPassword").value;
+    const p2 = document.getElementById("regPassword2").value;
+    const msg = document.getElementById("matchMsg");
+    if (!p2) { msg.textContent = ""; return; }
+    if (p1 === p2) { msg.textContent = "✓ Passwords match"; msg.className = "text-[11px] mt-1.5 font-semibold text-med-600"; }
+    else { msg.textContent = "✗ Passwords do not match"; msg.className = "text-[11px] mt-1.5 font-semibold text-red-600"; }
+  },
+
+  async checkReferral() {
+    const code = document.getElementById("referralCode").value.trim().toUpperCase();
+    const msg = document.getElementById("referralMsg");
+    if (!code) { msg.textContent = ""; this.pendingDiscount = 0; this.updateAmount(); return; }
+    msg.textContent = "Checking...";
+    msg.className = "text-[11px] mt-1.5 font-semibold text-gray-500";
+    try {
+      let valid = false;
+      if (FIREBASE_READY) {
+        const snap = await db.collection("users").where("referralCode","==",code).limit(1).get();
+        valid = !snap.empty;
+      } else {
+        valid = code.startsWith("THP");
+      }
+      if (valid) {
+        msg.textContent = "✓ Valid referral! ₹2,000 discount unlocked.";
+        msg.className = "text-[11px] mt-1.5 font-semibold text-med-600";
+        this.pendingDiscount = 2000;
+      } else {
+        msg.textContent = "✗ Invalid referral code";
+        msg.className = "text-[11px] mt-1.5 font-semibold text-red-600";
+        this.pendingDiscount = 0;
+      }
+      this.updateAmount();
+    } catch (e) {
+      msg.textContent = "Could not verify code";
+      msg.className = "text-[11px] mt-1.5 font-semibold text-amber-600";
+    }
+  },
+
+  /* ── IMAGE UPLOAD via ImgBB ───────────────── */
+  handleProfileImage(ev) {
+    const file = ev.target.files[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) { alert("Image must be under 2MB"); return; }
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+      const preview = document.getElementById("profilePreview");
+      preview.src = e.target.result;
+      preview.classList.remove("hidden");
+      document.getElementById("profilePlaceholder").classList.add("hidden");
+      // upload to imgbb
+      try {
+        const formData = new FormData();
+        formData.append("image", e.target.result.split(",")[1]);
+        const res = await fetch(`https://api.imgbb.com/1/upload?key=${CONFIG.IMGBB_KEY}`, { method:"POST", body: formData });
+        const data = await res.json();
+        if (data.success) this.profileImage = data.data.url;
+        else this.profileImage = e.target.result;
+      } catch (err) {
+        this.profileImage = e.target.result; // fallback base64
+      }
+    };
+    reader.readAsDataURL(file);
+  },
+
+  handleEditImage(ev) {
+    const file = ev.target.files[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) { alert("Image must be under 2MB"); return; }
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+      document.getElementById("editProfilePreview").src = e.target.result;
+      try {
+        const formData = new FormData();
+        formData.append("image", e.target.result.split(",")[1]);
+        const res = await fetch(`https://api.imgbb.com/1/upload?key=${CONFIG.IMGBB_KEY}`, { method:"POST", body: formData });
+        const data = await res.json();
+        if (data.success) this.editImage = data.data.url;
+        else this.editImage = e.target.result;
+      } catch (err) { this.editImage = e.target.result; }
+    };
+    reader.readAsDataURL(file);
+  },
+
+  updateSummary() {
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    document.getElementById("summaryName").textContent = name || "—";
+    document.getElementById("summaryEmail").textContent = email || "—";
+    document.getElementById("summaryAvatar").textContent = (name || "?").charAt(0).toUpperCase();
+  },
+
+  updateAmount() {
+    const discount = this.pendingDiscount;
+    const final = Math.max(0, CONFIG.BASE_FEE - discount);
+    document.getElementById("finalAmount").textContent = "₹" + final.toLocaleString("en-IN");
+    document.getElementById("payBtnAmount").textContent = "₹" + final.toLocaleString("en-IN");
+    if (discount > 0) {
+      const orig = document.getElementById("originalAmount");
+      orig.classList.remove("hidden");
+      orig.textContent = "₹" + CONFIG.BASE_FEE.toLocaleString("en-IN");
+    } else {
+      document.getElementById("originalAmount").classList.add("hidden");
+    }
+    const btn = document.getElementById("payNowBtn");
+    if (final === 0) {
+      btn.innerHTML = '<i class="fas fa-gift"></i>Claim 100% FREE';
+    } else {
+      btn.innerHTML = `<i class="fas fa-credit-card"></i>Pay <span>₹${final.toLocaleString("en-IN")}</span>`;
+    }
+  },
+
+  /* ═══════════════════════════════════════════
+     PAYMENT (Razorpay)
+  ═══════════════════════════════════════════ */
+  async startPayment() {
+    if (!this.validateStep1() || !this.validateStep2()) { this.goToStep(1); return; }
+
+    const amount = Math.max(0, CONFIG.BASE_FEE - this.pendingDiscount);
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const phone = document.getElementById("regPhone").value.trim();
+    const refCode = document.getElementById("referralCode").value.trim().toUpperCase();
+
+    const btn = document.getElementById("payNowBtn");
+    const originalHTML = btn.innerHTML;
+
+    // 100% free
+    if (amount === 0) {
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Processing...';
+      try {
+        await this.completeRegistration({
+          name, email, phone,
+          amountPaid: 0, discount: CONFIG.BASE_FEE,
+          paymentId: "FREE-" + Date.now(),
+          referralCode: refCode
+        });
+      } catch (e) {
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+        alert("Something went wrong: " + e.message);
+      }
+      return;
+    }
+
+    if (typeof Razorpay === "undefined") { alert("Razorpay SDK not loaded"); return; }
+
+    const options = {
+      key: CONFIG.RAZORPAY_KEY,
+      amount: amount * 100,
+      currency: "INR",
+      name: "THP-STARLET CUET 2027",
+      description: "Offline Coaching Pre-Registration",
+      image: "https://ui-avatars.com/api/?name=THP&background=059669&color=fff&size=128",
+      handler: async (response) => {
+        try {
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Saving...';
+          await this.completeRegistration({
+            name, email, phone,
+            amountPaid: amount,
+            discount: CONFIG.BASE_FEE - amount,
+            paymentId: response.razorpay_payment_id,
+            referralCode: refCode
+          });
+        } catch (e) {
+          btn.disabled = false;
+          btn.innerHTML = originalHTML;
+          alert("Registration failed: " + e.message);
+        }
+      },
+      prefill: { name, email, contact: phone },
+      theme: { color: "#059669" },
+      modal: { ondismiss: () => { btn.disabled = false; btn.innerHTML = originalHTML; } }
+    };
+
+    new Razorpay(options).open();
+  },
+
+  async completeRegistration(data) {
+    const pwd = document.getElementById("regPassword").value;
+    const cls = document.getElementById("regClass").value;
+    const target = document.getElementById("regTarget").value;
+
+    let uid;
+    if (FIREBASE_READY) {
+      try {
+        const cred = await auth.createUserWithEmailAndPassword(data.email, pwd);
+        uid = cred.user.uid;
+      } catch (e) {
+        if (e.code === "auth/email-already-in-use") {
+          const cred = await auth.signInWithEmailAndPassword(data.email, pwd);
+          uid = cred.user.uid;
+        } else throw e;
+      }
+    } else uid = "demo-" + Date.now();
+
+    const myRefCode = "THP" + uid.slice(0, 6).toUpperCase();
+
+    const registration = {
+      uid,
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      class: cls,
+      target,
+      profileImage: this.profileImage || "",
+      amountPaid: data.amountPaid,
+      discount: data.discount,
+      paymentId: data.paymentId,
+      referredBy: data.referralCode || "",
+      referralCode: myRefCode,
+      paymentStatus: "paid",
+      registeredAt: firebase.firestore ? firebase.firestore.FieldValue.serverTimestamp() : new Date().toISOString(),
+      offerValidTill: "2027-01-25",
+      streak: 1,
+      points: 500,
+      rank: 1
+    };
+
+    if (FIREBASE_READY) {
+      await db.collection("cuetRegistrations").doc(uid).set(registration);
+      await db.collection("users").doc(uid).set({
+        uid, name: data.name, email: data.email, phone: data.phone,
+        class: cls, target,
+        profileImage: this.profileImage || "",
+        referralCode: myRefCode,
+        referredBy: data.referralCode || "",
+        role: CONFIG.ADMIN_EMAILS.includes(data.email) ? "admin" : "student",
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+
+      if (data.referralCode) {
+        const refSnap = await db.collection("users")
+          .where("referralCode","==",data.referralCode).limit(1).get();
+        if (!refSnap.empty) {
+          const refUid = refSnap.docs[0].id;
+          await db.collection("users").doc(refUid).update({
+            referralCount: firebase.firestore.FieldValue.increment(1)
+          });
+        }
+      }
+    } else {
+      const all = JSON.parse(localStorage.getItem("cuetDemoRegs") || "[]");
+      all.push(registration);
+      localStorage.setItem("cuetDemoRegs", JSON.stringify(all));
+    }
+
+    this.bookedSeats = Math.min(CONFIG.TOTAL_SEATS, this.bookedSeats + 1);
+    this.renderSeatGrid();
+
+    this.showSlip(registration);
+    this.currentUser = { uid, email: data.email };
+    this.userProfile = registration;
+    this.showLoggedInUI();
+  },
+
+  /* ── SLIP ─────────────────────────────────── */
+  showSlip(reg) {
+    const date = new Date().toLocaleString("en-IN");
+    const slipEl = document.getElementById("slipContent");
+    slipEl.innerHTML = `
+      <div class="text-center mb-3">
+        <div class="font-display font-extrabold text-base text-gray-900">THP-STARLET</div>
+        <div class="text-[10px] text-med-600 font-bold tracking-widest">CUET 2027 · OFFLINE COACHING</div>
+      </div>
+      <div class="flex justify-center mb-3">
+        <div id="slipQR"></div>
+      </div>
+      <table class="w-full text-xs">
+        <tr><td class="py-1.5 text-gray-500">Name</td><td class="text-right font-bold text-gray-900">${reg.name}</td></tr>
+        <tr><td class="py-1.5 text-gray-500">Email</td><td class="text-right font-semibold text-gray-900 text-[11px]">${reg.email}</td></tr>
+        <tr><td class="py-1.5 text-gray-500">Mobile</td><td class="text-right font-semibold text-gray-900">${reg.phone}</td></tr>
+        <tr><td class="py-1.5 text-gray-500">Class</td><td class="text-right font-semibold text-gray-900">${reg.class}</td></tr>
+        <tr><td class="py-1.5 text-gray-500">Payment ID</td><td class="text-right font-semibold text-gray-900 text-[10px]">${reg.paymentId}</td></tr>
+        <tr><td class="py-1.5 text-gray-500">Referral Code</td><td class="text-right font-bold text-med-600">${reg.referralCode}</td></tr>
+        <tr><td colspan="2" class="py-2 border-t border-dashed border-med-300"></td></tr>
+        <tr><td class="py-1.5 text-gray-500">Amount Paid</td><td class="text-right font-extrabold text-med-600 text-base">₹${reg.amountPaid.toLocaleString("en-IN")}</td></tr>
+        ${reg.discount > 0 ? `<tr><td class="py-1 text-amber-600 text-[11px]">Referral Discount</td><td class="text-right text-amber-600 text-[11px] font-bold">-₹${reg.discount.toLocaleString("en-IN")}</td></tr>` : ""}
+      </table>
+      <div class="mt-3 pt-2.5 border-t border-dashed border-med-300 text-center text-[10px] text-gray-500">
+        Registered on ${date}<br>
+        <span class="text-amber-600 font-bold">Offer valid till 25 January 2027</span>
+      </div>
+    `;
+
+    setTimeout(() => {
+      const qrEl = document.getElementById("slipQR");
+      if (qrEl && typeof QRCode !== "undefined") {
+        qrEl.innerHTML = "";
+        new QRCode(qrEl, {
+          text: `THP-CUET2027|${reg.paymentId}|${reg.email}|₹${reg.amountPaid}|${reg.referralCode}`,
+          width: 84, height: 84,
+          colorDark: "#064e3b", colorLight: "#ffffff"
+        });
+      }
+    }, 50);
+
+    document.getElementById("slipModal").classList.remove("hidden");
+  },
+  closeSlip() {
+    document.getElementById("slipModal").classList.add("hidden");
+    this.closeAuth();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  },
+  downloadSlip() {
+    const content = document.getElementById("slipContent").innerText;
+    const blob = new Blob([content], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "THP-CUET2027-Slip.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+  },
+
+  /* ═══════════════════════════════════════════
+     SIGN IN
+  ═══════════════════════════════════════════ */
+  async signIn() {
+    const email = document.getElementById("signinEmail").value.trim();
+    const pwd = document.getElementById("signinPassword").value;
+    if (!email || !pwd) { alert("Please enter email and password"); return; }
+
+    const btn = document.getElementById("signinSubmitBtn");
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Signing in...';
+
+    try {
+      if (FIREBASE_READY) {
+        const cred = await auth.signInWithEmailAndPassword(email, pwd);
+        this.currentUser = cred.user;
+        await this.loadUserProfile(cred.user.uid);
+      } else {
+        this.currentUser = { uid: "demo", email };
+        this.userProfile = { name: "Demo Student", email, phone: "9876543210", class: "12th", target: "CUET 2027" };
+      }
+      this.closeAuth();
+      this.showLoggedInUI();
+      btn.disabled = false;
+      btn.innerHTML = orig;
+    } catch (e) {
+      btn.disabled = false;
+      btn.innerHTML = orig;
+      alert("Sign in failed: " + e.message);
+    }
+  },
+
+  async loadUserProfile(uid) {
+    try {
+      if (FIREBASE_READY) {
+        const doc = await db.collection("cuetRegistrations").doc(uid).get();
+        if (doc.exists) this.userProfile = doc.data();
+      }
+      if (!this.userProfile) {
+        this.userProfile = {
+          name: this.currentUser?.email?.split("@")[0] || "Student",
+          email: this.currentUser?.email || "",
+          phone: "", class: "12th", target: "CUET 2027",
+          referralCode: "THP" + (uid || "").slice(0,6).toUpperCase(),
+          points: 500, streak: 1, rank: 1
+        };
+      }
+    } catch (e) { console.warn(e); }
+  },
+
+  async loadReferralCount() {
+    try {
+      if (FIREBASE_READY && this.currentUser) {
+        const doc = await db.collection("users").doc(this.currentUser.uid).get();
+        if (doc.exists) this.referralCount = doc.data().referralCount || 0;
+      }
+    } catch (e) { /* silent */ }
+  },
+
+  showLoggedInUI() {
+    document.getElementById("guestHero").classList.add("hidden");
+    document.getElementById("personalDashboard").classList.remove("hidden");
+    document.getElementById("signinBtn")?.classList.add("hidden");
+    document.getElementById("enrollBtn")?.classList.add("hidden");
+    document.getElementById("userMenu").classList.remove("hidden");
+    document.getElementById("userMenu").classList.add("flex");
+    document.getElementById("mobileAuthButtons")?.classList.add("hidden");
+    document.getElementById("mobileUserInfo")?.classList.remove("hidden");
+
+    const p = this.userProfile || {};
+    const avatar = p.profileImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(p.name||"User")}&background=059669&color=fff`;
+    document.getElementById("headerAvatar").src = avatar;
+    document.getElementById("dashAvatar").src = avatar;
+    document.getElementById("mobileAvatar").src = avatar;
+    document.getElementById("userName").textContent = p.name || "User";
+    document.getElementById("mobileUserName").textContent = p.name || "User";
+    document.getElementById("mobileUserEmail").textContent = p.email || "";
+    document.getElementById("dashGreeting").textContent = `Hello, ${p.name || "Student"}! 👋`;
+    document.getElementById("dashClass").textContent = p.class || "12th";
+    document.getElementById("dashStreak").textContent = `Day ${p.streak || 1}`;
+    document.getElementById("dashRank").textContent = `#${p.rank || 1}`;
+    document.getElementById("dashPoints").textContent = (p.points || 500).toLocaleString("en-IN");
+
+    const pct = Math.min(100, ((this.referralCount || 0) / 2) * 100);
+    document.getElementById("dashProgressPct").textContent = Math.round(pct) + "%";
+    document.getElementById("dashProgressBar").style.width = pct + "%";
+    document.getElementById("dashProgressText").textContent =
+      this.referralCount >= 2 ? "🎉 100% FREE unlocked!" :
+      this.referralCount === 1 ? "1 referral — ₹2,000 applied" :
+      "Refer friends to unlock discounts";
+
+    const hr = new Date().getHours();
+    document.getElementById("dashTimeGreeting").textContent =
+      hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening";
+
+    const isAdmin = CONFIG.ADMIN_EMAILS.includes(p.email || "");
+    this.isAdmin = isAdmin;
+    document.getElementById("adminBtn")?.classList.toggle("hidden", !isAdmin);
+    document.getElementById("mobileAdminBtn")?.classList.toggle("hidden", !isAdmin);
+  },
+
+  showLoggedOutUI() {
+    document.getElementById("guestHero").classList.remove("hidden");
+    document.getElementById("personalDashboard").classList.add("hidden");
+    document.getElementById("signinBtn")?.classList.remove("hidden");
+    document.getElementById("enrollBtn")?.classList.remove("hidden");
+    document.getElementById("userMenu").classList.add("hidden");
+    document.getElementById("userMenu").classList.remove("flex");
+    document.getElementById("mobileAuthButtons")?.classList.remove("hidden");
+    document.getElementById("mobileUserInfo")?.classList.add("hidden");
+    document.getElementById("adminBtn")?.classList.add("hidden");
+    document.getElementById("mobileAdminBtn")?.classList.add("hidden");
+  },
+
+  async logout() {
+    try { if (FIREBASE_READY) await auth.signOut(); } catch (e) { /* silent */ }
+    this.currentUser = null;
+    this.userProfile = null;
+    this.showLoggedOutUI();
+  },
+
+  /* ═══════════════════════════════════════════
+     PROFILE
+  ═══════════════════════════════════════════ */
+  openProfile() {
+    const p = this.userProfile || {};
+    document.getElementById("editName").value = p.name || "";
+    document.getElementById("editEmail").value = p.email || "";
+    document.getElementById("editPhone").value = p.phone || "";
+    document.getElementById("editClass").value = p.class || "12th";
+    document.getElementById("editTarget").value = p.target || "CUET 2027";
+    document.getElementById("editProfilePreview").src =
+      p.profileImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(p.name||"User")}&background=059669&color=fff`;
+    this.editImage = null;
+    document.getElementById("profileModal").classList.remove("hidden");
+  },
+  closeProfile() { document.getElementById("profileModal").classList.add("hidden"); },
+  async saveProfile() {
+    if (!this.currentUser) return;
+    const name = document.getElementById("editName").value.trim();
+    const phone = document.getElementById("editPhone").value.trim();
+    const cls = document.getElementById("editClass").value;
+    const target = document.getElementById("editTarget").value;
+    if (!name) { alert("Name is required"); return; }
+
+    const btn = document.getElementById("saveProfileBtn");
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Saving...';
+
+    try {
+      const update = { name, phone, class: cls, target };
+      if (this.editImage) update.profileImage = this.editImage;
+      if (FIREBASE_READY) {
+        await db.collection("users").doc(this.currentUser.uid).update(update);
+        await db.collection("cuetRegistrations").doc(this.currentUser.uid).update(update);
+      }
+      Object.assign(this.userProfile, update);
+      this.showLoggedInUI();
+      this.closeProfile();
+      btn.disabled = false;
+      btn.innerHTML = orig;
+    } catch (e) {
+      btn.disabled = false;
+      btn.innerHTML = orig;
+      alert("Save failed: " + e.message);
+    }
+  },
+
+  /* ═══════════════════════════════════════════
+     REFERRAL
+  ═══════════════════════════════════════════ */
+  openReferralModal() {
+    const code = (this.userProfile && this.userProfile.referralCode) || "THP" + (this.currentUser?.uid || "DEMO").slice(0,6).toUpperCase();
+    document.getElementById("myReferralCode").textContent = code;
+    document.getElementById("referralModal").classList.remove("hidden");
+  },
+  closeReferralModal() { document.getElementById("referralModal").classList.add("hidden"); },
+  copyReferral() {
+    const code = document.getElementById("myReferralCode").textContent;
+    navigator.clipboard.writeText(code).then(() => alert("Referral code copied: " + code));
+  },
+  shareReferral() {
+    const code = document.getElementById("myReferralCode").textContent;
+    const msg = `Join THP-STARLET CUET 2027 Offline Coaching! Use my referral code: ${code} and get ₹2,000 OFF. Offer valid till 25 Jan 2027. ${window.location.origin}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+  },
+
+  /* ═══════════════════════════════════════════
+     ADMIN
+  ═══════════════════════════════════════════ */
+  async openAdmin() {
+    if (!this.isAdmin && !CONFIG.ADMIN_EMAILS.includes(this.currentUser?.email || "")) {
+      alert("Admin access only");
+      return;
+    }
+    document.getElementById("adminModal").classList.remove("hidden");
+    await this.loadAdminData();
+  },
+  closeAdmin() { document.getElementById("adminModal").classList.add("hidden"); },
+
+  async loadAdminData() {
+    let regs = [];
+    if (FIREBASE_READY) {
+      try {
+        const snap = await db.collection("cuetRegistrations").orderBy("registeredAt","desc").limit(100).get();
+        snap.forEach(d => regs.push({ id: d.id, ...d.data() }));
+      } catch (e) { console.warn(e); }
+    } else {
+      regs = JSON.parse(localStorage.getItem("cuetDemoRegs") || "[]");
+    }
+    this.registrationsCache = regs;
+    this.renderAdminUsers();
+  },
+
+  renderAdminUsers() {
+    const list = document.getElementById("adminUsersList");
+    const regs = this.registrationsCache;
+    document.getElementById("adminUserCount").textContent = regs.length;
+    if (!regs.length) {
+      list.innerHTML = `<div class="text-gray-500 text-xs text-center py-6">No registrations yet</div>`;
+      return;
+    }
+    list.innerHTML = regs.map(r => `
+      <div class="flex items-center gap-2.5 p-2.5 bg-gray-900 border border-gray-800 rounded-lg">
+        <div class="w-8 h-8 rounded-full bg-med-600 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">${(r.name||"?").charAt(0).toUpperCase()}</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-white font-semibold text-xs truncate">${r.name || "—"}</div>
+          <div class="text-gray-400 text-[10px] truncate">${r.email || "—"} · ${r.phone || "—"}</div>
+        </div>
+        <div class="text-right flex-shrink-0">
+          <div class="text-med-400 font-bold text-xs">₹${(r.amountPaid||0).toLocaleString("en-IN")}</div>
+          <div class="text-gray-500 text-[9px]">${r.class || ""} · ${r.target || ""}</div>
+        </div>
+      </div>
+    `).join("");
+  }
+};
+
+function scrollToFaculty() {
+  document.getElementById("faculty")?.scrollIntoView({ behavior:"smooth" });
+}
+
+window.addEventListener("DOMContentLoaded", () => App.init());
+</script>
+
 </body>
 </html>
