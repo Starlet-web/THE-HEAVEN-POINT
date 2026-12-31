@@ -6,7 +6,7 @@
 <title>THP-STARLET CUET 2027 — Pre-Registration</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&family=Caveat:wght@600;700&family=Dancing+Script:wght@700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
@@ -19,7 +19,13 @@
 tailwind.config = {
   theme: {
     extend: {
-      fontFamily: { sans:['Inter','sans-serif'], display:['Plus Jakarta Sans','sans-serif'] },
+      fontFamily: {
+        sans:['Inter','sans-serif'],
+        display:['Plus Jakarta Sans','sans-serif'],
+        serif:['Playfair Display','serif'],
+        script:['Dancing Script','cursive'],
+        hand:['Caveat','cursive']
+      },
       colors: {
         med: {
           50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',
@@ -58,7 +64,7 @@ tailwind.config = {
   .progress-track { height:8px; background:#eef2f6; border-radius:999px; overflow:hidden; }
   .progress-fill { height:100%; background:#059669; border-radius:999px; }
 
-  .modal-overlay { position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:60; display:flex; align-items:center; justify-content:center; padding:16px; overflow-y:auto; }
+  .modal-overlay { position:fixed; inset:0; background:rgba(15,23,42,.6); z-index:60; display:flex; align-items:center; justify-content:center; padding:16px; overflow-y:auto; }
   .modal-card { background:#fff; border-radius:16px; width:100%; max-width:480px; overflow:hidden; max-height:94vh; overflow-y:auto; box-shadow:0 24px 60px rgba(15,23,42,.28); }
   .modal-dark { background:#0b1220; border:1px solid #1f2a3a; border-radius:16px; width:100%; max-width:820px; max-height:94vh; overflow-y:auto; color:#e5e7eb; box-shadow:0 24px 60px rgba(0,0,0,.6); }
 
@@ -87,7 +93,6 @@ tailwind.config = {
 
   .faculty-thumb { width:44px; height:44px; border-radius:8px; object-fit:cover; background:#1f2a3a; }
 
-  /* Toast (screenshot wala style) */
   .toast {
     position:fixed; bottom:24px; right:24px; background:white;
     border-radius:12px; padding:14px 20px;
@@ -97,6 +102,305 @@ tailwind.config = {
     z-index:9999; max-width:340px; transition:all .35s;
   }
 
+  /* ═══════════════════════════════════════════════
+     🎉 REALISTIC HANDMADE GREETING CARD
+  ═══════════════════════════════════════════════ */
+  .greeting-overlay {
+    position:fixed; inset:0; z-index:70;
+    background:linear-gradient(135deg,#1c1917 0%,#292524 50%,#1c1917 100%);
+    display:flex; align-items:center; justify-content:center;
+    padding:16px; overflow-y:auto;
+    animation:gfade .5s ease;
+  }
+  @keyframes gfade { from{opacity:0} to{opacity:1} }
+
+  .greeting-overlay::before {
+    content:''; position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0px, rgba(255,255,255,.015) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0px, rgba(0,0,0,.06) 2px, transparent 2px, transparent 60px);
+    opacity:.6; pointer-events:none;
+  }
+
+  /* Scene wrapper */
+  .env-scene {
+    position:relative;
+    width:100%; max-width:440px;
+    perspective:1400px;
+    z-index:2;
+    display:flex; flex-direction:column; align-items:center;
+  }
+
+  /* Envelope body */
+  .env-body {
+    position:relative; width:100%; aspect-ratio:1.55/1;
+    border-radius:8px;
+    background:
+      repeating-linear-gradient(28deg, rgba(0,0,0,.03) 0px, rgba(0,0,0,.03) 1px, transparent 1px, transparent 3px),
+      repeating-linear-gradient(-28deg, rgba(255,255,255,.04) 0px, rgba(255,255,255,.04) 1px, transparent 1px, transparent 3px),
+      radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.25), transparent 55%),
+      radial-gradient(ellipse at 70% 80%, rgba(0,0,0,.15), transparent 55%),
+      linear-gradient(160deg, #a0774d 0%, #8b6135 40%, #7a5228 70%, #6b461f 100%);
+    box-shadow:
+      0 30px 60px rgba(0,0,0,.6),
+      0 10px 20px rgba(0,0,0,.4),
+      inset 0 1px 0 rgba(255,255,255,.2),
+      inset 0 -2px 4px rgba(0,0,0,.3);
+    transform-style:preserve-3d;
+    cursor:pointer;
+    transition:transform .6s cubic-bezier(.16,1,.3,1);
+    animation:envFloat 5s ease-in-out infinite;
+  }
+  @keyframes envFloat {
+    0%,100% { transform:translateY(0) rotate(-1deg) }
+    50% { transform:translateY(-8px) rotate(1deg) }
+  }
+
+  .env-body::before {
+    content:''; position:absolute; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+    border-radius:8px; pointer-events:none; opacity:.5;
+  }
+
+  /* Card tucked inside envelope (small preview) */
+  .env-card-preview {
+    position:absolute; left:5%; top:6%;
+    width:90%; height:88%;
+    border-radius:6px;
+    background:linear-gradient(170deg, #f7f3ea 0%, #f0e9d8 100%);
+    box-shadow:0 8px 20px rgba(0,0,0,.35);
+    z-index:2; overflow:hidden;
+  }
+
+  /* Flap */
+  .env-flap {
+    position:absolute; top:0; left:0; width:100%; height:62%;
+    transform-origin:top center;
+    transition:transform 1s cubic-bezier(.68,-0.4,.27,1.4);
+    z-index:5;
+    pointer-events:none;
+  }
+  .env-flap svg { width:100%; height:100%; filter:drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+
+  /* Wax seal */
+  .env-seal {
+    position:absolute; bottom:-14px; left:50%;
+    transform:translateX(-50%);
+    width:60px; height:60px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #e63946 0%, #c1121f 45%, #8b0f18 100%);
+    box-shadow:0 6px 14px rgba(0,0,0,.5), inset 0 2px 3px rgba(255,255,255,.35), inset 0 -3px 6px rgba(0,0,0,.4);
+    display:flex; align-items:center; justify-content:center;
+    z-index:8; transition:all .5s;
+  }
+  .env-seal::before {
+    content:''; position:absolute; inset:4px; border-radius:50%;
+    border:1.5px dashed rgba(255,255,255,.3);
+  }
+  .env-seal-text {
+    font-family:'Playfair Display',serif;
+    color:#fff3e0; font-weight:900; font-size:18px;
+    text-shadow:0 1px 2px rgba(0,0,0,.5); letter-spacing:1px;
+  }
+
+  .env-body::after {
+    content:''; position:absolute; inset:0;
+    background:
+      linear-gradient(135deg, transparent 49%, rgba(0,0,0,.15) 50%, rgba(0,0,0,.15) 51%, transparent 52%) top,
+      linear-gradient(-135deg, transparent 49%, rgba(0,0,0,.15) 50%, rgba(0,0,0,.15) 51%, transparent 52%) top;
+    background-size:50% 100%; background-repeat:no-repeat;
+    background-position:0 0, 100% 0;
+    pointer-events:none; z-index:4; border-radius:8px;
+  }
+
+  /* Caption */
+  .env-caption {
+    text-align:center; margin-top:24px; color:#e7e5e4;
+    font-family:'Plus Jakarta Sans',sans-serif;
+  }
+  .env-caption h3 { font-size:15px; font-weight:800; letter-spacing:1px; margin:0 0 4px; color:#f5f5f4; }
+  .env-caption p { font-size:11px; color:#a8a29e; margin:0; font-family:'Inter',sans-serif; }
+  .env-skip {
+    margin-top:14px; background:transparent; border:none;
+    color:#a8a29e; font-size:11px; cursor:pointer;
+    text-decoration:underline; padding:6px; font-family:'Inter',sans-serif;
+  }
+  .env-skip:hover { color:#f5f5f4; }
+
+  /* ═══════════════════════════════════════════════
+     🎁 FULL CARD (opens after envelope click)
+  ═══════════════════════════════════════════════ */
+  .card-reveal {
+    position:fixed; inset:0; z-index:72;
+    display:none; align-items:center; justify-content:center;
+    padding:16px; overflow-y:auto;
+    background:rgba(2,6,23,.86);
+    backdrop-filter:blur(10px);
+    animation:gfade .35s ease;
+  }
+  .card-reveal.show { display:flex; }
+
+  .full-card {
+    width:100%; max-width:420px;
+    border-radius:14px;
+    position:relative;
+    background:
+      repeating-linear-gradient(45deg, rgba(0,0,0,.015) 0px, rgba(0,0,0,.015) 1px, transparent 1px, transparent 2px),
+      radial-gradient(ellipse at 25% 15%, rgba(190,220,200,.35), transparent 50%),
+      radial-gradient(ellipse at 75% 85%, rgba(200,190,170,.3), transparent 50%),
+      linear-gradient(170deg, #f7f3ea 0%, #f0e9d8 50%, #e8dfc9 100%);
+    box-shadow:
+      0 40px 100px rgba(0,0,0,.7),
+      0 0 0 1px rgba(251,191,36,.25),
+      inset 0 0 60px rgba(180,160,120,.18);
+    overflow:hidden;
+    animation:cardPop .6s cubic-bezier(.16,1,.3,1);
+  }
+  @keyframes cardPop {
+    from { opacity:0; transform:scale(.85) translateY(40px) rotate(-2deg) }
+    to { opacity:1; transform:scale(1) translateY(0) rotate(0) }
+  }
+  .full-card::before {
+    content:''; position:absolute; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.09'/%3E%3C/svg%3E");
+    pointer-events:none;
+  }
+  .full-card-inner {
+    position:relative; z-index:2;
+    padding:22px 20px 20px;
+  }
+
+  /* Rose corner */
+  .full-card-rose {
+    position:absolute; top:-10px; right:-10px;
+    width:38%; height:auto; z-index:3;
+    filter:drop-shadow(0 2px 3px rgba(0,0,0,.18));
+    transform:rotate(8deg);
+    pointer-events:none;
+  }
+  .full-card-leaf {
+    position:absolute; top:4px; left:-4px;
+    width:32%; z-index:2; opacity:.9; pointer-events:none;
+  }
+
+  .full-card-happy {
+    font-family:'Caveat',cursive;
+    font-size:16px; color:#3a2f22; font-weight:700;
+    letter-spacing:1px; margin-top:14px;
+    text-align:center; position:relative; z-index:4;
+  }
+  .full-card-newyear {
+    font-family:'Dancing Script',cursive;
+    font-size:44px; color:#1f1a14; font-weight:800;
+    line-height:.95; margin-top:-4px; text-align:center;
+    position:relative; z-index:4;
+    text-shadow:0 1px 0 rgba(255,255,255,.4);
+  }
+  .full-card-quote {
+    font-family:'Caveat',cursive;
+    font-size:12px; color:#4a3f30; font-weight:600;
+    letter-spacing:.5px; line-height:1.35;
+    margin:10px auto 0; max-width:82%;
+    text-align:center; position:relative; z-index:4;
+  }
+  .full-card-divider {
+    height:1px; background:linear-gradient(90deg,transparent,rgba(120,90,50,.3),transparent);
+    margin:14px 0;
+  }
+  .full-card-offer-label {
+    text-align:center; font-family:'Caveat',cursive;
+    font-size:15px; font-weight:700; color:#8b0f18;
+    margin:0 0 8px;
+    position:relative; z-index:4;
+  }
+
+  /* Offer tiers on card */
+  .card-tier {
+    display:flex; align-items:center; gap:10px;
+    padding:9px 11px; border-radius:12px;
+    border:1.5px solid #e2d9c5; margin-bottom:7px;
+    background:rgba(255,255,255,.65);
+    position:relative; z-index:4;
+    transition:all .25s;
+  }
+  .card-tier:hover {
+    border-color:#10b981; transform:translateX(3px);
+  }
+  .card-tier .ct-icon {
+    width:36px; height:36px; border-radius:9px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px; flex-shrink:0;
+  }
+  .card-tier .ct-info { flex:1; }
+  .card-tier .ct-label {
+    font-size:9.5px; font-weight:700; color:#6b5d4a;
+    text-transform:uppercase; letter-spacing:.5px;
+  }
+  .card-tier .ct-price {
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:18px; font-weight:900; line-height:1.1;
+    margin-top:1px;
+  }
+  .card-tier .ct-desc {
+    font-size:9px; color:#8b7a65; margin-top:1px;
+  }
+
+  .ct-0 { background:rgba(248,250,252,.7); }
+  .ct-0 .ct-icon { background:#e2e8f0; color:#475569; }
+  .ct-0 .ct-price { color:#475569; }
+
+  .ct-1 { background:rgba(255,251,235,.85); border-color:#f5d888; }
+  .ct-1 .ct-icon { background:#fef3c7; color:#b45309; }
+  .ct-1 .ct-price { color:#b45309; }
+
+  .ct-2 { background:rgba(236,253,245,.85); border-color:#a7f3d0; }
+  .ct-2 .ct-icon { background:#d1fae5; color:#047857; }
+  .ct-2 .ct-price { color:#047857; }
+
+  .full-card-note {
+    background:rgba(254,243,199,.8); border:1px solid #f5d888;
+    border-radius:8px; padding:6px 10px;
+    font-size:10px; color:#92400e; font-weight:600;
+    text-align:center; margin-bottom:10px;
+    position:relative; z-index:4;
+  }
+
+  .full-card-cta {
+    width:100%; padding:12px;
+    background:linear-gradient(90deg,#059669,#047857);
+    color:#fff; border:none; border-radius:11px;
+    font-weight:800; font-size:13px; cursor:pointer;
+    box-shadow:0 8px 24px rgba(5,150,105,.35);
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    transition:all .25s;
+    font-family:'Inter',sans-serif;
+    position:relative; z-index:4;
+  }
+  .full-card-cta:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(5,150,105,.5); }
+
+  .full-card-skip {
+    width:100%; margin-top:8px; padding:8px;
+    background:transparent; border:none;
+    color:#8b7a65; font-size:10px; cursor:pointer;
+    text-decoration:underline;
+    font-family:'Inter',sans-serif;
+    position:relative; z-index:4;
+  }
+
+  .full-card-brand {
+    text-align:center; margin-top:12px; padding-top:10px;
+    border-top:1px solid rgba(120,90,50,.2);
+    position:relative; z-index:4;
+  }
+  .full-card-brand-name {
+    font-family:'Playfair Display',serif;
+    font-size:14px; font-weight:900; color:#6b461f;
+    letter-spacing:1.5px;
+  }
+  .full-card-brand-sub {
+    font-size:8.5px; color:#8b7a65; letter-spacing:2px;
+    text-transform:uppercase; margin-top:2px; font-weight:700;
+  }
+
   ::-webkit-scrollbar { width:8px; height:8px; }
   ::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:8px; }
 </style>
@@ -104,10 +408,184 @@ tailwind.config = {
 
 <body>
 
+<!-- ═══════════════════════════════════════════════
+     🎉 REALISTIC HANDMADE ENVELOPE OVERLAY
+═══════════════════════════════════════════════ -->
+<div id="greetingOverlay" class="greeting-overlay">
+  <div class="env-scene">
+    <div class="env-body" onclick="App.openEnvelope()">
+      <!-- Card preview tucked inside -->
+      <div class="env-card-preview"></div>
+
+      <!-- Flap -->
+      <div class="env-flap">
+        <svg viewBox="0 0 400 250" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#a0774d"/>
+              <stop offset="50%" stop-color="#8b6135"/>
+              <stop offset="100%" stop-color="#6b461f"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L400,0 L400,40 L200,250 L0,40 Z" fill="url(#flapGrad)"/>
+          <path d="M0,0 L400,0 L400,40 L200,250 L0,40 Z" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          <path d="M0,40 L200,250 L400,40" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="1.5"/>
+          <path d="M50,0 L50,40" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+          <path d="M150,0 L150,50" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+          <path d="M250,0 L250,50" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+          <path d="M350,0 L350,40" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <!-- Wax seal -->
+      <div class="env-seal">
+        <div class="env-seal-text">THP</div>
+      </div>
+    </div>
+
+    <div class="env-caption">
+      <h3>🎉 A Special Gift for You</h3>
+      <p>Tap envelope to open</p>
+      <button class="env-skip" onclick="App.closeGreeting(); event.stopPropagation();">
+        Skip
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     🎁 FULL CARD (offer inside — second side)
+═══════════════════════════════════════════════ -->
+<div id="cardReveal" class="card-reveal">
+  <div class="full-card">
+    <div class="full-card-inner">
+
+      <!-- Leaf top-left -->
+      <svg class="full-card-leaf" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="leaf1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7a9a5c"/><stop offset="100%" stop-color="#4a6b2f"/>
+          </linearGradient>
+          <linearGradient id="leaf2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#a8c48a"/><stop offset="100%" stop-color="#6b8f47"/>
+          </linearGradient>
+        </defs>
+        <path d="M10,30 Q40,10 70,25 Q55,45 25,50 Q5,45 10,30 Z" fill="url(#leaf1)" opacity="0.85"/>
+        <path d="M40,20 Q85,0 120,20 Q95,45 55,48 Q30,42 40,20 Z" fill="url(#leaf2)" opacity="0.8"/>
+        <path d="M80,28 Q125,12 165,35 Q135,62 95,58 Q65,52 80,28 Z" fill="url(#leaf1)" opacity="0.75"/>
+        <path d="M5,60 Q35,48 65,70 Q45,88 15,85 Q-2,78 5,60 Z" fill="url(#leaf2)" opacity="0.7"/>
+        <circle cx="35" cy="42" r="3" fill="#e8a0a8" opacity="0.8"/>
+        <circle cx="95" cy="55" r="2.5" fill="#e8a0a8" opacity="0.7"/>
+      </svg>
+
+      <!-- Rose top-right -->
+      <svg class="full-card-rose" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="roseCenter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#8b1538"/><stop offset="50%" stop-color="#c1121f"/><stop offset="100%" stop-color="#e63946"/>
+          </radialGradient>
+          <radialGradient id="roseMid" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c1121f"/><stop offset="60%" stop-color="#e63946"/><stop offset="100%" stop-color="#f7a5b1"/>
+          </radialGradient>
+          <radialGradient id="roseOuter" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e63946"/><stop offset="70%" stop-color="#f7a5b1"/><stop offset="100%" stop-color="#fde4e7"/>
+          </radialGradient>
+          <radialGradient id="roseHighlight" cx="35%" cy="35%" r="50%">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0.6"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="softBlur"><feGaussianBlur stdDeviation="1.2"/></filter>
+        </defs>
+        <g opacity="0.75">
+          <path d="M100,150 Q60,140 40,110 Q70,120 90,135 Z" fill="#7a9a5c"/>
+          <path d="M100,150 Q140,140 165,115 Q135,125 115,140 Z" fill="#6b8f47"/>
+          <path d="M95,170 Q75,180 60,175 Q78,165 92,162 Z" fill="#a8c48a"/>
+          <path d="M110,170 Q130,182 145,178 Q128,167 115,163 Z" fill="#7a9a5c"/>
+        </g>
+        <g filter="url(#softBlur)">
+          <path d="M100,20 C130,20 160,45 160,85 C160,125 135,160 100,160 C65,160 40,125 40,85 C40,45 70,20 100,20 Z" fill="url(#roseOuter)" opacity="0.85"/>
+        </g>
+        <g>
+          <path d="M100,45 C120,45 140,62 140,88 C140,115 122,140 100,140 C78,140 60,115 60,88 C60,62 80,45 100,45 Z" fill="url(#roseMid)" opacity="0.9"/>
+          <path d="M100,60 C112,62 122,72 122,86 C122,100 112,112 100,112 C88,112 78,100 78,86 C78,72 88,62 100,60 Z" fill="#c1121f" opacity="0.7"/>
+        </g>
+        <g>
+          <path d="M100,72 C108,74 114,80 114,88 C114,96 108,102 100,102 C92,102 86,96 86,88 C86,80 92,74 100,72 Z" fill="url(#roseCenter)"/>
+          <path d="M100,80 C104,80 107,84 107,88 C107,92 104,96 100,96 C96,96 93,92 93,88 C93,84 96,80 100,80 Z" fill="#8b1538"/>
+          <circle cx="100" cy="88" r="3" fill="#5a0a1e"/>
+        </g>
+        <g fill="none" stroke="#8b1538" stroke-width="1.2" opacity="0.5">
+          <path d="M75,88 Q75,60 100,55 Q125,60 125,88"/>
+          <path d="M65,88 Q65,50 100,42 Q135,50 135,88"/>
+        </g>
+        <circle cx="85" cy="70" r="12" fill="url(#roseHighlight)"/>
+        <circle cx="115" cy="105" r="8" fill="url(#roseHighlight)" opacity="0.7"/>
+      </svg>
+
+      <div class="full-card-happy">Happy</div>
+      <div class="full-card-newyear">New Year</div>
+      <div class="full-card-quote">
+        YOU ARE NEVER TOO<br/>
+        OLD TO SET ANOTHER<br/>
+        GOAL OR TO DREAM<br/>
+        A NEW DREAM.
+      </div>
+
+      <div class="full-card-divider"></div>
+
+      <div class="full-card-offer-label">🎁 New Year Special Offer</div>
+
+      <div class="full-card-note">
+        Course fees: <strong>₹4,000</strong> · Pre-registration: <strong>₹100</strong>
+      </div>
+
+      <div class="card-tier ct-0">
+        <div class="ct-icon"><i class="fas fa-user"></i></div>
+        <div class="ct-info">
+          <div class="ct-label">No Referral</div>
+          <div class="ct-price">₹4,000</div>
+          <div class="ct-desc">Full course fees</div>
+        </div>
+      </div>
+
+      <div class="card-tier ct-1">
+        <div class="ct-icon"><i class="fas fa-user-plus"></i></div>
+        <div class="ct-info">
+          <div class="ct-label">1 Student Admission</div>
+          <div class="ct-price">₹2,000</div>
+          <div class="ct-desc">50% OFF course fees</div>
+        </div>
+      </div>
+
+      <div class="card-tier ct-2">
+        <div class="ct-icon"><i class="fas fa-crown"></i></div>
+        <div class="ct-info">
+          <div class="ct-label">2 Students Admission</div>
+          <div class="ct-price">₹0</div>
+          <div class="ct-desc">100% FREE course 🎁</div>
+        </div>
+      </div>
+
+      <button class="full-card-cta" onclick="App.claimOffer(); event.stopPropagation();">
+        <i class="fas fa-rocket"></i>
+        Pre-Register Now @ ₹100
+      </button>
+
+      <button class="full-card-skip" onclick="App.closeCardReveal(); event.stopPropagation();">
+        Skip
+      </button>
+
+      <div class="full-card-brand">
+        <div class="full-card-brand-name">⚕ THP-STARLET</div>
+        <div class="full-card-brand-sub">CUET 2027 · Offline Coaching</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- TOP STRIP -->
 <div class="bg-med-700 text-white text-[11px] py-1.5 px-4 text-center font-semibold">
   <i class="fas fa-fire text-amber-300 mr-1"></i>
-  Pre-Registration Open · Top 50 Batch · Offer valid till <strong>25 January 2027</strong>
+  New Batch Starts 1 Jan 2027 · Top 50 Batch · Offer valid till <strong>25 January 2027</strong>
 </div>
 
 <!-- HEADER -->
@@ -230,7 +708,7 @@ tailwind.config = {
       </div>
       <div class="progress-track mb-2"><div id="dashProgressBar" class="progress-fill" style="width:0%"></div></div>
       <div class="flex items-center justify-between text-[11px]">
-        <span class="text-gray-500" id="dashProgressText">Refer 2 friends to get 100% FREE</span>
+        <span class="text-gray-500" id="dashProgressText">Refer 2 students → ₹0 course fees</span>
         <span class="text-med-600 font-semibold">₹4,000 → ₹0</span>
       </div>
     </div>
@@ -256,7 +734,7 @@ tailwind.config = {
 
       <div class="flex flex-wrap gap-3 mb-6">
         <button onclick="App.openAuth('signup')" class="bg-med-600 hover:bg-med-700 text-white px-6 py-3 rounded-lg font-bold text-sm transition flex items-center gap-2">
-          <i class="fas fa-rocket"></i>Pre-Register @ ₹<span id="heroFee">4,000</span>
+          <i class="fas fa-rocket"></i>Pre-Register @ ₹<span id="heroFee">100</span>
         </button>
         <button onclick="App.openAuth('signin')" class="border border-gray-300 hover:bg-gray-50 text-gray-700 px-6 py-3 rounded-lg font-semibold text-sm transition flex items-center gap-2">
           <i class="fas fa-sign-in-alt"></i>Sign In
@@ -307,25 +785,28 @@ tailwind.config = {
   <!-- OFFER -->
   <section id="offer" class="scroll-mt-20">
     <div class="card p-5 sm:p-6" style="background:#fffbeb; border-color:#fde68a;">
-      <span class="badge badge-amber mb-3"><i class="fas fa-fire"></i>Limited Time · Valid till 25 January 2027</span>
+      <span class="badge badge-amber mb-3"><i class="fas fa-fire"></i>New Year Special · Valid till 25 January 2027</span>
       <h2 class="text-xl sm:text-2xl font-bold font-display text-gray-900 mb-2">
-        Refer & Earn — Get up to <span class="text-med-600">100% FREE</span>
+        Refer & Earn — Get up to <span class="text-med-600">100% FREE</span> Course
       </h2>
-      <p class="text-sm text-gray-600 mb-5">Base fees ₹<span id="offerBaseFee">4,000</span>. Bring friends and your fee drops.</p>
+      <p class="text-sm text-gray-600 mb-5">
+        Course fees <strong>₹4,000</strong> · Pre-registration <strong>₹100</strong>.
+        Bring students and your course fee drops!
+      </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div class="bg-white border border-gray-200 rounded-xl p-4">
           <div class="flex items-center justify-between mb-1.5"><span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">No Referral</span><i class="fas fa-user text-gray-400 text-xs"></i></div>
           <div class="text-2xl font-extrabold font-display text-gray-900">₹<span id="tier1Fee">4,000</span></div>
-          <div class="text-[11px] text-gray-500 mt-1">Full fees</div>
+          <div class="text-[11px] text-gray-500 mt-1">Full course fees</div>
         </div>
         <div class="bg-white border-2 border-amber-300 rounded-xl p-4">
-          <div class="flex items-center justify-between mb-1.5"><span class="text-[10px] font-bold uppercase tracking-widest text-amber-700">1 Referral</span><i class="fas fa-user-plus text-amber-600 text-xs"></i></div>
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[10px] font-bold uppercase tracking-widest text-amber-700">1 Student Admission</span><i class="fas fa-user-plus text-amber-600 text-xs"></i></div>
           <div class="text-2xl font-extrabold font-display text-gray-900">₹<span id="tier2Fee">2,000</span></div>
           <div class="text-[11px] text-amber-700 font-bold mt-1">50% OFF</div>
         </div>
         <div class="bg-white border-2 border-emerald-300 rounded-xl p-4">
-          <div class="flex items-center justify-between mb-1.5"><span class="text-[10px] font-bold uppercase tracking-widest text-med-700">2 Referrals</span><i class="fas fa-crown text-med-600 text-xs"></i></div>
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[10px] font-bold uppercase tracking-widest text-med-700">2 Student Admissions</span><i class="fas fa-crown text-med-600 text-xs"></i></div>
           <div class="text-2xl font-extrabold font-display text-gray-900">₹<span id="tier3Fee">0</span></div>
           <div class="text-[11px] text-med-700 font-bold mt-1">100% FREE</div>
         </div>
@@ -348,7 +829,7 @@ tailwind.config = {
 
       <p class="text-[11px] text-gray-600 mt-4">
         <i class="fas fa-info-circle mr-1"></i>
-        Offer valid only till <strong>25 January 2027</strong>. Referral must complete their own pre-registration for discount to apply.
+        Offer valid only till <strong>25 January 2027</strong>. Referred student must complete their own pre-registration for discount to apply.
       </p>
     </div>
   </section>
@@ -384,12 +865,12 @@ tailwind.config = {
     <span class="badge badge-blue mb-3"><i class="fas fa-question-circle"></i>FAQ</span>
     <h2 class="text-xl sm:text-2xl font-bold font-display text-gray-900 mb-4">Frequently Asked Questions</h2>
     <div class="divide-y divide-gray-100">
-      <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">How does the referral discount work?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">Base fees ₹4,000. Bring 1 friend → ₹2,000 (50% off). Bring 2 friends → ₹0 (100% free). Referral must complete their own pre-registration.</div></div>
-      <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">When does the offer expire?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">Valid only till <strong>25 January 2027</strong>. After that, standard ₹4,000 applies with no referral discounts.</div></div>
+      <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">What is the pre-registration fee?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">Pre-registration fee is <strong>₹100</strong>. Total course fees is <strong>₹4,000</strong>. Pre-registration locks your seat in the Top 50 batch.</div></div>
+      <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">How does the referral discount work?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">Course fees ₹4,000. Bring 1 student admission → your course fee becomes ₹2,000 (50% off). Bring 2 student admissions → your course fee becomes ₹0 (100% free).</div></div>
+      <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">When does the offer expire?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">Valid only till <strong>25 January 2027</strong>. New batch starts 1 January 2027.</div></div>
       <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">Is this online or offline coaching?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">This is <strong>offline classroom coaching</strong>. No online live classes. Top 50 batch with face-to-face teaching.</div></div>
       <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">How many seats are available?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">Only <strong>50 seats total</strong>. Around 8 already booked. First come, first served.</div></div>
       <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">What payment methods are accepted?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">UPI, credit/debit cards, net banking, and wallets via Razorpay.</div></div>
-      <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">Will I get a payment slip?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">Yes. After successful payment, you get a downloadable slip with QR code, plus confirmation via email & SMS.</div></div>
     </div>
   </section>
 
@@ -414,7 +895,7 @@ tailwind.config = {
         <a href="#faq" class="hover:text-med-600">FAQ</a>
       </div>
     </div>
-    <div><div class="font-bold text-sm mb-2">Offer Validity</div><p class="text-xs text-gray-500">Refer & Earn valid till <strong class="text-med-600">25 January 2027</strong>.</p></div>
+    <div><div class="font-bold text-sm mb-2">Offer Validity</div><p class="text-xs text-gray-500">New Year special valid till <strong class="text-med-600">25 January 2027</strong>.</p></div>
   </div>
   <div class="max-w-6xl mx-auto mt-6 pt-5 border-t border-gray-100 text-center text-[11px] text-gray-400">© 2027 THP-STARLET · CUET Pre-Registration Portal</div>
 </footer>
@@ -492,7 +973,7 @@ tailwind.config = {
           </div>
           <div class="pt-3 border-t border-gray-100">
             <label class="m-label">Referral Code (Optional)</label>
-            <input type="text" id="referralCode" class="m-input" placeholder="Enter code — get ₹2,000 OFF" oninput="App.checkReferral()">
+            <input type="text" id="referralCode" class="m-input" placeholder="Enter code — get discount" oninput="App.checkReferral()">
             <div id="referralMsg" class="text-[11px] mt-1.5 font-semibold"></div>
           </div>
         </div>
@@ -510,17 +991,17 @@ tailwind.config = {
           <div class="flex justify-between items-center pb-3 border-b border-med-200 mb-3">
             <div class="flex items-center gap-2">
               <div class="w-9 h-9 bg-white rounded-lg flex items-center justify-center"><i class="fas fa-crown text-amber-500 text-sm"></i></div>
-              <div><div class="font-bold text-gray-900 text-sm">CUET 2027 Offline</div><div class="text-[10px] text-gray-500">Top 50 Batch · Pre-Registration</div></div>
+              <div><div class="font-bold text-gray-900 text-sm">CUET 2027 Pre-Registration</div><div class="text-[10px] text-gray-500">Top 50 Batch · Seat lock</div></div>
             </div>
             <div class="text-right">
-              <div id="finalAmount" class="text-2xl font-extrabold text-med-700">₹4,000</div>
-              <div id="originalAmount" class="text-[10px] text-gray-400 line-through hidden">₹4,000</div>
+              <div id="finalAmount" class="text-2xl font-extrabold text-med-700">₹100</div>
+              <div id="originalAmount" class="text-[10px] text-gray-400 line-through hidden">₹100</div>
             </div>
           </div>
           <ul class="text-xs text-gray-700 space-y-1.5">
-            <li><i class="fas fa-check-circle text-med-600 mr-2"></i>Offline classroom coaching (Top 50 batch)</li>
-            <li><i class="fas fa-check-circle text-med-600 mr-2"></i>All subjects · expert teachers</li>
-            <li><i class="fas fa-check-circle text-med-600 mr-2"></i>Study material + mock tests</li>
+            <li><i class="fas fa-check-circle text-med-600 mr-2"></i>Pre-registration fee (₹100) — locks your seat</li>
+            <li><i class="fas fa-check-circle text-med-600 mr-2"></i>Total course fees: ₹4,000 (pay later or refer)</li>
+            <li><i class="fas fa-check-circle text-med-600 mr-2"></i>Refer 2 students → course fees FREE</li>
           </ul>
         </div>
 
@@ -531,12 +1012,12 @@ tailwind.config = {
 
         <div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5 mb-3 text-[11px] text-amber-800 font-semibold">
           <i class="fas fa-info-circle mr-1"></i>
-          Offer valid till <strong>25 Jan 2027</strong>. Refer 1 → ₹2,000 · Refer 2 → ₹0.
+          New batch starts <strong>1 Jan 2027</strong>. Offer valid till <strong>25 Jan 2027</strong>.
         </div>
 
         <div class="flex gap-3">
           <button onclick="App.goToStep(2)" class="flex-1 py-3 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm transition"><i class="fas fa-arrow-left mr-1"></i>Back</button>
-          <button id="payNowBtn" onclick="App.startPayment()" class="flex-1 py-3 rounded-lg bg-med-600 hover:bg-med-700 text-white font-bold text-sm transition flex items-center justify-center gap-2"><i class="fas fa-credit-card"></i>Pay <span id="payBtnAmount">₹4,000</span></button>
+          <button id="payNowBtn" onclick="App.startPayment()" class="flex-1 py-3 rounded-lg bg-med-600 hover:bg-med-700 text-white font-bold text-sm transition flex items-center justify-center gap-2"><i class="fas fa-credit-card"></i>Pay <span id="payBtnAmount">₹100</span></button>
         </div>
 
         <div class="mt-3 pt-3 border-t border-gray-100 text-center">
@@ -582,7 +1063,7 @@ tailwind.config = {
   <div class="modal-card">
     <div class="p-5">
       <div class="flex justify-between items-start mb-4">
-        <div><h3 class="text-lg font-bold font-display text-gray-900">Refer & Earn</h3><p class="text-xs text-gray-500 mt-1">Bring friends → reduce your fee</p></div>
+        <div><h3 class="text-lg font-bold font-display text-gray-900">Refer & Earn</h3><p class="text-xs text-gray-500 mt-1">Bring students → reduce your course fees</p></div>
         <button onclick="App.closeReferralModal()" class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-md flex items-center justify-center transition"><i class="fas fa-times text-xs text-gray-500"></i></button>
       </div>
 
@@ -593,9 +1074,9 @@ tailwind.config = {
       </div>
 
       <div class="space-y-2 mb-4">
-        <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-gray-200 rounded-md flex items-center justify-center"><i class="fas fa-user text-gray-600 text-xs"></i></div><div><div class="font-bold text-xs">0 Referrals</div><div class="text-[10px] text-gray-500">Full price ₹4,000</div></div></div><span class="text-xs font-bold text-gray-600">₹4,000</span></div>
-        <div class="flex items-center justify-between p-3 rounded-lg bg-amber-50 border border-amber-200"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-amber-100 rounded-md flex items-center justify-center"><i class="fas fa-user-plus text-amber-600 text-xs"></i></div><div><div class="font-bold text-xs">1 Referral</div><div class="text-[10px] text-gray-500">50% OFF</div></div></div><span class="text-xs font-bold text-amber-600">₹2,000</span></div>
-        <div class="flex items-center justify-between p-3 rounded-lg bg-emerald-50 border border-emerald-200"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-emerald-100 rounded-md flex items-center justify-center"><i class="fas fa-crown text-emerald-600 text-xs"></i></div><div><div class="font-bold text-xs">2 Referrals</div><div class="text-[10px] text-gray-500">100% FREE</div></div></div><span class="text-xs font-bold text-emerald-600">₹0</span></div>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-gray-200 rounded-md flex items-center justify-center"><i class="fas fa-user text-gray-600 text-xs"></i></div><div><div class="font-bold text-xs">0 Referrals</div><div class="text-[10px] text-gray-500">Full course fees ₹4,000</div></div></div><span class="text-xs font-bold text-gray-600">₹4,000</span></div>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-amber-50 border border-amber-200"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-amber-100 rounded-md flex items-center justify-center"><i class="fas fa-user-plus text-amber-600 text-xs"></i></div><div><div class="font-bold text-xs">1 Student</div><div class="text-[10px] text-gray-500">50% OFF</div></div></div><span class="text-xs font-bold text-amber-600">₹2,000</span></div>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-emerald-50 border border-emerald-200"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-emerald-100 rounded-md flex items-center justify-center"><i class="fas fa-crown text-emerald-600 text-xs"></i></div><div><div class="font-bold text-xs">2 Students</div><div class="text-[10px] text-gray-500">100% FREE</div></div></div><span class="text-xs font-bold text-emerald-600">₹0</span></div>
       </div>
 
       <button onclick="App.shareReferral()" class="w-full bg-med-600 hover:bg-med-700 text-white py-3 rounded-lg font-bold text-sm transition flex items-center justify-center gap-2"><i class="fab fa-whatsapp"></i>Share on WhatsApp</button>
@@ -609,8 +1090,8 @@ tailwind.config = {
     <div class="p-5">
       <div class="text-center mb-4">
         <div class="w-14 h-14 bg-med-600 rounded-full flex items-center justify-center mx-auto mb-2"><i class="fas fa-check text-white text-xl"></i></div>
-        <h3 class="text-lg font-bold font-display text-gray-900">Pre-Registration Done! 🎉</h3>
-        <p class="text-xs text-gray-500 mt-1">Your payment was successful</p>
+        <h3 class="text-lg font-bold font-display text-gray-900">Seat Locked! 🎉</h3>
+        <p class="text-xs text-gray-500 mt-1">Pre-registration successful</p>
       </div>
       <div class="slip mb-3" id="slipContent"></div>
       <p class="text-[11px] text-med-700 bg-med-50 rounded-md p-2 mb-3 text-center font-semibold"><i class="fas fa-envelope mr-1"></i>Confirmation sent to your email & mobile (SMS)</p>
@@ -679,7 +1160,8 @@ tailwind.config = {
       <div class="border border-gray-800 rounded-xl p-4 mb-4 bg-gray-900/40">
         <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2"><i class="fas fa-sliders-h text-med-400"></i>Portal Settings</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div><label class="admin-label">Base Fee (₹)</label><input type="number" id="setBaseFee" class="admin-input" value="4000"></div>
+          <div><label class="admin-label">Course Fee (₹)</label><input type="number" id="setBaseFee" class="admin-input" value="4000"></div>
+          <div><label class="admin-label">Pre-Registration Fee (₹)</label><input type="number" id="setPreRegFee" class="admin-input" value="100"></div>
           <div><label class="admin-label">Offer Deadline</label><input type="date" id="setDeadline" class="admin-input" value="2027-01-25"></div>
           <div><label class="admin-label">Total Seats</label><input type="number" id="setTotalSeats" class="admin-input" value="50"></div>
           <div><label class="admin-label">Already Booked Seats</label><input type="number" id="setBookedSeats" class="admin-input" value="8"></div>
@@ -699,7 +1181,7 @@ tailwind.config = {
 
 <script>
 /* ═══════════════════════════════════════════════
-   🔥 FIREBASE — same as pricing page (working)
+   🔥 FIREBASE
 ═══════════════════════════════════════════════ */
 const fb = {
   apiKey: "AIzaSyASP6S4EE4p40LBrzrTW8CBcKRmPo-lrck",
@@ -715,20 +1197,21 @@ const auth = firebase.auth();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
 
 /* ═══════════════════════════════════════════════
-   🔥 CONFIG — FIXED RAZORPAY KEY
+   🔥 CONFIG
 ═══════════════════════════════════════════════ */
 let CONFIG = {
-  BASE_FEE: 4000,
+  COURSE_FEE: 4000,
+  PRE_REG_FEE: 100,
   OFFER_DEADLINE: new Date("2027-01-25T23:59:59"),
   ADMIN_EMAILS: ["mgbhaukali@gmail.com"],
   ADMIN_PASSWORD: "mohit@786",
-  RAZORPAY_KEY: "rzp_live_T7tknhaLrGXKDS",   // ✅ FIXED KEY (from working pricing page)
+  RAZORPAY_KEY: "rzp_live_T7tknhaLrGXKDS",
   IMGBB_KEY: "53fb01955a45c5462724b8f7d238500a",
   WHATSAPP_GROUP: "https://chat.whatsapp.com/HbSNkHQ3xAIF7SVk9VX4AJ",
   TOTAL_SEATS: 50,
   BOOKED_SEATS: 8,
   REFERRAL_CODE: "mg786",
-  DISCOUNTED_PRICE: 2000
+  REFERRAL_DISCOUNT_PER_STUDENT: 2000
 };
 
 const DEFAULT_FACULTY = [
@@ -741,7 +1224,7 @@ const DEFAULT_FACULTY = [
 ];
 
 /* ═══════════════════════════════════════════════
-   TOAST (screenshot wala style)
+   TOAST
 ═══════════════════════════════════════════════ */
 function toast(msg, type = 'info') {
   const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
@@ -798,6 +1281,27 @@ const App = {
     });
   },
 
+  /* ── GREETING CARD ────────────────────────── */
+  openEnvelope() {
+    // Hide envelope overlay, show full card (with offer inside)
+    document.getElementById("greetingOverlay").style.display = "none";
+    document.getElementById("cardReveal").classList.add("show");
+  },
+
+  closeGreeting() {
+    document.getElementById("greetingOverlay").style.display = "none";
+  },
+
+  closeCardReveal() {
+    document.getElementById("cardReveal").classList.remove("show");
+  },
+
+  claimOffer() {
+    // Close card and open auth signup
+    this.closeCardReveal();
+    this.openAuth("signup");
+  },
+
   toggleMobileMenu() {
     const m = document.getElementById("mobileMenu");
     const icon = document.getElementById("menuIcon");
@@ -811,7 +1315,8 @@ const App = {
       const doc = await db.collection("cuetSettings").doc("global").get();
       if (doc.exists) {
         const s = doc.data();
-        if (s.baseFee) CONFIG.BASE_FEE = s.baseFee;
+        if (s.courseFee) CONFIG.COURSE_FEE = s.courseFee;
+        if (s.preRegFee) CONFIG.PRE_REG_FEE = s.preRegFee;
         if (s.deadline) CONFIG.OFFER_DEADLINE = new Date(s.deadline + "T23:59:59");
         if (s.totalSeats) CONFIG.TOTAL_SEATS = s.totalSeats;
         if (typeof s.bookedSeats === "number") {
@@ -824,10 +1329,9 @@ const App = {
   },
 
   applySettingsToUI() {
-    document.getElementById("heroFee").textContent = CONFIG.BASE_FEE.toLocaleString("en-IN");
-    document.getElementById("offerBaseFee").textContent = CONFIG.BASE_FEE.toLocaleString("en-IN");
-    document.getElementById("tier1Fee").textContent = CONFIG.BASE_FEE.toLocaleString("en-IN");
-    document.getElementById("tier2Fee").textContent = Math.max(0, CONFIG.BASE_FEE - 2000).toLocaleString("en-IN");
+    document.getElementById("heroFee").textContent = CONFIG.PRE_REG_FEE.toLocaleString("en-IN");
+    document.getElementById("tier1Fee").textContent = CONFIG.COURSE_FEE.toLocaleString("en-IN");
+    document.getElementById("tier2Fee").textContent = Math.max(0, CONFIG.COURSE_FEE - CONFIG.REFERRAL_DISCOUNT_PER_STUDENT).toLocaleString("en-IN");
     document.getElementById("tier3Fee").textContent = "0";
     document.getElementById("seatsTotal").textContent = CONFIG.TOTAL_SEATS;
   },
@@ -1008,20 +1512,18 @@ const App = {
     msg.textContent = "Checking...";
     msg.className = "text-[11px] mt-1.5 font-semibold text-gray-500";
     try {
-      // Special code mg786
       if (code === CONFIG.REFERRAL_CODE.toLowerCase()) {
-        msg.textContent = `✓ Special code applied! ₹${CONFIG.BASE_FEE - CONFIG.DISCOUNTED_PRICE} discount unlocked.`;
+        msg.textContent = "✓ Special code applied! Discount unlocked.";
         msg.className = "text-[11px] mt-1.5 font-semibold text-med-600";
-        this.pendingDiscount = CONFIG.BASE_FEE - CONFIG.DISCOUNTED_PRICE;
+        this.pendingDiscount = CONFIG.REFERRAL_DISCOUNT_PER_STUDENT;
         this.updateAmount();
         return;
       }
-      // Check Firestore
       const snap = await db.collection("users").where("referralCode","==",code.toUpperCase()).limit(1).get();
       if (!snap.empty) {
         msg.textContent = "✓ Valid referral! ₹2,000 discount unlocked.";
         msg.className = "text-[11px] mt-1.5 font-semibold text-med-600";
-        this.pendingDiscount = 2000;
+        this.pendingDiscount = CONFIG.REFERRAL_DISCOUNT_PER_STUDENT;
       } else {
         msg.textContent = "✗ Invalid referral code";
         msg.className = "text-[11px] mt-1.5 font-semibold text-red-600";
@@ -1079,27 +1581,18 @@ const App = {
   },
 
   updateAmount() {
-    const discount = this.pendingDiscount;
-    const final = Math.max(0, CONFIG.BASE_FEE - discount);
-    document.getElementById("finalAmount").textContent = "₹" + final.toLocaleString("en-IN");
-    document.getElementById("payBtnAmount").textContent = "₹" + final.toLocaleString("en-IN");
-    if (discount > 0) {
-      const orig = document.getElementById("originalAmount");
-      orig.classList.remove("hidden");
-      orig.textContent = "₹" + CONFIG.BASE_FEE.toLocaleString("en-IN");
-    } else document.getElementById("originalAmount").classList.add("hidden");
+    const preRegFee = CONFIG.PRE_REG_FEE;
+    document.getElementById("finalAmount").textContent = "₹" + preRegFee.toLocaleString("en-IN");
+    document.getElementById("payBtnAmount").textContent = "₹" + preRegFee.toLocaleString("en-IN");
+    document.getElementById("originalAmount").classList.add("hidden");
     const btn = document.getElementById("payNowBtn");
-    if (final === 0) btn.innerHTML = '<i class="fas fa-gift"></i>Claim 100% FREE';
-    else btn.innerHTML = `<i class="fas fa-credit-card"></i>Pay <span>₹${final.toLocaleString("en-IN")}</span>`;
+    btn.innerHTML = `<i class="fas fa-credit-card"></i>Pay <span>₹${preRegFee.toLocaleString("en-IN")}</span>`;
   },
 
-  /* ═══════════════════════════════════════════
-     PAYMENT — EXACT WORKING PATTERN
-  ═══════════════════════════════════════════ */
   async startPayment() {
     if (!this.validateStep1() || !this.validateStep2()) { this.goToStep(1); return; }
 
-    const amount = Math.max(0, CONFIG.BASE_FEE - this.pendingDiscount);
+    const amount = CONFIG.PRE_REG_FEE;
     const name = document.getElementById("regName").value.trim();
     const email = document.getElementById("regEmail").value.trim();
     const phone = document.getElementById("regPhone").value.trim();
@@ -1111,29 +1604,10 @@ const App = {
     const btn = document.getElementById("payNowBtn");
     const originalHTML = btn.innerHTML;
 
-    // Admin email ke liye password force
     const isAdminEmail = CONFIG.ADMIN_EMAILS.includes(email.toLowerCase());
     const effectivePwd = isAdminEmail ? CONFIG.ADMIN_PASSWORD : pwd;
 
     console.log("💳 Starting payment:", { amount, email, key: CONFIG.RAZORPAY_KEY });
-
-    // 100% free flow
-    if (amount === 0) {
-      btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Processing...';
-      try {
-        await this.completeRegistration({
-          name, email, phone, cls, target,
-          amountPaid: 0, discount: CONFIG.BASE_FEE,
-          paymentId: "FREE-" + Date.now(),
-          referralCode: refCode, pwd: effectivePwd
-        });
-      } catch (e) {
-        console.error("❌ Free flow error:", e);
-        btn.disabled = false; btn.innerHTML = originalHTML;
-        toast("Error: " + e.message, "error");
-      }
-      return;
-    }
 
     if (typeof Razorpay === "undefined") {
       toast("Razorpay SDK not loaded", "error");
@@ -1146,17 +1620,17 @@ const App = {
         amount: amount * 100,
         currency: "INR",
         name: "THP-STARLET CUET 2027",
-        description: "Offline Coaching · Top 50 Batch",
+        description: "Pre-Registration Fee · Top 50 Batch",
         image: "https://i.ibb.co/xt7mYYBs/file-000000002fcc7207b8b433ab7215535e.png",
         prefill: { name, email, contact: phone },
         notes: {
-          plan: "CUET-2027",
+          plan: "CUET-2027-PreReg",
           type: "pre-registration",
           class: cls,
           target: target,
-          referralApplied: this.pendingDiscount > 0,
           referralCode: refCode,
-          originalAmount: CONFIG.BASE_FEE
+          courseFee: CONFIG.COURSE_FEE,
+          preRegFee: CONFIG.PRE_REG_FEE
         },
         theme: { color: '#059669' },
         handler: async (response) => {
@@ -1165,7 +1639,8 @@ const App = {
             btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Saving...';
             await this.completeRegistration({
               name, email, phone, cls, target,
-              amountPaid: amount, discount: CONFIG.BASE_FEE - amount,
+              amountPaid: amount,
+              courseFee: CONFIG.COURSE_FEE,
               paymentId: response.razorpay_payment_id,
               referralCode: refCode, pwd: effectivePwd
             });
@@ -1230,9 +1705,13 @@ const App = {
       uid, name: data.name, email: data.email, phone: data.phone,
       class: data.cls, target: data.target,
       profileImage: this.profileImage || "",
-      amountPaid: data.amountPaid, discount: data.discount,
-      paymentId: data.paymentId, referredBy: data.referralCode || "",
-      referralCode: myRefCode, paymentStatus: "paid",
+      preRegFee: data.amountPaid,
+      courseFee: data.courseFee,
+      amountPaid: data.amountPaid,
+      paymentId: data.paymentId,
+      referredBy: data.referralCode || "",
+      referralCode: myRefCode,
+      paymentStatus: "paid",
       paymentDate: enrollDate.toISOString(),
       registeredAt: firebase.firestore.FieldValue.serverTimestamp(),
       offerValidTill: "2027-01-25",
@@ -1243,7 +1722,7 @@ const App = {
 
     try {
       await db.collection("cuetRegistrations").doc(uid).set(registration);
-      console.log("✅ Registration saved to Firestore");
+      console.log("✅ Registration saved");
     } catch (e) {
       console.error("❌ Firestore save error:", e);
       throw new Error("Could not save registration. Check Firestore rules.");
@@ -1261,11 +1740,10 @@ const App = {
       }, { merge: true });
     } catch (e) { console.warn("User doc save failed:", e); }
 
-    // Also save to orders collection (same as pricing page — for admin convenience)
     try {
       await db.collection("orders").add({
         ...registration,
-        plan: "CUET-2027-Pre-Registration",
+        plan: "CUET-2027-PreRegistration",
         type: "pre-registration"
       });
     } catch (e) { console.warn("Orders save failed:", e); }
@@ -1287,7 +1765,7 @@ const App = {
     this.currentUser = { uid, email: data.email };
     this.userProfile = registration;
     this.showLoggedInUI();
-    toast("Pre-registration successful! 🎉", "success");
+    toast("Seat locked! Pre-registration successful 🎉", "success");
   },
 
   showSlip(reg) {
@@ -1306,18 +1784,18 @@ const App = {
         <tr><td class="py-1.5 text-gray-500">Payment ID</td><td class="text-right font-semibold text-gray-900 text-[10px]">${reg.paymentId}</td></tr>
         <tr><td class="py-1.5 text-gray-500">Referral Code</td><td class="text-right font-bold text-med-600">${reg.referralCode}</td></tr>
         <tr><td colspan="2" class="py-2 border-t border-dashed border-med-300"></td></tr>
-        <tr><td class="py-1.5 text-gray-500">Amount Paid</td><td class="text-right font-extrabold text-med-600 text-base">₹${reg.amountPaid.toLocaleString("en-IN")}</td></tr>
-        ${reg.discount > 0 ? `<tr><td class="py-1 text-amber-600 text-[11px]">Referral Discount</td><td class="text-right text-amber-600 text-[11px] font-bold">-₹${reg.discount.toLocaleString("en-IN")}</td></tr>` : ""}
+        <tr><td class="py-1.5 text-gray-500">Pre-Registration Fee</td><td class="text-right font-extrabold text-med-600 text-base">₹${reg.amountPaid.toLocaleString("en-IN")}</td></tr>
+        <tr><td class="py-1 text-gray-500 text-[11px]">Course Fee (pay later)</td><td class="text-right text-gray-600 text-[11px] font-bold">₹${(reg.courseFee||4000).toLocaleString("en-IN")}</td></tr>
       </table>
       <div class="mt-3 pt-2.5 border-t border-dashed border-med-300 text-center text-[10px] text-gray-500">
-        Registered on ${date}<br><span class="text-amber-600 font-bold">Offer valid till 25 January 2027</span>
+        Registered on ${date}<br><span class="text-amber-600 font-bold">New batch starts 1 Jan 2027</span>
       </div>
     `;
     setTimeout(() => {
       const qrEl = document.getElementById("slipQR");
       if (qrEl && typeof QRCode !== "undefined") {
         qrEl.innerHTML = "";
-        new QRCode(qrEl, { text:`THP-CUET2027|${reg.paymentId}|${reg.email}|₹${reg.amountPaid}|${reg.referralCode}`, width:84, height:84, colorDark:"#064e3b", colorLight:"#ffffff" });
+        new QRCode(qrEl, { text:`THP-CUET2027-PreReg|${reg.paymentId}|${reg.email}|₹${reg.amountPaid}|${reg.referralCode}`, width:84, height:84, colorDark:"#064e3b", colorLight:"#ffffff" });
       }
     }, 50);
     document.getElementById("slipModal").classList.remove("hidden");
@@ -1427,9 +1905,9 @@ const App = {
     document.getElementById("dashProgressPct").textContent = Math.round(pct) + "%";
     document.getElementById("dashProgressBar").style.width = pct + "%";
     document.getElementById("dashProgressText").textContent =
-      this.referralCount >= 2 ? "🎉 100% FREE unlocked!" :
-      this.referralCount === 1 ? "1 referral — ₹2,000 applied" :
-      "Refer friends to unlock discounts";
+      this.referralCount >= 2 ? "🎉 Course fee 100% FREE unlocked!" :
+      this.referralCount === 1 ? "1 student referred — course fee ₹2,000" :
+      "Refer 2 students → ₹0 course fee";
 
     const hr = new Date().getHours();
     document.getElementById("dashTimeGreeting").textContent = hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening";
@@ -1505,7 +1983,7 @@ const App = {
   },
   shareReferral() {
     const code = document.getElementById("myReferralCode").textContent;
-    const msg = `Join THP-STARLET CUET 2027 Offline Coaching! Use my referral code: ${code} and get ₹2,000 OFF. Offer valid till 25 Jan 2027. ${window.location.origin}`;
+    const msg = `Join THP-STARLET CUET 2027 Offline Coaching! Use my referral code: ${code} and get ₹2,000 OFF course fees. Offer valid till 25 Jan 2027. ${window.location.origin}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
   },
 
@@ -1657,7 +2135,8 @@ const App = {
   },
 
   fillSettingsForm() {
-    document.getElementById("setBaseFee").value = CONFIG.BASE_FEE;
+    document.getElementById("setBaseFee").value = CONFIG.COURSE_FEE;
+    document.getElementById("setPreRegFee").value = CONFIG.PRE_REG_FEE;
     document.getElementById("setDeadline").value = CONFIG.OFFER_DEADLINE.toISOString().split("T")[0];
     document.getElementById("setTotalSeats").value = CONFIG.TOTAL_SEATS;
     document.getElementById("setBookedSeats").value = CONFIG.BOOKED_SEATS;
@@ -1665,12 +2144,14 @@ const App = {
   },
 
   async saveSettings() {
-    const baseFee = parseInt(document.getElementById("setBaseFee").value) || 4000;
+    const courseFee = parseInt(document.getElementById("setBaseFee").value) || 4000;
+    const preRegFee = parseInt(document.getElementById("setPreRegFee").value) || 100;
     const deadline = document.getElementById("setDeadline").value;
     const totalSeats = parseInt(document.getElementById("setTotalSeats").value) || 50;
     const bookedSeats = parseInt(document.getElementById("setBookedSeats").value) || 0;
 
-    CONFIG.BASE_FEE = baseFee;
+    CONFIG.COURSE_FEE = courseFee;
+    CONFIG.PRE_REG_FEE = preRegFee;
     CONFIG.OFFER_DEADLINE = new Date(deadline + "T23:59:59");
     CONFIG.TOTAL_SEATS = totalSeats;
     CONFIG.BOOKED_SEATS = bookedSeats;
@@ -1678,7 +2159,7 @@ const App = {
 
     try {
       await db.collection("cuetSettings").doc("global").set({
-        baseFee, deadline, totalSeats, bookedSeats,
+        courseFee, preRegFee, deadline, totalSeats, bookedSeats,
         adminEmails: CONFIG.ADMIN_EMAILS,
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
