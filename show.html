@@ -9,25 +9,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 
-<!-- Razorpay -->
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-
-<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
-<!-- QR for slip -->
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
 <script>
 tailwind.config = {
   theme: {
     extend: {
-      fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['Plus Jakarta Sans', 'sans-serif']
-      },
+      fontFamily: { sans:['Inter','sans-serif'], display:['Plus Jakarta Sans','sans-serif'] },
       colors: {
         med: {
           50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',
@@ -46,28 +38,17 @@ tailwind.config = {
   body { font-family:'Inter',sans-serif; background:#f7f9fb; color:#0f172a; }
   .font-display { font-family:'Plus Jakarta Sans',sans-serif; }
 
-  .m-input {
-    width:100%; padding:12px 14px; border-radius:10px;
-    border:1.5px solid #dbe2ea; font-size:13px; background:#fff;
-    transition:border-color .15s, box-shadow .15s; outline:none;
-    font-weight:500; color:#0f172a;
-  }
+  .m-input { width:100%; padding:12px 14px; border-radius:10px; border:1.5px solid #dbe2ea; font-size:13px; background:#fff; transition:border-color .15s, box-shadow .15s; outline:none; font-weight:500; color:#0f172a; }
   .m-input::placeholder { color:#9aa6b2; font-weight:400; }
   .m-input:focus { border-color:#059669; box-shadow:0 0 0 3px rgba(5,150,105,.12); }
   .m-label { display:block; font-size:11.5px; font-weight:700; color:#334155; margin-bottom:6px; }
 
-  .admin-input {
-    width:100%; padding:10px 12px; border-radius:8px;
-    background:#111827; border:1px solid #273244;
-    color:#e5e7eb; font-size:12px; outline:none; font-weight:500;
-  }
+  .admin-input { width:100%; padding:10px 12px; border-radius:8px; background:#111827; border:1px solid #273244; color:#e5e7eb; font-size:12px; outline:none; font-weight:500; }
   .admin-input:focus { border-color:#10b981; }
   .admin-input option { background:#111827; color:#e5e7eb; }
+  .admin-label { display:block; font-size:11px; font-weight:600; color:#6ee7b7; margin-bottom:5px; }
 
-  .skeleton {
-    background:#eef2f6;
-    animation:pulse 1.5s infinite;
-  }
+  .skeleton { background:#eef2f6; animation:pulse 1.5s infinite; }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.55} }
 
   .badge { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; padding:3px 8px; border-radius:6px; }
@@ -77,60 +58,37 @@ tailwind.config = {
   .badge-blue { background:#e0e7ff; color:#3730a3; border:1px solid #c7d2fe; }
 
   .card { background:#fff; border:1px solid #e6ebf1; border-radius:14px; }
-  .card-flat { box-shadow:none; }
-
   .progress-track { height:8px; background:#eef2f6; border-radius:999px; overflow:hidden; }
   .progress-fill { height:100%; background:#059669; border-radius:999px; }
 
-  .modal-overlay {
-    position:fixed; inset:0; background:rgba(15,23,42,.55);
-    z-index:60; display:flex; align-items:center; justify-content:center;
-    padding:16px; overflow-y:auto;
-  }
-  .modal-card {
-    background:#fff; border-radius:16px; width:100%; max-width:480px;
-    overflow:hidden; max-height:94vh; overflow-y:auto;
-    box-shadow:0 24px 60px rgba(15,23,42,.28);
-  }
-  .modal-dark {
-    background:#0b1220; border:1px solid #1f2a3a; border-radius:16px;
-    width:100%; max-width:820px; max-height:94vh; overflow-y:auto;
-    color:#e5e7eb; box-shadow:0 24px 60px rgba(0,0,0,.6);
-  }
+  .modal-overlay { position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:60; display:flex; align-items:center; justify-content:center; padding:16px; overflow-y:auto; }
+  .modal-card { background:#fff; border-radius:16px; width:100%; max-width:480px; overflow:hidden; max-height:94vh; overflow-y:auto; box-shadow:0 24px 60px rgba(15,23,42,.28); }
+  .modal-dark { background:#0b1220; border:1px solid #1f2a3a; border-radius:16px; width:100%; max-width:820px; max-height:94vh; overflow-y:auto; color:#e5e7eb; box-shadow:0 24px 60px rgba(0,0,0,.6); }
 
   .step-dot { width:10px; height:10px; border-radius:999px; background:#e2e8f0; transition:all .2s; }
   .step-dot.active { background:#059669; }
   .step-dot.done { background:#10b981; }
 
-  .profile-upload {
-    width:88px; height:88px; border-radius:14px; margin:0 auto;
-    border:1.5px dashed #a7f3d0; background:#f0fdf4;
-    display:flex; align-items:center; justify-content:center;
-    cursor:pointer; overflow:hidden;
-  }
+  .profile-upload { width:88px; height:88px; border-radius:14px; margin:0 auto; border:1.5px dashed #a7f3d0; background:#f0fdf4; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; }
   .profile-upload:hover { border-color:#10b981; }
   .profile-upload img { width:100%; height:100%; object-fit:cover; }
 
-  .slip {
-    background:#fff; border:1.5px dashed #10b981; border-radius:14px; padding:18px;
-  }
+  .slip { background:#fff; border:1.5px dashed #10b981; border-radius:14px; padding:18px; }
 
   .seat-bar { height:10px; background:#e5e7eb; border-radius:999px; overflow:hidden; }
   .seat-fill { height:100%; background:#f59e0b; }
 
-  .flat-section { border-top:1px solid #eef2f6; }
-
-  .faculty-card {
-    background:#fff; border:1px solid #e6ebf1; border-radius:14px; overflow:hidden;
-  }
+  .faculty-card { background:#fff; border:1px solid #e6ebf1; border-radius:14px; overflow:hidden; }
   .faculty-card:hover { border-color:#a7f3d0; }
 
-  .countdown-box {
-    background:#fff; border:1px solid #e6ebf1; border-radius:8px;
-    padding:6px 10px; text-align:center; min-width:50px;
-  }
+  .countdown-box { background:#fff; border:1px solid #e6ebf1; border-radius:8px; padding:6px 10px; text-align:center; min-width:50px; }
   .countdown-box .num { font-size:18px; font-weight:800; color:#0f172a; line-height:1; font-variant-numeric:tabular-nums; }
   .countdown-box .lbl { font-size:8px; color:#64748b; text-transform:uppercase; margin-top:2px; font-weight:700; letter-spacing:.06em; }
+
+  .admin-tab { padding:9px 14px; font-size:12px; font-weight:700; border:none; border-radius:8px 8px 0 0; cursor:pointer; background:transparent; color:#94a3b8; }
+  .admin-tab.active { background:rgba(16,185,129,.15); color:#6ee7b7; }
+
+  .faculty-thumb { width:44px; height:44px; border-radius:8px; object-fit:cover; background:#1f2a3a; }
 
   ::-webkit-scrollbar { width:8px; height:8px; }
   ::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:8px; }
@@ -139,20 +97,17 @@ tailwind.config = {
 
 <body>
 
-<!-- ═══════════════ TOP STRIP ═══════════════ -->
+<!-- TOP STRIP -->
 <div class="bg-med-700 text-white text-[11px] py-1.5 px-4 text-center font-semibold">
   <i class="fas fa-fire text-amber-300 mr-1"></i>
-  Pre-Registration Open · Top 50 Batch · Offer valid till <strong>25 January 2027</strong>
+  Pre-Registration Open · Top 50 Batch · Offer valid till <strong id="topStripDeadline">25 January 2027</strong>
 </div>
 
-<!-- ═══════════════ HEADER ═══════════════ -->
+<!-- HEADER -->
 <header class="sticky top-0 z-50 bg-white border-b border-gray-200">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-
     <a href="#" class="flex items-center gap-2.5 flex-shrink-0">
-      <div class="w-9 h-9 bg-med-600 rounded-lg flex items-center justify-center">
-        <span class="text-white font-black text-base">⚕</span>
-      </div>
+      <div class="w-9 h-9 bg-med-600 rounded-lg flex items-center justify-center"><span class="text-white font-black text-base">⚕</span></div>
       <div class="leading-tight">
         <div class="font-display font-extrabold text-sm text-gray-900">THP-STARLET</div>
         <div class="text-[9px] font-bold text-med-600 tracking-widest uppercase">CUET 2027 · Offline</div>
@@ -169,18 +124,16 @@ tailwind.config = {
       <button onclick="App.openAdmin()" id="adminBtn" class="hidden bg-amber-100 hover:bg-amber-200 text-amber-700 px-3 py-1.5 rounded-md text-xs font-semibold transition flex items-center gap-1.5">
         <i class="fas fa-cog text-[10px]"></i>Admin
       </button>
-
       <button onclick="App.openAuth('signin')" id="signinBtn" class="border border-med-200 text-med-700 hover:bg-med-50 px-4 py-2 rounded-md text-xs font-semibold transition flex items-center gap-1.5">
         <i class="fas fa-sign-in-alt text-[10px]"></i>Sign In
       </button>
-
       <button onclick="App.openAuth('signup')" id="enrollBtn" class="bg-med-600 hover:bg-med-700 text-white px-4 py-2 rounded-md text-xs font-semibold transition flex items-center gap-1.5">
         <i class="fas fa-rocket text-[10px]"></i>Pre-Register
       </button>
 
       <div id="userMenu" class="hidden items-center gap-2">
         <button onclick="App.openProfile()" class="flex items-center gap-2 bg-med-50 hover:bg-med-100 px-2.5 py-1.5 rounded-full transition">
-          <img id="headerAvatar" class="w-7 h-7 rounded-full object-cover border border-med-500" alt="Profile">
+          <img id="headerAvatar" class="w-7 h-7 rounded-full object-cover border border-med-500" alt="">
           <span id="userName" class="text-xs font-semibold text-med-700">User</span>
         </button>
         <button onclick="App.logout()" class="w-8 h-8 bg-red-50 hover:bg-red-100 rounded-md flex items-center justify-center transition" title="Logout">
@@ -196,11 +149,10 @@ tailwind.config = {
     </div>
   </div>
 
-  <!-- Mobile Menu -->
   <div id="mobileMenu" class="hidden lg:hidden border-t border-gray-200 bg-white px-4 py-4">
     <div id="mobileUserInfo" class="hidden mb-4 p-3 bg-med-600 rounded-xl text-white">
       <div class="flex items-center gap-3">
-        <img id="mobileAvatar" class="w-12 h-12 rounded-full object-cover border-2 border-white/30" alt="Profile">
+        <img id="mobileAvatar" class="w-12 h-12 rounded-full object-cover border-2 border-white/30" alt="">
         <div class="flex-1 min-w-0">
           <div class="font-bold text-sm truncate" id="mobileUserName">User</div>
           <div class="text-white/80 text-[10px] truncate" id="mobileUserEmail">email</div>
@@ -212,49 +164,32 @@ tailwind.config = {
     </div>
 
     <nav class="flex flex-col gap-1.5">
-      <a href="#" class="px-3 py-2.5 rounded-lg text-sm font-semibold bg-med-50 text-med-700 flex items-center gap-3">
-        <i class="fas fa-home w-5"></i>Home
-      </a>
-      <a href="#faculty" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 flex items-center gap-3">
-        <i class="fas fa-chalkboard-teacher w-5"></i>Faculty
-      </a>
-      <a href="#seats" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 flex items-center gap-3">
-        <i class="fas fa-chair w-5"></i>Seats
-      </a>
-      <a href="#offer" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 flex items-center gap-3">
-        <i class="fas fa-gift w-5"></i>Offer
-      </a>
-      <a href="#faq" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 flex items-center gap-3">
-        <i class="fas fa-question-circle w-5"></i>FAQ
-      </a>
-      <button onclick="App.openAdmin()" id="mobileAdminBtn" class="hidden px-3 py-2.5 rounded-lg text-sm font-medium text-amber-700 bg-amber-50 text-left flex items-center gap-3">
-        <i class="fas fa-cog w-5"></i>Admin Panel
-      </button>
+      <a href="#" class="px-3 py-2.5 rounded-lg text-sm font-semibold bg-med-50 text-med-700 flex items-center gap-3"><i class="fas fa-home w-5"></i>Home</a>
+      <a href="#faculty" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 flex items-center gap-3"><i class="fas fa-chalkboard-teacher w-5"></i>Faculty</a>
+      <a href="#seats" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 flex items-center gap-3"><i class="fas fa-chair w-5"></i>Seats</a>
+      <a href="#offer" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 flex items-center gap-3"><i class="fas fa-gift w-5"></i>Offer</a>
+      <a href="#faq" class="px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50 flex items-center gap-3"><i class="fas fa-question-circle w-5"></i>FAQ</a>
+      <button onclick="App.openAdmin()" id="mobileAdminBtn" class="hidden px-3 py-2.5 rounded-lg text-sm font-medium text-amber-700 bg-amber-50 text-left flex items-center gap-3"><i class="fas fa-cog w-5"></i>Admin Panel</button>
 
       <div class="mt-3 pt-3 border-t border-gray-100 space-y-2" id="mobileAuthButtons">
-        <button onclick="App.openAuth('signup')" class="w-full bg-med-600 text-white py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2">
-          <i class="fas fa-rocket"></i>Pre-Register Now
-        </button>
-        <button onclick="App.openAuth('signin')" class="w-full border-2 border-med-200 text-med-700 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-center gap-2">
-          <i class="fas fa-sign-in-alt"></i>Sign In
-        </button>
+        <button onclick="App.openAuth('signup')" class="w-full bg-med-600 text-white py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2"><i class="fas fa-rocket"></i>Pre-Register Now</button>
+        <button onclick="App.openAuth('signin')" class="w-full border-2 border-med-200 text-med-700 py-2.5 rounded-lg font-semibold text-sm flex items-center justify-center gap-2"><i class="fas fa-sign-in-alt"></i>Sign In</button>
       </div>
     </nav>
   </div>
 </header>
 
-<!-- ═══════════════ MAIN ═══════════════ -->
 <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-8">
 
-  <!-- ── PERSONAL DASHBOARD ── -->
+  <!-- DASHBOARD -->
   <section id="personalDashboard" class="hidden card p-6">
     <div class="flex items-start justify-between flex-wrap gap-4 mb-5">
       <div class="flex items-center gap-4">
-        <img id="dashAvatar" class="w-16 h-16 rounded-xl object-cover border border-gray-200" alt="Profile">
+        <img id="dashAvatar" class="w-16 h-16 rounded-xl object-cover border border-gray-200" alt="">
         <div>
           <div class="text-gray-500 text-xs mb-0.5" id="dashTimeGreeting">Good Morning</div>
           <h1 class="text-xl sm:text-2xl font-extrabold font-display text-gray-900" id="dashGreeting">Hello, Student! 👋</h1>
-          <p class="text-gray-500 text-xs mt-1" id="dashSubtext">You are pre-registered for CUET 2027</p>
+          <p class="text-gray-500 text-xs mt-1">You are pre-registered for CUET 2027</p>
         </div>
       </div>
       <button onclick="App.openProfile()" class="border border-gray-200 hover:bg-gray-50 px-4 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-2">
@@ -264,46 +199,29 @@ tailwind.config = {
 
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
       <div class="border border-gray-200 rounded-xl p-4">
-        <div class="flex items-center justify-between mb-1.5">
-          <i class="fas fa-graduation-cap text-med-600 text-sm"></i>
-          <span class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Class</span>
-        </div>
+        <div class="flex items-center justify-between mb-1.5"><i class="fas fa-graduation-cap text-med-600 text-sm"></i><span class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Class</span></div>
         <div class="font-bold text-xl" id="dashClass">12th</div>
       </div>
       <div class="border border-gray-200 rounded-xl p-4">
-        <div class="flex items-center justify-between mb-1.5">
-          <i class="fas fa-fire text-orange-500 text-sm"></i>
-          <span class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Streak</span>
-        </div>
+        <div class="flex items-center justify-between mb-1.5"><i class="fas fa-fire text-orange-500 text-sm"></i><span class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Streak</span></div>
         <div class="font-bold text-xl" id="dashStreak">Day 1</div>
       </div>
       <div class="border border-gray-200 rounded-xl p-4">
-        <div class="flex items-center justify-between mb-1.5">
-          <i class="fas fa-trophy text-amber-500 text-sm"></i>
-          <span class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Rank</span>
-        </div>
+        <div class="flex items-center justify-between mb-1.5"><i class="fas fa-trophy text-amber-500 text-sm"></i><span class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Rank</span></div>
         <div class="font-bold text-xl" id="dashRank">#--</div>
       </div>
       <div class="border border-gray-200 rounded-xl p-4">
-        <div class="flex items-center justify-between mb-1.5">
-          <i class="fas fa-star text-emerald-600 text-sm"></i>
-          <span class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Points</span>
-        </div>
+        <div class="flex items-center justify-between mb-1.5"><i class="fas fa-star text-emerald-600 text-sm"></i><span class="text-[9px] text-gray-400 uppercase font-bold tracking-wider">Points</span></div>
         <div class="font-bold text-xl" id="dashPoints">0</div>
       </div>
     </div>
 
     <div class="border border-gray-200 rounded-xl p-4 mb-4">
       <div class="flex items-center justify-between mb-2">
-        <div class="flex items-center gap-2">
-          <i class="fas fa-chart-line text-med-600 text-sm"></i>
-          <span class="text-sm font-semibold">Referral Progress</span>
-        </div>
+        <div class="flex items-center gap-2"><i class="fas fa-chart-line text-med-600 text-sm"></i><span class="text-sm font-semibold">Referral Progress</span></div>
         <span class="text-xs font-bold text-med-600" id="dashProgressPct">0%</span>
       </div>
-      <div class="progress-track mb-2">
-        <div id="dashProgressBar" class="progress-fill" style="width:0%"></div>
-      </div>
+      <div class="progress-track mb-2"><div id="dashProgressBar" class="progress-fill" style="width:0%"></div></div>
       <div class="flex items-center justify-between text-[11px]">
         <span class="text-gray-500" id="dashProgressText">Refer 2 friends to get 100% FREE</span>
         <span class="text-med-600 font-semibold">₹4,000 → ₹0</span>
@@ -311,26 +229,14 @@ tailwind.config = {
     </div>
 
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-      <button onclick="scrollToFaculty()" class="border border-gray-200 hover:border-med-300 hover:bg-med-50 rounded-lg p-3 text-center transition">
-        <i class="fas fa-chalkboard-teacher text-gray-700 text-base mb-1"></i>
-        <div class="text-[10px] font-semibold text-gray-700">Faculty</div>
-      </button>
-      <button onclick="App.openReferralModal()" class="border border-gray-200 hover:border-med-300 hover:bg-med-50 rounded-lg p-3 text-center transition">
-        <i class="fas fa-gift text-gray-700 text-base mb-1"></i>
-        <div class="text-[10px] font-semibold text-gray-700">Refer & Earn</div>
-      </button>
-      <button onclick="document.getElementById('seats').scrollIntoView({behavior:'smooth'})" class="border border-gray-200 hover:border-med-300 hover:bg-med-50 rounded-lg p-3 text-center transition">
-        <i class="fas fa-chair text-gray-700 text-base mb-1"></i>
-        <div class="text-[10px] font-semibold text-gray-700">Seats</div>
-      </button>
-      <button onclick="App.logout()" class="border border-red-200 hover:bg-red-50 rounded-lg p-3 text-center transition">
-        <i class="fas fa-sign-out-alt text-red-600 text-base mb-1"></i>
-        <div class="text-[10px] font-semibold text-red-600">Logout</div>
-      </button>
+      <button onclick="scrollToFaculty()" class="border border-gray-200 hover:border-med-300 hover:bg-med-50 rounded-lg p-3 text-center transition"><i class="fas fa-chalkboard-teacher text-gray-700 text-base mb-1"></i><div class="text-[10px] font-semibold text-gray-700">Faculty</div></button>
+      <button onclick="App.openReferralModal()" class="border border-gray-200 hover:border-med-300 hover:bg-med-50 rounded-lg p-3 text-center transition"><i class="fas fa-gift text-gray-700 text-base mb-1"></i><div class="text-[10px] font-semibold text-gray-700">Refer & Earn</div></button>
+      <button onclick="document.getElementById('seats').scrollIntoView({behavior:'smooth'})" class="border border-gray-200 hover:border-med-300 hover:bg-med-50 rounded-lg p-3 text-center transition"><i class="fas fa-chair text-gray-700 text-base mb-1"></i><div class="text-[10px] font-semibold text-gray-700">Seats</div></button>
+      <button onclick="App.logout()" class="border border-red-200 hover:bg-red-50 rounded-lg p-3 text-center transition"><i class="fas fa-sign-out-alt text-red-600 text-base mb-1"></i><div class="text-[10px] font-semibold text-red-600">Logout</div></button>
     </div>
   </section>
 
-  <!-- ── HERO (flat) ── -->
+  <!-- HERO -->
   <section id="guestHero" class="card p-6 sm:p-10">
     <div class="max-w-3xl">
       <span class="badge badge-green mb-4"><i class="fas fa-map-marker-alt"></i>Offline Coaching · Top 50 Batch</span>
@@ -343,7 +249,7 @@ tailwind.config = {
 
       <div class="flex flex-wrap gap-3 mb-6">
         <button onclick="App.openAuth('signup')" class="bg-med-600 hover:bg-med-700 text-white px-6 py-3 rounded-lg font-bold text-sm transition flex items-center gap-2">
-          <i class="fas fa-rocket"></i>Pre-Register @ ₹4,000
+          <i class="fas fa-rocket"></i>Pre-Register @ ₹<span id="heroFee">4,000</span>
         </button>
         <button onclick="App.openAuth('signin')" class="border border-gray-300 hover:bg-gray-50 text-gray-700 px-6 py-3 rounded-lg font-semibold text-sm transition flex items-center gap-2">
           <i class="fas fa-sign-in-alt"></i>Sign In
@@ -358,7 +264,7 @@ tailwind.config = {
     </div>
   </section>
 
-  <!-- ── SEATS SECTION ── -->
+  <!-- SEATS -->
   <section id="seats" class="scroll-mt-20">
     <div class="card p-5 sm:p-6">
       <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
@@ -373,17 +279,14 @@ tailwind.config = {
         </div>
       </div>
 
-      <div class="seat-bar mb-3">
-        <div class="seat-fill" id="seatFill" style="width:16%"></div>
-      </div>
+      <div class="seat-bar mb-3"><div class="seat-fill" id="seatFill" style="width:16%"></div></div>
 
       <div class="flex items-center justify-between text-xs">
         <span class="text-gray-600 font-semibold"><span id="seatsBooked">8</span> booked</span>
-        <span class="text-gray-500">50 total seats</span>
+        <span class="text-gray-500"><span id="seatsTotal">50</span> total seats</span>
         <span class="text-gray-600 font-semibold"><span id="seatsLeft">42</span> left</span>
       </div>
 
-      <!-- Seat grid -->
       <div class="grid grid-cols-10 gap-1.5 mt-5" id="seatGrid"></div>
 
       <div class="flex items-center gap-4 mt-4 text-[10px] text-gray-500 flex-wrap">
@@ -394,45 +297,33 @@ tailwind.config = {
     </div>
   </section>
 
-  <!-- ── OFFER ── -->
+  <!-- OFFER -->
   <section id="offer" class="scroll-mt-20">
     <div class="card p-5 sm:p-6" style="background:#fffbeb; border-color:#fde68a;">
       <span class="badge badge-amber mb-3"><i class="fas fa-fire"></i>Limited Time · Valid till 25 January 2027</span>
       <h2 class="text-xl sm:text-2xl font-bold font-display text-gray-900 mb-2">
         Refer & Earn — Get up to <span class="text-med-600">100% FREE</span>
       </h2>
-      <p class="text-sm text-gray-600 mb-5">Base fees ₹4,000. Bring friends and your fee drops.</p>
+      <p class="text-sm text-gray-600 mb-5">Base fees ₹<span id="offerBaseFee">4,000</span>. Bring friends and your fee drops.</p>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div class="bg-white border border-gray-200 rounded-xl p-4">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">No Referral</span>
-            <i class="fas fa-user text-gray-400 text-xs"></i>
-          </div>
-          <div class="text-2xl font-extrabold font-display text-gray-900">₹4,000</div>
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">No Referral</span><i class="fas fa-user text-gray-400 text-xs"></i></div>
+          <div class="text-2xl font-extrabold font-display text-gray-900">₹<span id="tier1Fee">4,000</span></div>
           <div class="text-[11px] text-gray-500 mt-1">Full fees</div>
         </div>
-
         <div class="bg-white border-2 border-amber-300 rounded-xl p-4">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-700">1 Referral</span>
-            <i class="fas fa-user-plus text-amber-600 text-xs"></i>
-          </div>
-          <div class="text-2xl font-extrabold font-display text-gray-900">₹2,000</div>
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[10px] font-bold uppercase tracking-widest text-amber-700">1 Referral</span><i class="fas fa-user-plus text-amber-600 text-xs"></i></div>
+          <div class="text-2xl font-extrabold font-display text-gray-900">₹<span id="tier2Fee">2,000</span></div>
           <div class="text-[11px] text-amber-700 font-bold mt-1">50% OFF</div>
         </div>
-
         <div class="bg-white border-2 border-emerald-300 rounded-xl p-4">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-med-700">2 Referrals</span>
-            <i class="fas fa-crown text-med-600 text-xs"></i>
-          </div>
-          <div class="text-2xl font-extrabold font-display text-gray-900">₹0</div>
+          <div class="flex items-center justify-between mb-1.5"><span class="text-[10px] font-bold uppercase tracking-widest text-med-700">2 Referrals</span><i class="fas fa-crown text-med-600 text-xs"></i></div>
+          <div class="text-2xl font-extrabold font-display text-gray-900">₹<span id="tier3Fee">0</span></div>
           <div class="text-[11px] text-med-700 font-bold mt-1">100% FREE</div>
         </div>
       </div>
 
-      <!-- Countdown -->
       <div class="mt-5 pt-4 border-t border-amber-200 flex items-center justify-between flex-wrap gap-3">
         <div>
           <div class="text-[10px] uppercase tracking-widest font-bold text-gray-500 mb-1.5">Offer ends in</div>
@@ -455,7 +346,7 @@ tailwind.config = {
     </div>
   </section>
 
-  <!-- ── FACULTY ── -->
+  <!-- FACULTY -->
   <section id="faculty" class="scroll-mt-20">
     <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
       <div>
@@ -463,139 +354,50 @@ tailwind.config = {
         <h2 class="text-xl sm:text-2xl font-bold font-display text-gray-900">Meet Your Teachers</h2>
         <p class="text-xs text-gray-500 mt-0.5">CUET specialists · BHU · DU · AU admission experts</p>
       </div>
-      <span class="text-xs text-gray-400 font-semibold">6 teachers</span>
+      <span class="text-xs text-gray-400 font-semibold" id="facultyCountLabel">6 teachers</span>
     </div>
 
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="facultyContainer"></div>
   </section>
 
-  <!-- ── WHY THP ── -->
+  <!-- WHY -->
   <section class="card p-5 sm:p-6">
     <span class="badge badge-green mb-3"><i class="fas fa-star"></i>Why THP-STARLET</span>
     <h2 class="text-xl sm:text-2xl font-bold font-display text-gray-900 mb-4">Offline coaching, real results</h2>
-
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-      <div class="border border-gray-200 rounded-xl p-4">
-        <div class="w-9 h-9 bg-med-100 rounded-lg flex items-center justify-center mb-2">
-          <i class="fas fa-user-md text-med-700 text-sm"></i>
-        </div>
-        <div class="font-bold text-sm mb-1">CUET Specialists</div>
-        <div class="text-[11px] text-gray-500">6 expert teachers for all subjects</div>
-      </div>
-      <div class="border border-gray-200 rounded-xl p-4">
-        <div class="w-9 h-9 bg-med-100 rounded-lg flex items-center justify-center mb-2">
-          <i class="fas fa-users text-med-700 text-sm"></i>
-        </div>
-        <div class="font-bold text-sm mb-1">Top 50 Batch</div>
-        <div class="text-[11px] text-gray-500">Small batch, personal attention</div>
-      </div>
-      <div class="border border-gray-200 rounded-xl p-4">
-        <div class="w-9 h-9 bg-med-100 rounded-lg flex items-center justify-center mb-2">
-          <i class="fas fa-map-marker-alt text-med-700 text-sm"></i>
-        </div>
-        <div class="font-bold text-sm mb-1">Offline Classroom</div>
-        <div class="text-[11px] text-gray-500">Face-to-face learning, no online</div>
-      </div>
-      <div class="border border-gray-200 rounded-xl p-4">
-        <div class="w-9 h-9 bg-med-100 rounded-lg flex items-center justify-center mb-2">
-          <i class="fas fa-gift text-med-700 text-sm"></i>
-        </div>
-        <div class="font-bold text-sm mb-1">Refer 2 → FREE</div>
-        <div class="text-[11px] text-gray-500">₹4,000 → ₹2,000 → ₹0</div>
-      </div>
+      <div class="border border-gray-200 rounded-xl p-4"><div class="w-9 h-9 bg-med-100 rounded-lg flex items-center justify-center mb-2"><i class="fas fa-user-md text-med-700 text-sm"></i></div><div class="font-bold text-sm mb-1">CUET Specialists</div><div class="text-[11px] text-gray-500">Expert teachers for all subjects</div></div>
+      <div class="border border-gray-200 rounded-xl p-4"><div class="w-9 h-9 bg-med-100 rounded-lg flex items-center justify-center mb-2"><i class="fas fa-users text-med-700 text-sm"></i></div><div class="font-bold text-sm mb-1">Top 50 Batch</div><div class="text-[11px] text-gray-500">Small batch, personal attention</div></div>
+      <div class="border border-gray-200 rounded-xl p-4"><div class="w-9 h-9 bg-med-100 rounded-lg flex items-center justify-center mb-2"><i class="fas fa-map-marker-alt text-med-700 text-sm"></i></div><div class="font-bold text-sm mb-1">Offline Classroom</div><div class="text-[11px] text-gray-500">Face-to-face learning</div></div>
+      <div class="border border-gray-200 rounded-xl p-4"><div class="w-9 h-9 bg-med-100 rounded-lg flex items-center justify-center mb-2"><i class="fas fa-gift text-med-700 text-sm"></i></div><div class="font-bold text-sm mb-1">Refer 2 → FREE</div><div class="text-[11px] text-gray-500">₹4,000 → ₹2,000 → ₹0</div></div>
     </div>
   </section>
 
-  <!-- ── FAQ ── -->
+  <!-- FAQ -->
   <section id="faq" class="scroll-mt-20 card p-5 sm:p-6">
     <span class="badge badge-blue mb-3"><i class="fas fa-question-circle"></i>FAQ</span>
     <h2 class="text-xl sm:text-2xl font-bold font-display text-gray-900 mb-4">Frequently Asked Questions</h2>
-
-    <div class="divide-y divide-gray-100" id="faqContainer">
-      <div class="faq-item py-3">
-        <button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between">
-          <span class="font-semibold text-sm text-gray-900">How does the referral discount work?</span>
-          <i class="fas fa-plus text-med-600 text-xs"></i>
-        </button>
-        <div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">
-          Base fees ₹4,000. Bring 1 friend → ₹2,000 (50% off). Bring 2 friends → ₹0 (100% free). Referral must complete their own pre-registration.
-        </div>
-      </div>
-
-      <div class="faq-item py-3">
-        <button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between">
-          <span class="font-semibold text-sm text-gray-900">When does the offer expire?</span>
-          <i class="fas fa-plus text-med-600 text-xs"></i>
-        </button>
-        <div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">
-          Valid only till <strong>25 January 2027</strong>. After that, standard ₹4,000 applies with no referral discounts.
-        </div>
-      </div>
-
-      <div class="faq-item py-3">
-        <button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between">
-          <span class="font-semibold text-sm text-gray-900">Is this online or offline coaching?</span>
-          <i class="fas fa-plus text-med-600 text-xs"></i>
-        </button>
-        <div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">
-          This is <strong>offline classroom coaching</strong>. No online live classes. Top 50 batch with face-to-face teaching.
-        </div>
-      </div>
-
-      <div class="faq-item py-3">
-        <button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between">
-          <span class="font-semibold text-sm text-gray-900">How many seats are available?</span>
-          <i class="fas fa-plus text-med-600 text-xs"></i>
-        </button>
-        <div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">
-          Only <strong>50 seats total</strong>. Around 8 already booked. First come, first served.
-        </div>
-      </div>
-
-      <div class="faq-item py-3">
-        <button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between">
-          <span class="font-semibold text-sm text-gray-900">What payment methods are accepted?</span>
-          <i class="fas fa-plus text-med-600 text-xs"></i>
-        </button>
-        <div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">
-          UPI, credit/debit cards, net banking, and wallets via Razorpay. All payments are secure.
-        </div>
-      </div>
-
-      <div class="faq-item py-3">
-        <button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between">
-          <span class="font-semibold text-sm text-gray-900">Will I get a payment slip?</span>
-          <i class="fas fa-plus text-med-600 text-xs"></i>
-        </button>
-        <div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">
-          Yes. After successful payment, you get a downloadable slip with QR code, plus confirmation via email & SMS.
-        </div>
-      </div>
+    <div class="divide-y divide-gray-100">
+      <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">How does the referral discount work?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">Base fees ₹4,000. Bring 1 friend → ₹2,000 (50% off). Bring 2 friends → ₹0 (100% free). Referral must complete their own pre-registration.</div></div>
+      <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">When does the offer expire?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">Valid only till <strong>25 January 2027</strong>. After that, standard ₹4,000 applies with no referral discounts.</div></div>
+      <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">Is this online or offline coaching?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">This is <strong>offline classroom coaching</strong>. No online live classes. Top 50 batch with face-to-face teaching.</div></div>
+      <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">How many seats are available?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">Only <strong>50 seats total</strong>. Around 8 already booked. First come, first served.</div></div>
+      <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">What payment methods are accepted?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">UPI, credit/debit cards, net banking, and wallets via Razorpay.</div></div>
+      <div class="faq-item py-3"><button onclick="App.toggleFaq(this)" class="w-full text-left flex items-center justify-between"><span class="font-semibold text-sm text-gray-900">Will I get a payment slip?</span><i class="fas fa-plus text-med-600 text-xs"></i></button><div class="faq-a hidden text-xs text-gray-600 mt-2 leading-relaxed">Yes. After successful payment, you get a downloadable slip with QR code, plus confirmation via email & SMS.</div></div>
     </div>
   </section>
 
 </main>
 
-<!-- ═══════════════ FOOTER ═══════════════ -->
 <footer class="mt-10 border-t border-gray-200 py-8 px-6 bg-white">
   <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
     <div>
       <div class="flex items-center gap-2 mb-2">
-        <div class="w-8 h-8 bg-med-600 rounded-md flex items-center justify-center">
-          <span class="text-white font-black text-sm">⚕</span>
-        </div>
-        <div>
-          <div class="font-display font-extrabold text-sm">THP-STARLET</div>
-          <div class="text-[9px] font-bold text-med-600 tracking-widest uppercase">CUET 2027</div>
-        </div>
+        <div class="w-8 h-8 bg-med-600 rounded-md flex items-center justify-center"><span class="text-white font-black text-sm">⚕</span></div>
+        <div><div class="font-display font-extrabold text-sm">THP-STARLET</div><div class="text-[9px] font-bold text-med-600 tracking-widest uppercase">CUET 2027</div></div>
       </div>
       <p class="text-xs text-gray-500">Offline coaching · Top 50 batch.</p>
-      <div class="mt-2 text-xs text-gray-600">
-        <i class="fas fa-phone mr-2 text-med-600"></i>
-        <a href="tel:+919648837922" class="hover:text-med-600">+91 96488 37922</a>
-      </div>
+      <div class="mt-2 text-xs text-gray-600"><i class="fas fa-phone mr-2 text-med-600"></i><a href="tel:+919648837922" class="hover:text-med-600">+91 96488 37922</a></div>
     </div>
-
     <div>
       <div class="font-bold text-sm mb-2">Quick Links</div>
       <div class="flex flex-col gap-1.5 text-xs text-gray-600">
@@ -605,91 +407,54 @@ tailwind.config = {
         <a href="#faq" class="hover:text-med-600">FAQ</a>
       </div>
     </div>
-
-    <div>
-      <div class="font-bold text-sm mb-2">Offer Validity</div>
-      <p class="text-xs text-gray-500">Refer & Earn valid till <strong class="text-med-600">25 January 2027</strong>.</p>
-    </div>
+    <div><div class="font-bold text-sm mb-2">Offer Validity</div><p class="text-xs text-gray-500">Refer & Earn valid till <strong class="text-med-600">25 January 2027</strong>.</p></div>
   </div>
-
-  <div class="max-w-6xl mx-auto mt-6 pt-5 border-t border-gray-100 text-center text-[11px] text-gray-400">
-    © 2027 THP-STARLET · CUET Pre-Registration Portal
-  </div>
+  <div class="max-w-6xl mx-auto mt-6 pt-5 border-t border-gray-100 text-center text-[11px] text-gray-400">© 2027 THP-STARLET · CUET Pre-Registration Portal</div>
 </footer>
 
-<!-- ═══════════════ AUTH MODAL ═══════════════ -->
+<!-- AUTH MODAL -->
 <div id="authModal" class="modal-overlay hidden">
   <div class="modal-card">
     <div class="bg-med-600 p-5 text-white relative">
-      <button onclick="App.closeAuth()" class="absolute top-3 right-3 w-8 h-8 bg-white/20 hover:bg-white/30 rounded-md flex items-center justify-center transition">
-        <i class="fas fa-times text-xs"></i>
-      </button>
+      <button onclick="App.closeAuth()" class="absolute top-3 right-3 w-8 h-8 bg-white/20 hover:bg-white/30 rounded-md flex items-center justify-center transition"><i class="fas fa-times text-xs"></i></button>
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
-          <span class="text-xl">⚕</span>
-        </div>
-        <div>
-          <div class="font-display font-extrabold text-base">THP CUET 2027</div>
-          <div class="text-white/80 text-[10px]">Pre-Registration Portal</div>
-        </div>
+        <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center"><span class="text-xl">⚕</span></div>
+        <div><div class="font-display font-extrabold text-base">THP CUET 2027</div><div class="text-white/80 text-[10px]">Pre-Registration Portal</div></div>
       </div>
     </div>
 
     <div class="p-5 pb-2">
       <div class="flex gap-1 bg-gray-100 rounded-lg p-1">
-        <button id="tabSignin" onclick="App.switchAuthTab('signin')" class="flex-1 py-2 rounded-md text-xs font-bold text-gray-500 transition">
-          Sign In
-        </button>
-        <button id="tabSignup" onclick="App.switchAuthTab('signup')" class="flex-1 py-2 rounded-md text-xs font-bold bg-med-600 text-white transition">
-          Register
-        </button>
+        <button id="tabSignin" onclick="App.switchAuthTab('signin')" class="flex-1 py-2 rounded-md text-xs font-bold text-gray-500 transition">Sign In</button>
+        <button id="tabSignup" onclick="App.switchAuthTab('signup')" class="flex-1 py-2 rounded-md text-xs font-bold bg-med-600 text-white transition">Register</button>
       </div>
     </div>
 
-    <!-- SIGN IN -->
     <div id="signinView" class="px-5 pb-6 hidden">
-      <div class="text-center mb-4">
-        <h3 class="text-lg font-bold font-display text-gray-900">Welcome Back</h3>
-        <p class="text-xs text-gray-500 mt-1">Sign in to continue</p>
-      </div>
+      <div class="text-center mb-4"><h3 class="text-lg font-bold font-display text-gray-900">Welcome Back</h3><p class="text-xs text-gray-500 mt-1">Sign in to continue</p></div>
       <div class="space-y-3">
         <div><label class="m-label">Email *</label><input type="email" id="signinEmail" class="m-input" placeholder="you@example.com"></div>
         <div><label class="m-label">Password *</label><input type="password" id="signinPassword" class="m-input" placeholder="Your password"></div>
       </div>
-      <button onclick="App.signIn()" id="signinSubmitBtn" class="w-full mt-4 bg-med-600 hover:bg-med-700 text-white py-3 rounded-lg font-bold text-sm transition flex items-center justify-center gap-2">
-        <i class="fas fa-sign-in-alt"></i>Sign In
-      </button>
-      <div class="text-center mt-3">
-        <button onclick="App.switchAuthTab('signup')" class="text-xs text-med-600 font-semibold">New here? Register →</button>
-      </div>
+      <button onclick="App.signIn()" id="signinSubmitBtn" class="w-full mt-4 bg-med-600 hover:bg-med-700 text-white py-3 rounded-lg font-bold text-sm transition flex items-center justify-center gap-2"><i class="fas fa-sign-in-alt"></i>Sign In</button>
+      <div class="text-center mt-3"><button onclick="App.switchAuthTab('signup')" class="text-xs text-med-600 font-semibold">New here? Register →</button></div>
     </div>
 
-    <!-- SIGN UP -->
     <div id="signupView" class="px-5 pb-6">
       <div class="flex justify-center gap-2 pt-3 pb-3" id="stepIndicator">
-        <div class="step-dot active" id="stepDot1"></div>
-        <div class="step-dot" id="stepDot2"></div>
-        <div class="step-dot" id="stepDot3"></div>
+        <div class="step-dot active" id="stepDot1"></div><div class="step-dot" id="stepDot2"></div><div class="step-dot" id="stepDot3"></div>
       </div>
 
       <!-- STEP 1 -->
       <div id="step1">
-        <div class="text-center mb-4">
-          <h3 class="text-lg font-bold font-display text-gray-900">Create Profile</h3>
-          <p class="text-xs text-gray-500 mt-1">Step 1 of 3</p>
-        </div>
-
+        <div class="text-center mb-4"><h3 class="text-lg font-bold font-display text-gray-900">Create Profile</h3><p class="text-xs text-gray-500 mt-1">Step 1 of 3</p></div>
         <div class="mb-4">
           <div class="profile-upload" onclick="document.getElementById('profileInput').click()">
-            <img id="profilePreview" class="hidden" alt="Profile">
-            <div id="profilePlaceholder" class="text-center">
-              <i class="fas fa-camera text-med-500 text-xl mb-1"></i>
-              <div class="text-[10px] text-gray-500 font-medium">Upload</div>
-            </div>
+            <img id="profilePreview" class="hidden" alt="">
+            <div id="profilePlaceholder" class="text-center"><i class="fas fa-camera text-med-500 text-xl mb-1"></i><div class="text-[10px] text-gray-500 font-medium">Upload</div></div>
             <input type="file" id="profileInput" accept="image/*" class="hidden" onchange="App.handleProfileImage(event)">
           </div>
         </div>
-
         <div class="space-y-3">
           <div><label class="m-label">Full Name *</label><input type="text" id="regName" class="m-input" placeholder="Rahul Sharma"></div>
           <div><label class="m-label">Email *</label><input type="email" id="regEmail" class="m-input" placeholder="you@example.com"></div>
@@ -699,27 +464,18 @@ tailwind.config = {
           </div>
           <div><label class="m-label">Target Year</label><select id="regTarget" class="m-input"><option value="CUET 2027" selected>CUET 2027</option><option value="CUET 2028">CUET 2028</option></select></div>
         </div>
-
-        <button onclick="App.goToStep(2)" class="w-full mt-4 bg-med-600 hover:bg-med-700 text-white py-3 rounded-lg font-bold text-sm transition flex items-center justify-center gap-2">
-          Continue <i class="fas fa-arrow-right text-xs"></i>
-        </button>
+        <button onclick="App.goToStep(2)" class="w-full mt-4 bg-med-600 hover:bg-med-700 text-white py-3 rounded-lg font-bold text-sm transition flex items-center justify-center gap-2">Continue <i class="fas fa-arrow-right text-xs"></i></button>
       </div>
 
       <!-- STEP 2 -->
       <div id="step2" class="hidden">
-        <div class="text-center mb-4">
-          <h3 class="text-lg font-bold font-display text-gray-900">Secure Account</h3>
-          <p class="text-xs text-gray-500 mt-1">Step 2 of 3</p>
-        </div>
-
+        <div class="text-center mb-4"><h3 class="text-lg font-bold font-display text-gray-900">Secure Account</h3><p class="text-xs text-gray-500 mt-1">Step 2 of 3</p></div>
         <div class="space-y-3">
           <div>
             <label class="m-label">Password *</label>
             <input type="password" id="regPassword" class="m-input" placeholder="Min 6 chars" oninput="App.checkStrength(this.value)">
             <div class="flex gap-1 mt-2">
-              <div class="h-1 flex-1 bg-gray-200 rounded" id="strengthBar1"></div>
-              <div class="h-1 flex-1 bg-gray-200 rounded" id="strengthBar2"></div>
-              <div class="h-1 flex-1 bg-gray-200 rounded" id="strengthBar3"></div>
+              <div class="h-1 flex-1 bg-gray-200 rounded" id="strengthBar1"></div><div class="h-1 flex-1 bg-gray-200 rounded" id="strengthBar2"></div><div class="h-1 flex-1 bg-gray-200 rounded" id="strengthBar3"></div>
             </div>
           </div>
           <div>
@@ -733,34 +489,21 @@ tailwind.config = {
             <div id="referralMsg" class="text-[11px] mt-1.5 font-semibold"></div>
           </div>
         </div>
-
         <div class="flex gap-3 mt-4">
-          <button onclick="App.goToStep(1)" class="flex-1 py-3 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm transition">
-            <i class="fas fa-arrow-left mr-1"></i>Back
-          </button>
-          <button onclick="App.goToStep(3)" class="flex-1 py-3 rounded-lg bg-med-600 hover:bg-med-700 text-white font-bold text-sm transition">
-            Continue <i class="fas fa-arrow-right ml-1"></i>
-          </button>
+          <button onclick="App.goToStep(1)" class="flex-1 py-3 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm transition"><i class="fas fa-arrow-left mr-1"></i>Back</button>
+          <button onclick="App.goToStep(3)" class="flex-1 py-3 rounded-lg bg-med-600 hover:bg-med-700 text-white font-bold text-sm transition">Continue <i class="fas fa-arrow-right ml-1"></i></button>
         </div>
       </div>
 
       <!-- STEP 3 -->
       <div id="step3" class="hidden">
-        <div class="text-center mb-4">
-          <h3 class="text-lg font-bold font-display text-gray-900">Complete Payment</h3>
-          <p class="text-xs text-gray-500 mt-1">Step 3 of 3</p>
-        </div>
+        <div class="text-center mb-4"><h3 class="text-lg font-bold font-display text-gray-900">Complete Payment</h3><p class="text-xs text-gray-500 mt-1">Step 3 of 3</p></div>
 
         <div class="bg-med-50 border border-med-200 rounded-xl p-4 mb-4">
           <div class="flex justify-between items-center pb-3 border-b border-med-200 mb-3">
             <div class="flex items-center gap-2">
-              <div class="w-9 h-9 bg-white rounded-lg flex items-center justify-center">
-                <i class="fas fa-crown text-amber-500 text-sm"></i>
-              </div>
-              <div>
-                <div class="font-bold text-gray-900 text-sm">CUET 2027 Offline</div>
-                <div class="text-[10px] text-gray-500">Top 50 Batch · Pre-Registration</div>
-              </div>
+              <div class="w-9 h-9 bg-white rounded-lg flex items-center justify-center"><i class="fas fa-crown text-amber-500 text-sm"></i></div>
+              <div><div class="font-bold text-gray-900 text-sm">CUET 2027 Offline</div><div class="text-[10px] text-gray-500">Top 50 Batch · Pre-Registration</div></div>
             </div>
             <div class="text-right">
               <div id="finalAmount" class="text-2xl font-extrabold text-med-700">₹4,000</div>
@@ -769,17 +512,14 @@ tailwind.config = {
           </div>
           <ul class="text-xs text-gray-700 space-y-1.5">
             <li><i class="fas fa-check-circle text-med-600 mr-2"></i>Offline classroom coaching (Top 50 batch)</li>
-            <li><i class="fas fa-check-circle text-med-600 mr-2"></i>All subjects · 6 expert teachers</li>
+            <li><i class="fas fa-check-circle text-med-600 mr-2"></i>All subjects · expert teachers</li>
             <li><i class="fas fa-check-circle text-med-600 mr-2"></i>Study material + mock tests</li>
           </ul>
         </div>
 
         <div class="bg-gray-50 rounded-lg p-3 mb-4 flex items-center gap-3">
           <div id="summaryAvatar" class="w-10 h-10 bg-med-600 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">?</div>
-          <div class="flex-1 min-w-0">
-            <div class="font-bold text-gray-900 text-xs truncate" id="summaryName">—</div>
-            <div class="text-[10px] text-gray-500 truncate" id="summaryEmail">—</div>
-          </div>
+          <div class="flex-1 min-w-0"><div class="font-bold text-gray-900 text-xs truncate" id="summaryName">—</div><div class="text-[10px] text-gray-500 truncate" id="summaryEmail">—</div></div>
         </div>
 
         <div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5 mb-3 text-[11px] text-amber-800 font-semibold">
@@ -788,44 +528,28 @@ tailwind.config = {
         </div>
 
         <div class="flex gap-3">
-          <button onclick="App.goToStep(2)" class="flex-1 py-3 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm transition">
-            <i class="fas fa-arrow-left mr-1"></i>Back
-          </button>
-          <button id="payNowBtn" onclick="App.startPayment()" class="flex-1 py-3 rounded-lg bg-med-600 hover:bg-med-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
-            <i class="fas fa-credit-card"></i>Pay <span id="payBtnAmount">₹4,000</span>
-          </button>
+          <button onclick="App.goToStep(2)" class="flex-1 py-3 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm transition"><i class="fas fa-arrow-left mr-1"></i>Back</button>
+          <button id="payNowBtn" onclick="App.startPayment()" class="flex-1 py-3 rounded-lg bg-med-600 hover:bg-med-700 text-white font-bold text-sm transition flex items-center justify-center gap-2"><i class="fas fa-credit-card"></i>Pay <span id="payBtnAmount">₹4,000</span></button>
         </div>
 
         <div class="mt-3 pt-3 border-t border-gray-100 text-center">
           <div class="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1.5">Secure payments via Razorpay</div>
-          <div class="flex items-center justify-center gap-3 text-gray-400 text-lg">
-            <i class="fab fa-cc-visa"></i>
-            <i class="fab fa-cc-mastercard"></i>
-            <i class="fas fa-mobile-alt text-base"></i>
-            <i class="fas fa-university text-base"></i>
-          </div>
+          <div class="flex items-center justify-center gap-3 text-gray-400 text-lg"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fas fa-mobile-alt text-base"></i><i class="fas fa-university text-base"></i></div>
         </div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════ PROFILE MODAL ═══════════════ -->
+<!-- PROFILE MODAL -->
 <div id="profileModal" class="modal-overlay hidden">
   <div class="modal-card">
     <div class="p-5">
-      <div class="flex justify-end">
-        <button onclick="App.closeProfile()" class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-md flex items-center justify-center transition">
-          <i class="fas fa-times text-xs text-gray-500"></i>
-        </button>
-      </div>
-      <div class="text-center mb-4">
-        <h3 class="text-lg font-bold font-display text-gray-900">My Profile</h3>
-      </div>
+      <div class="flex justify-end"><button onclick="App.closeProfile()" class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-md flex items-center justify-center transition"><i class="fas fa-times text-xs text-gray-500"></i></button></div>
+      <div class="text-center mb-4"><h3 class="text-lg font-bold font-display text-gray-900">My Profile</h3></div>
       <div class="flex justify-center mb-4">
         <div class="profile-upload" onclick="document.getElementById('editProfileInput').click()">
-          <img id="editProfilePreview" alt="Profile">
-          <input type="file" id="editProfileInput" accept="image/*" class="hidden" onchange="App.handleEditImage(event)">
+          <img id="editProfilePreview" alt=""><input type="file" id="editProfileInput" accept="image/*" class="hidden" onchange="App.handleEditImage(event)">
         </div>
       </div>
       <div class="space-y-3">
@@ -837,150 +561,141 @@ tailwind.config = {
           <div><label class="m-label">Target</label><select id="editTarget" class="m-input"><option value="CUET 2027">CUET 2027</option><option value="CUET 2028">CUET 2028</option></select></div>
         </div>
         <div class="bg-med-50 border border-med-200 rounded-lg p-3 flex items-center gap-3">
-          <div class="w-10 h-10 bg-amber-400 rounded-lg flex items-center justify-center">
-            <i class="fas fa-crown text-white text-sm"></i>
-          </div>
-          <div>
-            <div class="font-bold text-med-700 text-sm">Pre-Registered ✨</div>
-            <div class="text-[10px] text-med-600">Valid till CUET 2027</div>
-          </div>
+          <div class="w-10 h-10 bg-amber-400 rounded-lg flex items-center justify-center"><i class="fas fa-crown text-white text-sm"></i></div>
+          <div><div class="font-bold text-med-700 text-sm">Pre-Registered ✨</div><div class="text-[10px] text-med-600">Valid till CUET 2027</div></div>
         </div>
-        <button onclick="App.saveProfile()" id="saveProfileBtn" class="w-full bg-med-600 hover:bg-med-700 text-white py-3 rounded-lg font-bold text-sm transition">
-          <i class="fas fa-save mr-1"></i>Save Changes
-        </button>
+        <button onclick="App.saveProfile()" id="saveProfileBtn" class="w-full bg-med-600 hover:bg-med-700 text-white py-3 rounded-lg font-bold text-sm transition"><i class="fas fa-save mr-1"></i>Save Changes</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════ REFERRAL MODAL ═══════════════ -->
+<!-- REFERRAL MODAL -->
 <div id="referralModal" class="modal-overlay hidden">
   <div class="modal-card">
     <div class="p-5">
       <div class="flex justify-between items-start mb-4">
-        <div>
-          <h3 class="text-lg font-bold font-display text-gray-900">Refer & Earn</h3>
-          <p class="text-xs text-gray-500 mt-1">Bring friends → reduce your fee</p>
-        </div>
-        <button onclick="App.closeReferralModal()" class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-md flex items-center justify-center transition">
-          <i class="fas fa-times text-xs text-gray-500"></i>
-        </button>
+        <div><h3 class="text-lg font-bold font-display text-gray-900">Refer & Earn</h3><p class="text-xs text-gray-500 mt-1">Bring friends → reduce your fee</p></div>
+        <button onclick="App.closeReferralModal()" class="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-md flex items-center justify-center transition"><i class="fas fa-times text-xs text-gray-500"></i></button>
       </div>
 
       <div class="bg-med-50 border border-med-200 rounded-xl p-4 mb-4 text-center">
         <div class="text-[10px] font-bold text-med-700 uppercase tracking-widest mb-1">Your Referral Code</div>
         <div id="myReferralCode" class="text-2xl font-extrabold font-display text-med-700 tracking-widest">—</div>
-        <button onclick="App.copyReferral()" class="mt-3 bg-med-600 hover:bg-med-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition">
-          <i class="fas fa-copy mr-1"></i>Copy Code
-        </button>
+        <button onclick="App.copyReferral()" class="mt-3 bg-med-600 hover:bg-med-700 text-white px-4 py-2 rounded-lg text-xs font-bold transition"><i class="fas fa-copy mr-1"></i>Copy Code</button>
       </div>
 
       <div class="space-y-2 mb-4">
-        <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 bg-gray-200 rounded-md flex items-center justify-center"><i class="fas fa-user text-gray-600 text-xs"></i></div>
-            <div>
-              <div class="font-bold text-xs">0 Referrals</div>
-              <div class="text-[10px] text-gray-500">Full price ₹4,000</div>
-            </div>
-          </div>
-          <span class="text-xs font-bold text-gray-600">₹4,000</span>
-        </div>
-        <div class="flex items-center justify-between p-3 rounded-lg bg-amber-50 border border-amber-200">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 bg-amber-100 rounded-md flex items-center justify-center"><i class="fas fa-user-plus text-amber-600 text-xs"></i></div>
-            <div>
-              <div class="font-bold text-xs">1 Referral</div>
-              <div class="text-[10px] text-gray-500">50% OFF</div>
-            </div>
-          </div>
-          <span class="text-xs font-bold text-amber-600">₹2,000</span>
-        </div>
-        <div class="flex items-center justify-between p-3 rounded-lg bg-emerald-50 border border-emerald-200">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 bg-emerald-100 rounded-md flex items-center justify-center"><i class="fas fa-crown text-emerald-600 text-xs"></i></div>
-            <div>
-              <div class="font-bold text-xs">2 Referrals</div>
-              <div class="text-[10px] text-gray-500">100% FREE</div>
-            </div>
-          </div>
-          <span class="text-xs font-bold text-emerald-600">₹0</span>
-        </div>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-gray-50"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-gray-200 rounded-md flex items-center justify-center"><i class="fas fa-user text-gray-600 text-xs"></i></div><div><div class="font-bold text-xs">0 Referrals</div><div class="text-[10px] text-gray-500">Full price ₹4,000</div></div></div><span class="text-xs font-bold text-gray-600">₹4,000</span></div>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-amber-50 border border-amber-200"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-amber-100 rounded-md flex items-center justify-center"><i class="fas fa-user-plus text-amber-600 text-xs"></i></div><div><div class="font-bold text-xs">1 Referral</div><div class="text-[10px] text-gray-500">50% OFF</div></div></div><span class="text-xs font-bold text-amber-600">₹2,000</span></div>
+        <div class="flex items-center justify-between p-3 rounded-lg bg-emerald-50 border border-emerald-200"><div class="flex items-center gap-2"><div class="w-8 h-8 bg-emerald-100 rounded-md flex items-center justify-center"><i class="fas fa-crown text-emerald-600 text-xs"></i></div><div><div class="font-bold text-xs">2 Referrals</div><div class="text-[10px] text-gray-500">100% FREE</div></div></div><span class="text-xs font-bold text-emerald-600">₹0</span></div>
       </div>
 
-      <button onclick="App.shareReferral()" class="w-full bg-med-600 hover:bg-med-700 text-white py-3 rounded-lg font-bold text-sm transition flex items-center justify-center gap-2">
-        <i class="fab fa-whatsapp"></i>Share on WhatsApp
-      </button>
+      <button onclick="App.shareReferral()" class="w-full bg-med-600 hover:bg-med-700 text-white py-3 rounded-lg font-bold text-sm transition flex items-center justify-center gap-2"><i class="fab fa-whatsapp"></i>Share on WhatsApp</button>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════ SLIP MODAL ═══════════════ -->
+<!-- SLIP MODAL -->
 <div id="slipModal" class="modal-overlay hidden">
   <div class="modal-card">
     <div class="p-5">
       <div class="text-center mb-4">
-        <div class="w-14 h-14 bg-med-600 rounded-full flex items-center justify-center mx-auto mb-2">
-          <i class="fas fa-check text-white text-xl"></i>
-        </div>
+        <div class="w-14 h-14 bg-med-600 rounded-full flex items-center justify-center mx-auto mb-2"><i class="fas fa-check text-white text-xl"></i></div>
         <h3 class="text-lg font-bold font-display text-gray-900">Pre-Registration Done! 🎉</h3>
         <p class="text-xs text-gray-500 mt-1">Your payment was successful</p>
       </div>
-
       <div class="slip mb-3" id="slipContent"></div>
-
-      <p class="text-[11px] text-med-700 bg-med-50 rounded-md p-2 mb-3 text-center font-semibold">
-        <i class="fas fa-envelope mr-1"></i>
-        Confirmation sent to your email & mobile (SMS)
-      </p>
-
+      <p class="text-[11px] text-med-700 bg-med-50 rounded-md p-2 mb-3 text-center font-semibold"><i class="fas fa-envelope mr-1"></i>Confirmation sent to your email & mobile (SMS)</p>
       <div class="flex gap-2">
-        <button onclick="App.downloadSlip()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-2.5 rounded-lg font-bold text-xs transition">
-          <i class="fas fa-download mr-1"></i>Download
-        </button>
-        <button onclick="App.closeSlip()" class="flex-1 bg-med-600 hover:bg-med-700 text-white py-2.5 rounded-lg font-bold text-xs transition">
-          Go to Dashboard →
-        </button>
+        <button onclick="App.downloadSlip()" class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 py-2.5 rounded-lg font-bold text-xs transition"><i class="fas fa-download mr-1"></i>Download</button>
+        <button onclick="App.closeSlip()" class="flex-1 bg-med-600 hover:bg-med-700 text-white py-2.5 rounded-lg font-bold text-xs transition">Go to Dashboard →</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════ ADMIN MODAL ═══════════════ -->
+<!-- ADMIN MODAL -->
 <div id="adminModal" class="modal-overlay hidden" style="align-items:flex-start;">
   <div class="modal-dark">
     <div class="flex items-center justify-between p-5 border-b border-gray-800">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 bg-med-600 rounded-lg flex items-center justify-center">
-          <i class="fas fa-cog text-white text-sm"></i>
-        </div>
-        <div>
-          <div class="font-bold text-sm text-white">Admin Panel</div>
-          <div class="text-[10px] text-gray-400">Manage Registrations</div>
-        </div>
+        <div class="w-9 h-9 bg-med-600 rounded-lg flex items-center justify-center"><i class="fas fa-cog text-white text-sm"></i></div>
+        <div><div class="font-bold text-sm text-white">Admin Panel</div><div class="text-[10px] text-gray-400">Manage everything</div></div>
       </div>
-      <button onclick="App.closeAdmin()" class="w-8 h-8 bg-gray-800 hover:bg-gray-700 rounded-md text-gray-400 transition">
-        <i class="fas fa-times text-xs"></i>
-      </button>
+      <button onclick="App.closeAdmin()" class="w-8 h-8 bg-gray-800 hover:bg-gray-700 rounded-md text-gray-400 transition"><i class="fas fa-times text-xs"></i></button>
     </div>
 
-    <div class="p-5">
+    <div class="flex gap-1 px-5 pt-4 border-b border-gray-800 overflow-x-auto">
+      <button onclick="App.adminTab('registrations')" id="tabReg" class="admin-tab active whitespace-nowrap"><i class="fas fa-users mr-1"></i>Registrations</button>
+      <button onclick="App.adminTab('faculty')" id="tabFac" class="admin-tab whitespace-nowrap"><i class="fas fa-chalkboard-teacher mr-1"></i>Faculty</button>
+      <button onclick="App.adminTab('settings')" id="tabSet" class="admin-tab whitespace-nowrap"><i class="fas fa-sliders-h mr-1"></i>Settings</button>
+    </div>
+
+    <!-- REGISTRATIONS -->
+    <div id="adminRegView" class="p-5">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-sm font-semibold text-white flex items-center gap-2">
-          <i class="fas fa-users text-med-400"></i>
-          Pre-Registrations
-        </h3>
-        <span class="text-[10px] text-gray-400 font-semibold" id="adminUserCount">0</span>
+        <h3 class="text-sm font-semibold text-white flex items-center gap-2"><i class="fas fa-users text-med-400"></i>Pre-Registrations</h3>
+        <div class="flex items-center gap-3">
+          <span class="text-[10px] text-gray-400 font-semibold" id="adminUserCount">0</span>
+          <button onclick="App.loadAdminData()" class="text-[10px] bg-gray-800 hover:bg-gray-700 text-gray-300 px-2 py-1 rounded"><i class="fas fa-sync-alt mr-1"></i>Refresh</button>
+        </div>
       </div>
       <div id="adminUsersList" class="flex flex-col gap-2"></div>
+    </div>
+
+    <!-- FACULTY -->
+    <div id="adminFacView" class="p-5 hidden">
+      <div class="border border-gray-800 rounded-xl p-4 mb-5 bg-gray-900/40">
+        <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2"><i class="fas fa-plus-circle text-med-400"></i><span id="facFormTitle">Add Faculty</span></h3>
+        <input type="hidden" id="facId">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="admin-label">Name *</label><input type="text" id="facName" class="admin-input" placeholder="Mohit Sir"></div>
+          <div><label class="admin-label">Subject *</label><input type="text" id="facSubject" class="admin-input" placeholder="Chemistry / Biology"></div>
+          <div><label class="admin-label">Tag</label><input type="text" id="facTag" class="admin-input" placeholder="CUET Specialist"></div>
+          <div><label class="admin-label">Photo URL</label><input type="url" id="facImg" class="admin-input" placeholder="https://..."></div>
+        </div>
+        <div class="mt-3">
+          <label class="admin-label">Or upload photo (ImgBB)</label>
+          <input type="file" id="facUpload" accept="image/*" class="admin-input" onchange="App.uploadFacultyPhoto(event)">
+          <div class="text-[10px] text-gray-500 mt-1">Upload ho jaayega, URL auto-fill ho jayega.</div>
+        </div>
+        <div class="flex gap-2 mt-4">
+          <button onclick="App.saveFaculty()" class="flex-1 bg-med-600 hover:bg-med-700 text-white py-2.5 rounded-lg text-xs font-bold transition"><i class="fas fa-save mr-1"></i><span id="facSaveText">Save Faculty</span></button>
+          <button onclick="App.resetFacultyForm()" class="px-4 py-2.5 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg text-xs"><i class="fas fa-undo"></i></button>
+        </div>
+      </div>
+
+      <h3 class="text-sm font-semibold text-white mb-2 flex items-center gap-2"><i class="fas fa-list text-med-400"></i>Existing Faculty <span class="ml-auto text-[10px] text-gray-500" id="facCount">0</span></h3>
+      <div id="adminFacultyList" class="flex flex-col gap-2"></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="adminSetView" class="p-5 hidden">
+      <div class="border border-gray-800 rounded-xl p-4 mb-4 bg-gray-900/40">
+        <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2"><i class="fas fa-sliders-h text-med-400"></i>Portal Settings</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="admin-label">Base Fee (₹)</label><input type="number" id="setBaseFee" class="admin-input" value="4000"></div>
+          <div><label class="admin-label">Offer Deadline</label><input type="date" id="setDeadline" class="admin-input" value="2027-01-25"></div>
+          <div><label class="admin-label">Total Seats</label><input type="number" id="setTotalSeats" class="admin-input" value="50"></div>
+          <div><label class="admin-label">Already Booked Seats</label><input type="number" id="setBookedSeats" class="admin-input" value="8"></div>
+        </div>
+        <button onclick="App.saveSettings()" class="mt-4 w-full bg-med-600 hover:bg-med-700 text-white py-2.5 rounded-lg text-xs font-bold transition"><i class="fas fa-save mr-1"></i>Save Settings</button>
+      </div>
+
+      <div class="border border-gray-800 rounded-xl p-4 bg-gray-900/40">
+        <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2"><i class="fas fa-user-shield text-med-400"></i>Admin Access</h3>
+        <p class="text-[11px] text-gray-400 mb-3">Admin panel sirf in emails ko dikhega. Multiple emails comma se separate karo.</p>
+        <input type="text" id="setAdminEmails" class="admin-input" placeholder="admin@example.com, you@example.com">
+        <button onclick="App.saveAdminEmails()" class="mt-3 w-full bg-med-600 hover:bg-med-700 text-white py-2.5 rounded-lg text-xs font-bold transition"><i class="fas fa-save mr-1"></i>Save Admin Emails</button>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- ═══════════════ SCRIPT ═══════════════ -->
 <script>
 /* ═══════════════════════════════════════════════
-   FIREBASE CONFIG (neet-d6d95)
+   FIREBASE (neet-d6d95)
 ═══════════════════════════════════════════════ */
 const firebaseConfig = {
   apiKey: "AIzaSyASP6S4EE4p40LBrzrTW8CBcKRmPo-lrck",
@@ -1002,10 +717,11 @@ try {
 /* ═══════════════════════════════════════════════
    CONFIG
 ═══════════════════════════════════════════════ */
-const CONFIG = {
+let CONFIG = {
   BASE_FEE: 4000,
   OFFER_DEADLINE: new Date("2027-01-25T23:59:59"),
-  ADMIN_EMAILS: ["admin@thp-starlet.com"],
+  ADMIN_EMAILS: ["mgbhaukali@gmail.com"],   // 🔐 Admin email
+  ADMIN_PASSWORD: "mohit@786",              // 🔐 Admin password (auto-use)
   RAZORPAY_KEY: "rzp_live_T7tknhqLrGXKDS",
   IMGBB_KEY: "53fb01955a45c5462724b8f7d238500a",
   WHATSAPP_GROUP: "https://chat.whatsapp.com/HbSNkHQ3xAIF7SVk9VX4AJ",
@@ -1013,21 +729,15 @@ const CONFIG = {
   BOOKED_SEATS: 8
 };
 
-/* ═══════════════════════════════════════════════
-   FACULTY (as per your list)
-═══════════════════════════════════════════════ */
-const FACULTY = [
-  { name:"Mohit Sir",  subject:"Chemistry / Biology",       tag:"CUET Specialist",  img:"https://ui-avatars.com/api/?name=Mohit&background=059669&color=fff&size=200" },
-  { name:"Rohit Sir",  subject:"History / Civics / Art",    tag:"CUET Specialist",  img:"https://ui-avatars.com/api/?name=Rohit&background=059669&color=fff&size=200" },
-  { name:"Akash Sir",  subject:"Commerce",                   tag:"CUET Specialist",  img:"https://ui-avatars.com/api/?name=Akash&background=059669&color=fff&size=200" },
-  { name:"Shivam Sir", subject:"Maths / Physics",           tag:"CUET Specialist",  img:"https://ui-avatars.com/api/?name=Shivam&background=059669&color=fff&size=200" },
-  { name:"Kajal Maam", subject:"General Aptitude / Reasoning", tag:"CUET Specialist", img:"https://ui-avatars.com/api/?name=Kajal&background=059669&color=fff&size=200" },
-  { name:"Satyam Sir", subject:"Language (Hindi & English)", tag:"CUET Specialist", img:"https://ui-avatars.com/api/?name=Satyam&background=059669&color=fff&size=200" }
+const DEFAULT_FACULTY = [
+  { id:"f1", name:"Mohit Sir",  subject:"Chemistry / Biology",         tag:"CUET Specialist", img:"https://ui-avatars.com/api/?name=Mohit&background=059669&color=fff&size=200" },
+  { id:"f2", name:"Rohit Sir",  subject:"History / Civics / Art",      tag:"CUET Specialist", img:"https://ui-avatars.com/api/?name=Rohit&background=059669&color=fff&size=200" },
+  { id:"f3", name:"Akash Sir",  subject:"Commerce",                     tag:"CUET Specialist", img:"https://ui-avatars.com/api/?name=Akash&background=059669&color=fff&size=200" },
+  { id:"f4", name:"Shivam Sir", subject:"Maths / Physics",             tag:"CUET Specialist", img:"https://ui-avatars.com/api/?name=Shivam&background=059669&color=fff&size=200" },
+  { id:"f5", name:"Kajal Maam", subject:"General Aptitude / Reasoning",tag:"CUET Specialist", img:"https://ui-avatars.com/api/?name=Kajal&background=059669&color=fff&size=200" },
+  { id:"f6", name:"Satyam Sir", subject:"Language (Hindi & English)",  tag:"CUET Specialist", img:"https://ui-avatars.com/api/?name=Satyam&background=059669&color=fff&size=200" }
 ];
 
-/* ═══════════════════════════════════════════════
-   APP
-═══════════════════════════════════════════════ */
 const App = {
   currentUser: null,
   userProfile: null,
@@ -1037,14 +747,18 @@ const App = {
   editImage: null,
   isAdmin: false,
   registrationsCache: [],
+  facultyCache: [],
   pendingDiscount: 0,
   referralCount: 0,
   bookedSeats: CONFIG.BOOKED_SEATS,
 
   async init() {
+    await this.loadSettings();
+    await this.loadFaculty();
     this.renderFaculty();
     this.renderSeatGrid();
     this.startOfferCountdown();
+    this.applySettingsToUI();
     this.loadSeatCount();
 
     if (FIREBASE_READY) {
@@ -1074,23 +788,69 @@ const App = {
     icon.classList.toggle("fa-times");
   },
 
+  /* ── SETTINGS ─────────────────────────────── */
+  async loadSettings() {
+    if (!FIREBASE_READY) return;
+    try {
+      const doc = await db.collection("cuetSettings").doc("global").get();
+      if (doc.exists) {
+        const s = doc.data();
+        if (s.baseFee) CONFIG.BASE_FEE = s.baseFee;
+        if (s.deadline) CONFIG.OFFER_DEADLINE = new Date(s.deadline + "T23:59:59");
+        if (s.totalSeats) CONFIG.TOTAL_SEATS = s.totalSeats;
+        if (typeof s.bookedSeats === "number") {
+          CONFIG.BOOKED_SEATS = s.bookedSeats;
+          this.bookedSeats = s.bookedSeats;
+        }
+        if (Array.isArray(s.adminEmails) && s.adminEmails.length) CONFIG.ADMIN_EMAILS = s.adminEmails;
+      }
+    } catch (e) { console.warn(e); }
+  },
+
+  applySettingsToUI() {
+    document.getElementById("heroFee").textContent = CONFIG.BASE_FEE.toLocaleString("en-IN");
+    document.getElementById("offerBaseFee").textContent = CONFIG.BASE_FEE.toLocaleString("en-IN");
+    document.getElementById("tier1Fee").textContent = CONFIG.BASE_FEE.toLocaleString("en-IN");
+    document.getElementById("tier2Fee").textContent = Math.max(0, CONFIG.BASE_FEE - 2000).toLocaleString("en-IN");
+    document.getElementById("tier3Fee").textContent = "0";
+    document.getElementById("seatsTotal").textContent = CONFIG.TOTAL_SEATS;
+  },
+
+  /* ── FACULTY ──────────────────────────────── */
+  async loadFaculty() {
+    let list = [];
+    if (FIREBASE_READY) {
+      try {
+        const snap = await db.collection("cuetFaculty").orderBy("order","asc").get();
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+      } catch (e) { console.warn(e); }
+    }
+    if (!list.length) {
+      const saved = localStorage.getItem("cuetFacultyLocal");
+      if (saved) list = JSON.parse(saved);
+    }
+    if (!list.length) list = DEFAULT_FACULTY;
+    this.facultyCache = list;
+    document.getElementById("facultyCountLabel").textContent = list.length + " teachers";
+  },
+
   renderFaculty() {
     const c = document.getElementById("facultyContainer");
-    c.innerHTML = FACULTY.map(f => `
+    c.innerHTML = this.facultyCache.map(f => `
       <div class="faculty-card">
         <div class="aspect-square overflow-hidden bg-gray-100">
-          <img src="${f.img}" alt="${f.name}" class="w-full h-full object-cover">
+          <img src="${f.img}" alt="${f.name}" class="w-full h-full object-cover" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(f.name||'T')}&background=059669&color=fff'">
         </div>
         <div class="p-3">
           <div class="font-bold text-xs text-gray-900 truncate">${f.name}</div>
           <div class="text-[10px] text-med-600 font-semibold mt-0.5 leading-snug">${f.subject}</div>
-          <div class="text-[9px] text-gray-400 mt-1">${f.tag}</div>
+          <div class="text-[9px] text-gray-400 mt-1">${f.tag || ""}</div>
         </div>
       </div>
     `).join("");
   },
 
-  /* ── SEATS ─────────────────────────────────── */
+  /* ── SEATS ────────────────────────────────── */
   renderSeatGrid() {
     const grid = document.getElementById("seatGrid");
     const booked = this.bookedSeats;
@@ -1108,7 +868,7 @@ const App = {
 
   updateSeatUI() {
     const booked = this.bookedSeats;
-    const left = CONFIG.TOTAL_SEATS - booked;
+    const left = Math.max(0, CONFIG.TOTAL_SEATS - booked);
     document.getElementById("seatsBooked").textContent = booked;
     document.getElementById("seatsLeft").textContent = left;
     document.getElementById("seatsLeftBig").textContent = left;
@@ -1125,7 +885,7 @@ const App = {
     } catch (e) { /* silent */ }
   },
 
-  /* ── OFFER COUNTDOWN ───────────────────────── */
+  /* ── OFFER COUNTDOWN ──────────────────────── */
   startOfferCountdown() {
     const update = () => {
       const now = new Date();
@@ -1154,7 +914,7 @@ const App = {
   },
 
   /* ═══════════════════════════════════════════
-     AUTH MODAL
+     AUTH
   ═══════════════════════════════════════════ */
   openAuth(mode) {
     document.getElementById("authModal").classList.remove("hidden");
@@ -1173,41 +933,29 @@ const App = {
     const signupView = document.getElementById("signupView");
 
     if (mode === "signin") {
-      tabSignin.classList.add("bg-med-600","text-white");
-      tabSignin.classList.remove("text-gray-500");
-      tabSignup.classList.remove("bg-med-600","text-white");
-      tabSignup.classList.add("text-gray-500");
-      signinView.classList.remove("hidden");
-      signupView.classList.add("hidden");
+      tabSignin.classList.add("bg-med-600","text-white"); tabSignin.classList.remove("text-gray-500");
+      tabSignup.classList.remove("bg-med-600","text-white"); tabSignup.classList.add("text-gray-500");
+      signinView.classList.remove("hidden"); signupView.classList.add("hidden");
     } else {
-      tabSignup.classList.add("bg-med-600","text-white");
-      tabSignup.classList.remove("text-gray-500");
-      tabSignin.classList.remove("bg-med-600","text-white");
-      tabSignin.classList.add("text-gray-500");
-      signupView.classList.remove("hidden");
-      signinView.classList.add("hidden");
+      tabSignup.classList.add("bg-med-600","text-white"); tabSignup.classList.remove("text-gray-500");
+      tabSignin.classList.remove("bg-med-600","text-white"); tabSignin.classList.add("text-gray-500");
+      signupView.classList.remove("hidden"); signinView.classList.add("hidden");
     }
   },
 
   goToStep(n) {
     if (n === 2 && !this.validateStep1()) return;
     if (n === 3 && !this.validateStep2()) return;
-
     this.currentStep = n;
     document.getElementById("step1").classList.toggle("hidden", n !== 1);
     document.getElementById("step2").classList.toggle("hidden", n !== 2);
     document.getElementById("step3").classList.toggle("hidden", n !== 3);
-
     [1,2,3].forEach(i => {
       const dot = document.getElementById("stepDot"+i);
       dot.classList.toggle("active", i === n);
       dot.classList.toggle("done", i < n);
     });
-
-    if (n === 3) {
-      this.updateSummary();
-      this.updateAmount();
-    }
+    if (n === 3) { this.updateSummary(); this.updateAmount(); }
   },
 
   validateStep1() {
@@ -1219,7 +967,6 @@ const App = {
     if (!/^\d{10}$/.test(phone)) { alert("Mobile must be 10 digits"); return false; }
     return true;
   },
-
   validateStep2() {
     const p1 = document.getElementById("regPassword").value;
     const p2 = document.getElementById("regPassword2").value;
@@ -1227,7 +974,6 @@ const App = {
     if (p1 !== p2) { alert("Passwords do not match"); return false; }
     return true;
   },
-
   checkStrength(v) {
     const bars = [document.getElementById("strengthBar1"), document.getElementById("strengthBar2"), document.getElementById("strengthBar3")];
     let score = 0;
@@ -1235,9 +981,7 @@ const App = {
     if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
     if (/\d/.test(v) && /[^a-zA-Z0-9]/.test(v)) score++;
     const colors = ["bg-red-500","bg-amber-500","bg-med-600"];
-    bars.forEach((b,i) => {
-      b.className = "h-1 flex-1 rounded " + (i < score ? colors[score-1] : "bg-gray-200");
-    });
+    bars.forEach((b,i) => { b.className = "h-1 flex-1 rounded " + (i < score ? colors[score-1] : "bg-gray-200"); });
   },
   checkMatch() {
     const p1 = document.getElementById("regPassword").value;
@@ -1259,9 +1003,7 @@ const App = {
       if (FIREBASE_READY) {
         const snap = await db.collection("users").where("referralCode","==",code).limit(1).get();
         valid = !snap.empty;
-      } else {
-        valid = code.startsWith("THP");
-      }
+      } else valid = code.startsWith("THP");
       if (valid) {
         msg.textContent = "✓ Valid referral! ₹2,000 discount unlocked.";
         msg.className = "text-[11px] mt-1.5 font-semibold text-med-600";
@@ -1278,47 +1020,38 @@ const App = {
     }
   },
 
-  /* ── IMAGE UPLOAD via ImgBB ───────────────── */
-  handleProfileImage(ev) {
-    const file = ev.target.files[0];
-    if (!file) return;
-    if (file.size > 2 * 1024 * 1024) { alert("Image must be under 2MB"); return; }
+  async uploadToImgBB(base64) {
+    try {
+      const formData = new FormData();
+      formData.append("image", base64.split(",")[1]);
+      const res = await fetch(`https://api.imgbb.com/1/upload?key=${CONFIG.IMGBB_KEY}`, { method:"POST", body: formData });
+      const data = await res.json();
+      return data.success ? data.data.url : null;
+    } catch (e) { return null; }
+  },
+
+  async handleProfileImage(ev) {
+    const file = ev.target.files[0]; if (!file) return;
+    if (file.size > 2*1024*1024) { alert("Image must be under 2MB"); return; }
     const reader = new FileReader();
     reader.onload = async (e) => {
       const preview = document.getElementById("profilePreview");
-      preview.src = e.target.result;
-      preview.classList.remove("hidden");
+      preview.src = e.target.result; preview.classList.remove("hidden");
       document.getElementById("profilePlaceholder").classList.add("hidden");
-      // upload to imgbb
-      try {
-        const formData = new FormData();
-        formData.append("image", e.target.result.split(",")[1]);
-        const res = await fetch(`https://api.imgbb.com/1/upload?key=${CONFIG.IMGBB_KEY}`, { method:"POST", body: formData });
-        const data = await res.json();
-        if (data.success) this.profileImage = data.data.url;
-        else this.profileImage = e.target.result;
-      } catch (err) {
-        this.profileImage = e.target.result; // fallback base64
-      }
+      const url = await this.uploadToImgBB(e.target.result);
+      this.profileImage = url || e.target.result;
     };
     reader.readAsDataURL(file);
   },
 
-  handleEditImage(ev) {
-    const file = ev.target.files[0];
-    if (!file) return;
-    if (file.size > 2 * 1024 * 1024) { alert("Image must be under 2MB"); return; }
+  async handleEditImage(ev) {
+    const file = ev.target.files[0]; if (!file) return;
+    if (file.size > 2*1024*1024) { alert("Image must be under 2MB"); return; }
     const reader = new FileReader();
     reader.onload = async (e) => {
       document.getElementById("editProfilePreview").src = e.target.result;
-      try {
-        const formData = new FormData();
-        formData.append("image", e.target.result.split(",")[1]);
-        const res = await fetch(`https://api.imgbb.com/1/upload?key=${CONFIG.IMGBB_KEY}`, { method:"POST", body: formData });
-        const data = await res.json();
-        if (data.success) this.editImage = data.data.url;
-        else this.editImage = e.target.result;
-      } catch (err) { this.editImage = e.target.result; }
+      const url = await this.uploadToImgBB(e.target.result);
+      this.editImage = url || e.target.result;
     };
     reader.readAsDataURL(file);
   },
@@ -1340,53 +1073,41 @@ const App = {
       const orig = document.getElementById("originalAmount");
       orig.classList.remove("hidden");
       orig.textContent = "₹" + CONFIG.BASE_FEE.toLocaleString("en-IN");
-    } else {
-      document.getElementById("originalAmount").classList.add("hidden");
-    }
+    } else document.getElementById("originalAmount").classList.add("hidden");
     const btn = document.getElementById("payNowBtn");
-    if (final === 0) {
-      btn.innerHTML = '<i class="fas fa-gift"></i>Claim 100% FREE';
-    } else {
-      btn.innerHTML = `<i class="fas fa-credit-card"></i>Pay <span>₹${final.toLocaleString("en-IN")}</span>`;
-    }
+    if (final === 0) btn.innerHTML = '<i class="fas fa-gift"></i>Claim 100% FREE';
+    else btn.innerHTML = `<i class="fas fa-credit-card"></i>Pay <span>₹${final.toLocaleString("en-IN")}</span>`;
   },
 
   /* ═══════════════════════════════════════════
-     PAYMENT (Razorpay)
+     PAYMENT
   ═══════════════════════════════════════════ */
   async startPayment() {
     if (!this.validateStep1() || !this.validateStep2()) { this.goToStep(1); return; }
-
     const amount = Math.max(0, CONFIG.BASE_FEE - this.pendingDiscount);
     const name = document.getElementById("regName").value.trim();
     const email = document.getElementById("regEmail").value.trim();
     const phone = document.getElementById("regPhone").value.trim();
     const refCode = document.getElementById("referralCode").value.trim().toUpperCase();
-
     const btn = document.getElementById("payNowBtn");
     const originalHTML = btn.innerHTML;
 
-    // 100% free
+    // If admin email is registering, use admin password
+    const isAdminEmail = CONFIG.ADMIN_EMAILS.includes(email.toLowerCase());
+    const effectivePwd = isAdminEmail ? CONFIG.ADMIN_PASSWORD : document.getElementById("regPassword").value;
+
     if (amount === 0) {
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Processing...';
+      btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Processing...';
       try {
         await this.completeRegistration({
-          name, email, phone,
-          amountPaid: 0, discount: CONFIG.BASE_FEE,
-          paymentId: "FREE-" + Date.now(),
-          referralCode: refCode
+          name, email, phone, amountPaid: 0, discount: CONFIG.BASE_FEE,
+          paymentId: "FREE-" + Date.now(), referralCode: refCode, effectivePwd
         });
-      } catch (e) {
-        btn.disabled = false;
-        btn.innerHTML = originalHTML;
-        alert("Something went wrong: " + e.message);
-      }
+      } catch (e) { btn.disabled = false; btn.innerHTML = originalHTML; alert("Error: " + e.message); }
       return;
     }
 
     if (typeof Razorpay === "undefined") { alert("Razorpay SDK not loaded"); return; }
-
     const options = {
       key: CONFIG.RAZORPAY_KEY,
       amount: amount * 100,
@@ -1396,33 +1117,25 @@ const App = {
       image: "https://ui-avatars.com/api/?name=THP&background=059669&color=fff&size=128",
       handler: async (response) => {
         try {
-          btn.disabled = true;
-          btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Saving...';
+          btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Saving...';
           await this.completeRegistration({
-            name, email, phone,
-            amountPaid: amount,
-            discount: CONFIG.BASE_FEE - amount,
-            paymentId: response.razorpay_payment_id,
-            referralCode: refCode
+            name, email, phone, amountPaid: amount, discount: CONFIG.BASE_FEE - amount,
+            paymentId: response.razorpay_payment_id, referralCode: refCode, effectivePwd
           });
-        } catch (e) {
-          btn.disabled = false;
-          btn.innerHTML = originalHTML;
-          alert("Registration failed: " + e.message);
-        }
+        } catch (e) { btn.disabled = false; btn.innerHTML = originalHTML; alert("Failed: " + e.message); }
       },
       prefill: { name, email, contact: phone },
       theme: { color: "#059669" },
       modal: { ondismiss: () => { btn.disabled = false; btn.innerHTML = originalHTML; } }
     };
-
     new Razorpay(options).open();
   },
 
   async completeRegistration(data) {
-    const pwd = document.getElementById("regPassword").value;
     const cls = document.getElementById("regClass").value;
     const target = document.getElementById("regTarget").value;
+    const isAdminEmail = CONFIG.ADMIN_EMAILS.includes(data.email.toLowerCase());
+    const pwd = data.effectivePwd || document.getElementById("regPassword").value;
 
     let uid;
     if (FIREBASE_READY) {
@@ -1438,26 +1151,17 @@ const App = {
     } else uid = "demo-" + Date.now();
 
     const myRefCode = "THP" + uid.slice(0, 6).toUpperCase();
-
     const registration = {
-      uid,
-      name: data.name,
-      email: data.email,
-      phone: data.phone,
-      class: cls,
-      target,
+      uid, name: data.name, email: data.email, phone: data.phone,
+      class: cls, target,
       profileImage: this.profileImage || "",
-      amountPaid: data.amountPaid,
-      discount: data.discount,
-      paymentId: data.paymentId,
-      referredBy: data.referralCode || "",
-      referralCode: myRefCode,
-      paymentStatus: "paid",
+      amountPaid: data.amountPaid, discount: data.discount,
+      paymentId: data.paymentId, referredBy: data.referralCode || "",
+      referralCode: myRefCode, paymentStatus: "paid",
       registeredAt: firebase.firestore ? firebase.firestore.FieldValue.serverTimestamp() : new Date().toISOString(),
       offerValidTill: "2027-01-25",
-      streak: 1,
-      points: 500,
-      rank: 1
+      streak: 1, points: 500, rank: 1,
+      role: isAdminEmail ? "admin" : "student"
     };
 
     if (FIREBASE_READY) {
@@ -1468,16 +1172,14 @@ const App = {
         profileImage: this.profileImage || "",
         referralCode: myRefCode,
         referredBy: data.referralCode || "",
-        role: CONFIG.ADMIN_EMAILS.includes(data.email) ? "admin" : "student",
+        role: isAdminEmail ? "admin" : "student",
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
 
       if (data.referralCode) {
-        const refSnap = await db.collection("users")
-          .where("referralCode","==",data.referralCode).limit(1).get();
+        const refSnap = await db.collection("users").where("referralCode","==",data.referralCode).limit(1).get();
         if (!refSnap.empty) {
-          const refUid = refSnap.docs[0].id;
-          await db.collection("users").doc(refUid).update({
+          await db.collection("users").doc(refSnap.docs[0].id).update({
             referralCount: firebase.firestore.FieldValue.increment(1)
           });
         }
@@ -1490,25 +1192,20 @@ const App = {
 
     this.bookedSeats = Math.min(CONFIG.TOTAL_SEATS, this.bookedSeats + 1);
     this.renderSeatGrid();
-
     this.showSlip(registration);
     this.currentUser = { uid, email: data.email };
     this.userProfile = registration;
     this.showLoggedInUI();
   },
 
-  /* ── SLIP ─────────────────────────────────── */
   showSlip(reg) {
     const date = new Date().toLocaleString("en-IN");
-    const slipEl = document.getElementById("slipContent");
-    slipEl.innerHTML = `
+    document.getElementById("slipContent").innerHTML = `
       <div class="text-center mb-3">
         <div class="font-display font-extrabold text-base text-gray-900">THP-STARLET</div>
         <div class="text-[10px] text-med-600 font-bold tracking-widest">CUET 2027 · OFFLINE COACHING</div>
       </div>
-      <div class="flex justify-center mb-3">
-        <div id="slipQR"></div>
-      </div>
+      <div class="flex justify-center mb-3"><div id="slipQR"></div></div>
       <table class="w-full text-xs">
         <tr><td class="py-1.5 text-gray-500">Name</td><td class="text-right font-bold text-gray-900">${reg.name}</td></tr>
         <tr><td class="py-1.5 text-gray-500">Email</td><td class="text-right font-semibold text-gray-900 text-[11px]">${reg.email}</td></tr>
@@ -1521,23 +1218,16 @@ const App = {
         ${reg.discount > 0 ? `<tr><td class="py-1 text-amber-600 text-[11px]">Referral Discount</td><td class="text-right text-amber-600 text-[11px] font-bold">-₹${reg.discount.toLocaleString("en-IN")}</td></tr>` : ""}
       </table>
       <div class="mt-3 pt-2.5 border-t border-dashed border-med-300 text-center text-[10px] text-gray-500">
-        Registered on ${date}<br>
-        <span class="text-amber-600 font-bold">Offer valid till 25 January 2027</span>
+        Registered on ${date}<br><span class="text-amber-600 font-bold">Offer valid till 25 January 2027</span>
       </div>
     `;
-
     setTimeout(() => {
       const qrEl = document.getElementById("slipQR");
       if (qrEl && typeof QRCode !== "undefined") {
         qrEl.innerHTML = "";
-        new QRCode(qrEl, {
-          text: `THP-CUET2027|${reg.paymentId}|${reg.email}|₹${reg.amountPaid}|${reg.referralCode}`,
-          width: 84, height: 84,
-          colorDark: "#064e3b", colorLight: "#ffffff"
-        });
+        new QRCode(qrEl, { text:`THP-CUET2027|${reg.paymentId}|${reg.email}|₹${reg.amountPaid}|${reg.referralCode}`, width:84, height:84, colorDark:"#064e3b", colorLight:"#ffffff" });
       }
     }, 50);
-
     document.getElementById("slipModal").classList.remove("hidden");
   },
   closeSlip() {
@@ -1550,9 +1240,7 @@ const App = {
     const blob = new Blob([content], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url;
-    a.download = "THP-CUET2027-Slip.txt";
-    a.click();
+    a.href = url; a.download = "THP-CUET2027-Slip.txt"; a.click();
     URL.revokeObjectURL(url);
   },
 
@@ -1560,31 +1248,43 @@ const App = {
      SIGN IN
   ═══════════════════════════════════════════ */
   async signIn() {
-    const email = document.getElementById("signinEmail").value.trim();
-    const pwd = document.getElementById("signinPassword").value;
-    if (!email || !pwd) { alert("Please enter email and password"); return; }
+    const email = document.getElementById("signinEmail").value.trim().toLowerCase();
+    const pwdInput = document.getElementById("signinPassword").value;
+    if (!email || !pwdInput) { alert("Please enter email and password"); return; }
+
+    // 🔐 Admin ke liye password force karo
+    const isAdminEmail = CONFIG.ADMIN_EMAILS.includes(email);
+    const effectivePwd = isAdminEmail ? CONFIG.ADMIN_PASSWORD : pwdInput;
 
     const btn = document.getElementById("signinSubmitBtn");
     const orig = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Signing in...';
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Signing in...';
 
     try {
       if (FIREBASE_READY) {
-        const cred = await auth.signInWithEmailAndPassword(email, pwd);
+        let cred;
+        try {
+          cred = await auth.signInWithEmailAndPassword(email, effectivePwd);
+        } catch (e) {
+          // Admin pehli baar sign in kar raha hai — auto-create
+          if (isAdminEmail && (e.code === "auth/user-not-found" || e.code === "auth/invalid-credential")) {
+            cred = await auth.createUserWithEmailAndPassword(email, effectivePwd);
+          } else throw e;
+        }
         this.currentUser = cred.user;
         await this.loadUserProfile(cred.user.uid);
       } else {
         this.currentUser = { uid: "demo", email };
-        this.userProfile = { name: "Demo Student", email, phone: "9876543210", class: "12th", target: "CUET 2027" };
+        this.userProfile = {
+          name: isAdminEmail ? "Admin" : "Demo Student",
+          email, phone: "9876543210", class: "12th", target: "CUET 2027",
+          role: isAdminEmail ? "admin" : "student"
+        };
       }
-      this.closeAuth();
-      this.showLoggedInUI();
-      btn.disabled = false;
-      btn.innerHTML = orig;
+      this.closeAuth(); this.showLoggedInUI();
+      btn.disabled = false; btn.innerHTML = orig;
     } catch (e) {
-      btn.disabled = false;
-      btn.innerHTML = orig;
+      btn.disabled = false; btn.innerHTML = orig;
       alert("Sign in failed: " + e.message);
     }
   },
@@ -1596,12 +1296,15 @@ const App = {
         if (doc.exists) this.userProfile = doc.data();
       }
       if (!this.userProfile) {
+        const email = (this.currentUser?.email || "").toLowerCase();
+        const isAdminEmail = CONFIG.ADMIN_EMAILS.includes(email);
         this.userProfile = {
-          name: this.currentUser?.email?.split("@")[0] || "Student",
+          name: isAdminEmail ? "Admin" : (this.currentUser?.email?.split("@")[0] || "Student"),
           email: this.currentUser?.email || "",
           phone: "", class: "12th", target: "CUET 2027",
           referralCode: "THP" + (uid || "").slice(0,6).toUpperCase(),
-          points: 500, streak: 1, rank: 1
+          points: 500, streak: 1, rank: 1,
+          role: isAdminEmail ? "admin" : "student"
         };
       }
     } catch (e) { console.warn(e); }
@@ -1649,10 +1352,9 @@ const App = {
       "Refer friends to unlock discounts";
 
     const hr = new Date().getHours();
-    document.getElementById("dashTimeGreeting").textContent =
-      hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening";
+    document.getElementById("dashTimeGreeting").textContent = hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening";
 
-    const isAdmin = CONFIG.ADMIN_EMAILS.includes(p.email || "");
+    const isAdmin = CONFIG.ADMIN_EMAILS.includes((p.email || "").toLowerCase());
     this.isAdmin = isAdmin;
     document.getElementById("adminBtn")?.classList.toggle("hidden", !isAdmin);
     document.getElementById("mobileAdminBtn")?.classList.toggle("hidden", !isAdmin);
@@ -1673,14 +1375,10 @@ const App = {
 
   async logout() {
     try { if (FIREBASE_READY) await auth.signOut(); } catch (e) { /* silent */ }
-    this.currentUser = null;
-    this.userProfile = null;
+    this.currentUser = null; this.userProfile = null;
     this.showLoggedOutUI();
   },
 
-  /* ═══════════════════════════════════════════
-     PROFILE
-  ═══════════════════════════════════════════ */
   openProfile() {
     const p = this.userProfile || {};
     document.getElementById("editName").value = p.name || "";
@@ -1688,8 +1386,7 @@ const App = {
     document.getElementById("editPhone").value = p.phone || "";
     document.getElementById("editClass").value = p.class || "12th";
     document.getElementById("editTarget").value = p.target || "CUET 2027";
-    document.getElementById("editProfilePreview").src =
-      p.profileImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(p.name||"User")}&background=059669&color=fff`;
+    document.getElementById("editProfilePreview").src = p.profileImage || `https://ui-avatars.com/api/?name=${encodeURIComponent(p.name||"User")}&background=059669&color=fff`;
     this.editImage = null;
     document.getElementById("profileModal").classList.remove("hidden");
   },
@@ -1701,12 +1398,9 @@ const App = {
     const cls = document.getElementById("editClass").value;
     const target = document.getElementById("editTarget").value;
     if (!name) { alert("Name is required"); return; }
-
     const btn = document.getElementById("saveProfileBtn");
     const orig = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Saving...';
-
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Saving...';
     try {
       const update = { name, phone, class: cls, target };
       if (this.editImage) update.profileImage = this.editImage;
@@ -1715,20 +1409,11 @@ const App = {
         await db.collection("cuetRegistrations").doc(this.currentUser.uid).update(update);
       }
       Object.assign(this.userProfile, update);
-      this.showLoggedInUI();
-      this.closeProfile();
-      btn.disabled = false;
-      btn.innerHTML = orig;
-    } catch (e) {
-      btn.disabled = false;
-      btn.innerHTML = orig;
-      alert("Save failed: " + e.message);
-    }
+      this.showLoggedInUI(); this.closeProfile();
+      btn.disabled = false; btn.innerHTML = orig;
+    } catch (e) { btn.disabled = false; btn.innerHTML = orig; alert("Save failed: " + e.message); }
   },
 
-  /* ═══════════════════════════════════════════
-     REFERRAL
-  ═══════════════════════════════════════════ */
   openReferralModal() {
     const code = (this.userProfile && this.userProfile.referralCode) || "THP" + (this.currentUser?.uid || "DEMO").slice(0,6).toUpperCase();
     document.getElementById("myReferralCode").textContent = code;
@@ -1746,23 +1431,35 @@ const App = {
   },
 
   /* ═══════════════════════════════════════════
-     ADMIN
+     ADMIN PANEL
   ═══════════════════════════════════════════ */
   async openAdmin() {
-    if (!this.isAdmin && !CONFIG.ADMIN_EMAILS.includes(this.currentUser?.email || "")) {
+    if (!this.isAdmin && !CONFIG.ADMIN_EMAILS.includes((this.currentUser?.email || "").toLowerCase())) {
       alert("Admin access only");
       return;
     }
     document.getElementById("adminModal").classList.remove("hidden");
     await this.loadAdminData();
+    this.adminTab("registrations");
   },
   closeAdmin() { document.getElementById("adminModal").classList.add("hidden"); },
+
+  adminTab(tab) {
+    document.getElementById("adminRegView").classList.toggle("hidden", tab !== "registrations");
+    document.getElementById("adminFacView").classList.toggle("hidden", tab !== "faculty");
+    document.getElementById("adminSetView").classList.toggle("hidden", tab !== "settings");
+    document.getElementById("tabReg").classList.toggle("active", tab === "registrations");
+    document.getElementById("tabFac").classList.toggle("active", tab === "faculty");
+    document.getElementById("tabSet").classList.toggle("active", tab === "settings");
+    if (tab === "faculty") this.renderAdminFaculty();
+    if (tab === "settings") this.fillSettingsForm();
+  },
 
   async loadAdminData() {
     let regs = [];
     if (FIREBASE_READY) {
       try {
-        const snap = await db.collection("cuetRegistrations").orderBy("registeredAt","desc").limit(100).get();
+        const snap = await db.collection("cuetRegistrations").orderBy("registeredAt","desc").limit(200).get();
         snap.forEach(d => regs.push({ id: d.id, ...d.data() }));
       } catch (e) { console.warn(e); }
     } else {
@@ -1770,6 +1467,7 @@ const App = {
     }
     this.registrationsCache = regs;
     this.renderAdminUsers();
+    this.renderAdminFaculty();
   },
 
   renderAdminUsers() {
@@ -1784,7 +1482,7 @@ const App = {
       <div class="flex items-center gap-2.5 p-2.5 bg-gray-900 border border-gray-800 rounded-lg">
         <div class="w-8 h-8 rounded-full bg-med-600 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">${(r.name||"?").charAt(0).toUpperCase()}</div>
         <div class="flex-1 min-w-0">
-          <div class="text-white font-semibold text-xs truncate">${r.name || "—"}</div>
+          <div class="text-white font-semibold text-xs truncate">${r.name || "—"} ${r.role === "admin" ? '<span class="badge badge-amber ml-1">ADMIN</span>' : ""}</div>
           <div class="text-gray-400 text-[10px] truncate">${r.email || "—"} · ${r.phone || "—"}</div>
         </div>
         <div class="text-right flex-shrink-0">
@@ -1793,6 +1491,155 @@ const App = {
         </div>
       </div>
     `).join("");
+  },
+
+  renderAdminFaculty() {
+    const list = document.getElementById("adminFacultyList");
+    document.getElementById("facCount").textContent = this.facultyCache.length;
+    if (!this.facultyCache.length) {
+      list.innerHTML = `<div class="text-gray-500 text-xs text-center py-6">No faculty yet</div>`;
+      return;
+    }
+    list.innerHTML = this.facultyCache.map(f => `
+      <div class="flex items-center gap-3 p-2.5 bg-gray-900 border border-gray-800 rounded-lg">
+        <img src="${f.img}" class="faculty-thumb" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(f.name||'T')}&background=059669&color=fff'">
+        <div class="flex-1 min-w-0">
+          <div class="text-white font-semibold text-xs truncate">${f.name}</div>
+          <div class="text-gray-400 text-[10px] truncate">${f.subject}</div>
+        </div>
+        <button onclick="App.editFaculty('${f.id}')" class="text-[10px] bg-gray-800 hover:bg-gray-700 text-med-400 px-2 py-1 rounded"><i class="fas fa-pen"></i></button>
+        <button onclick="App.deleteFaculty('${f.id}')" class="text-[10px] bg-gray-800 hover:bg-red-900 text-red-400 px-2 py-1 rounded"><i class="fas fa-trash"></i></button>
+      </div>
+    `).join("");
+  },
+
+  async uploadFacultyPhoto(ev) {
+    const file = ev.target.files[0]; if (!file) return;
+    if (file.size > 2*1024*1024) { alert("Image must be under 2MB"); return; }
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+      const url = await this.uploadToImgBB(e.target.result);
+      if (url) {
+        document.getElementById("facImg").value = url;
+        alert("Photo uploaded! URL auto-filled.");
+      } else alert("Upload failed. Paste URL manually.");
+    };
+    reader.readAsDataURL(file);
+  },
+
+  async saveFaculty() {
+    const id = document.getElementById("facId").value;
+    const data = {
+      name: document.getElementById("facName").value.trim(),
+      subject: document.getElementById("facSubject").value.trim(),
+      tag: document.getElementById("facTag").value.trim() || "CUET Specialist",
+      img: document.getElementById("facImg").value.trim() || "https://ui-avatars.com/api/?name=" + encodeURIComponent(document.getElementById("facName").value.trim() || "T") + "&background=059669&color=fff",
+      order: id ? (this.facultyCache.find(x => x.id === id)?.order || 99) : this.facultyCache.length + 1,
+      updatedAt: firebase.firestore ? firebase.firestore.FieldValue.serverTimestamp() : new Date().toISOString()
+    };
+    if (!data.name || !data.subject) { alert("Name and Subject are required"); return; }
+
+    try {
+      if (FIREBASE_READY) {
+        if (id) await db.collection("cuetFaculty").doc(id).set(data, { merge: true });
+        else await db.collection("cuetFaculty").add(data);
+      } else {
+        const all = JSON.parse(localStorage.getItem("cuetFacultyLocal") || "[]");
+        if (id) {
+          const i = all.findIndex(x => x.id === id);
+          if (i >= 0) all[i] = { ...all[i], ...data };
+        } else all.push({ id: "f-" + Date.now(), ...data });
+        localStorage.setItem("cuetFacultyLocal", JSON.stringify(all));
+      }
+      await this.loadFaculty();
+      this.renderFaculty();
+      this.renderAdminFaculty();
+      this.resetFacultyForm();
+    } catch (e) { alert("Save failed: " + e.message); }
+  },
+
+  async deleteFaculty(id) {
+    if (!confirm("Delete this faculty member?")) return;
+    try {
+      if (FIREBASE_READY) await db.collection("cuetFaculty").doc(id).delete();
+      else {
+        const all = JSON.parse(localStorage.getItem("cuetFacultyLocal") || "[]").filter(x => x.id !== id);
+        localStorage.setItem("cuetFacultyLocal", JSON.stringify(all));
+      }
+      await this.loadFaculty();
+      this.renderFaculty();
+      this.renderAdminFaculty();
+    } catch (e) { alert("Delete failed"); }
+  },
+
+  editFaculty(id) {
+    const f = this.facultyCache.find(x => x.id === id);
+    if (!f) return;
+    document.getElementById("facId").value = f.id;
+    document.getElementById("facName").value = f.name || "";
+    document.getElementById("facSubject").value = f.subject || "";
+    document.getElementById("facTag").value = f.tag || "";
+    document.getElementById("facImg").value = f.img || "";
+    document.getElementById("facFormTitle").textContent = "Update Faculty";
+    document.getElementById("facSaveText").textContent = "Update Faculty";
+    document.getElementById("adminFacView").scrollIntoView({ behavior: "smooth" });
+  },
+
+  resetFacultyForm() {
+    document.getElementById("facId").value = "";
+    document.getElementById("facName").value = "";
+    document.getElementById("facSubject").value = "";
+    document.getElementById("facTag").value = "";
+    document.getElementById("facImg").value = "";
+    document.getElementById("facFormTitle").textContent = "Add Faculty";
+    document.getElementById("facSaveText").textContent = "Save Faculty";
+  },
+
+  fillSettingsForm() {
+    document.getElementById("setBaseFee").value = CONFIG.BASE_FEE;
+    document.getElementById("setDeadline").value = CONFIG.OFFER_DEADLINE.toISOString().split("T")[0];
+    document.getElementById("setTotalSeats").value = CONFIG.TOTAL_SEATS;
+    document.getElementById("setBookedSeats").value = CONFIG.BOOKED_SEATS;
+    document.getElementById("setAdminEmails").value = CONFIG.ADMIN_EMAILS.join(", ");
+  },
+
+  async saveSettings() {
+    const baseFee = parseInt(document.getElementById("setBaseFee").value) || 4000;
+    const deadline = document.getElementById("setDeadline").value;
+    const totalSeats = parseInt(document.getElementById("setTotalSeats").value) || 50;
+    const bookedSeats = parseInt(document.getElementById("setBookedSeats").value) || 0;
+
+    CONFIG.BASE_FEE = baseFee;
+    CONFIG.OFFER_DEADLINE = new Date(deadline + "T23:59:59");
+    CONFIG.TOTAL_SEATS = totalSeats;
+    CONFIG.BOOKED_SEATS = bookedSeats;
+    this.bookedSeats = bookedSeats;
+
+    try {
+      if (FIREBASE_READY) {
+        await db.collection("cuetSettings").doc("global").set({
+          baseFee, deadline, totalSeats, bookedSeats,
+          adminEmails: CONFIG.ADMIN_EMAILS,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      }
+      this.applySettingsToUI();
+      this.renderSeatGrid();
+      alert("Settings saved ✅");
+    } catch (e) { alert("Save failed: " + e.message); }
+  },
+
+  async saveAdminEmails() {
+    const raw = document.getElementById("setAdminEmails").value.trim();
+    const list = raw.split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+    if (!list.length) { alert("Enter at least one email"); return; }
+    CONFIG.ADMIN_EMAILS = list;
+    try {
+      if (FIREBASE_READY) {
+        await db.collection("cuetSettings").doc("global").set({ adminEmails: list }, { merge: true });
+      }
+      alert("Admin emails saved ✅\n" + list.join(", "));
+    } catch (e) { alert("Save failed: " + e.message); }
   }
 };
 
