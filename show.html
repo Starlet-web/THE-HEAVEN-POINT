@@ -10,9 +10,9 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
 <script>
@@ -47,9 +47,6 @@ tailwind.config = {
   .admin-input:focus { border-color:#10b981; }
   .admin-input option { background:#111827; color:#e5e7eb; }
   .admin-label { display:block; font-size:11px; font-weight:600; color:#6ee7b7; margin-bottom:5px; }
-
-  .skeleton { background:#eef2f6; animation:pulse 1.5s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.55} }
 
   .badge { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; padding:3px 8px; border-radius:6px; }
   .badge-green { background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; }
@@ -90,6 +87,16 @@ tailwind.config = {
 
   .faculty-thumb { width:44px; height:44px; border-radius:8px; object-fit:cover; background:#1f2a3a; }
 
+  /* Toast (screenshot wala style) */
+  .toast {
+    position:fixed; bottom:24px; right:24px; background:white;
+    border-radius:12px; padding:14px 20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    font-size:13px; font-weight:500; color:#0f172a;
+    display:flex; align-items:center; gap:10px;
+    z-index:9999; max-width:340px; transition:all .35s;
+  }
+
   ::-webkit-scrollbar { width:8px; height:8px; }
   ::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:8px; }
 </style>
@@ -100,7 +107,7 @@ tailwind.config = {
 <!-- TOP STRIP -->
 <div class="bg-med-700 text-white text-[11px] py-1.5 px-4 text-center font-semibold">
   <i class="fas fa-fire text-amber-300 mr-1"></i>
-  Pre-Registration Open · Top 50 Batch · Offer valid till <strong id="topStripDeadline">25 January 2027</strong>
+  Pre-Registration Open · Top 50 Batch · Offer valid till <strong>25 January 2027</strong>
 </div>
 
 <!-- HEADER -->
@@ -632,7 +639,6 @@ tailwind.config = {
       <button onclick="App.adminTab('settings')" id="tabSet" class="admin-tab whitespace-nowrap"><i class="fas fa-sliders-h mr-1"></i>Settings</button>
     </div>
 
-    <!-- REGISTRATIONS -->
     <div id="adminRegView" class="p-5">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-sm font-semibold text-white flex items-center gap-2"><i class="fas fa-users text-med-400"></i>Pre-Registrations</h3>
@@ -644,7 +650,6 @@ tailwind.config = {
       <div id="adminUsersList" class="flex flex-col gap-2"></div>
     </div>
 
-    <!-- FACULTY -->
     <div id="adminFacView" class="p-5 hidden">
       <div class="border border-gray-800 rounded-xl p-4 mb-5 bg-gray-900/40">
         <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2"><i class="fas fa-plus-circle text-med-400"></i><span id="facFormTitle">Add Faculty</span></h3>
@@ -670,7 +675,6 @@ tailwind.config = {
       <div id="adminFacultyList" class="flex flex-col gap-2"></div>
     </div>
 
-    <!-- SETTINGS -->
     <div id="adminSetView" class="p-5 hidden">
       <div class="border border-gray-800 rounded-xl p-4 mb-4 bg-gray-900/40">
         <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2"><i class="fas fa-sliders-h text-med-400"></i>Portal Settings</h3>
@@ -695,9 +699,9 @@ tailwind.config = {
 
 <script>
 /* ═══════════════════════════════════════════════
-   FIREBASE (neet-d6d95)
+   🔥 FIREBASE — same as pricing page (working)
 ═══════════════════════════════════════════════ */
-const firebaseConfig = {
+const fb = {
   apiKey: "AIzaSyASP6S4EE4p40LBrzrTW8CBcKRmPo-lrck",
   authDomain: "neet-d6d95.firebaseapp.com",
   projectId: "neet-d6d95",
@@ -705,28 +709,26 @@ const firebaseConfig = {
   messagingSenderId: "54376928116",
   appId: "1:54376928116:web:e29e44073162ec1c301221"
 };
-
-let db, auth, FIREBASE_READY = false;
-try {
-  firebase.initializeApp(firebaseConfig);
-  db = firebase.firestore();
-  auth = firebase.auth();
-  FIREBASE_READY = true;
-} catch (e) { console.warn("Firebase init failed", e); }
+firebase.initializeApp(fb);
+const db = firebase.firestore();
+const auth = firebase.auth();
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
 
 /* ═══════════════════════════════════════════════
-   CONFIG
+   🔥 CONFIG — FIXED RAZORPAY KEY
 ═══════════════════════════════════════════════ */
 let CONFIG = {
   BASE_FEE: 4000,
   OFFER_DEADLINE: new Date("2027-01-25T23:59:59"),
-  ADMIN_EMAILS: ["mgbhaukali@gmail.com"],   // 🔐 Admin email
-  ADMIN_PASSWORD: "mohit@786",              // 🔐 Admin password (auto-use)
-  RAZORPAY_KEY: "rzp_live_T7tknhqLrGXKDS",
+  ADMIN_EMAILS: ["mgbhaukali@gmail.com"],
+  ADMIN_PASSWORD: "mohit@786",
+  RAZORPAY_KEY: "rzp_live_T7tknhaLrGXKDS",   // ✅ FIXED KEY (from working pricing page)
   IMGBB_KEY: "53fb01955a45c5462724b8f7d238500a",
   WHATSAPP_GROUP: "https://chat.whatsapp.com/HbSNkHQ3xAIF7SVk9VX4AJ",
   TOTAL_SEATS: 50,
-  BOOKED_SEATS: 8
+  BOOKED_SEATS: 8,
+  REFERRAL_CODE: "mg786",
+  DISCOUNTED_PRICE: 2000
 };
 
 const DEFAULT_FACULTY = [
@@ -737,6 +739,24 @@ const DEFAULT_FACULTY = [
   { id:"f5", name:"Kajal Maam", subject:"General Aptitude / Reasoning",tag:"CUET Specialist", img:"https://ui-avatars.com/api/?name=Kajal&background=059669&color=fff&size=200" },
   { id:"f6", name:"Satyam Sir", subject:"Language (Hindi & English)",  tag:"CUET Specialist", img:"https://ui-avatars.com/api/?name=Satyam&background=059669&color=fff&size=200" }
 ];
+
+/* ═══════════════════════════════════════════════
+   TOAST (screenshot wala style)
+═══════════════════════════════════════════════ */
+function toast(msg, type = 'info') {
+  const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+  const colors = { success: '#10b981', error: '#ef4444', warning: '#f59e0b', info: '#4f46e5' };
+  const d = document.createElement('div');
+  d.className = 'toast';
+  d.style.borderLeft = `4px solid ${colors[type]}`;
+  d.innerHTML = `<span style="font-size:16px;">${icons[type]}</span><span style="flex:1;">${msg}</span>`;
+  document.body.appendChild(d);
+  setTimeout(() => {
+    d.style.opacity = '0';
+    d.style.transform = 'translateX(80px)';
+    setTimeout(() => d.remove(), 350);
+  }, 3200);
+}
 
 const App = {
   currentUser: null,
@@ -761,19 +781,17 @@ const App = {
     this.applySettingsToUI();
     this.loadSeatCount();
 
-    if (FIREBASE_READY) {
-      auth.onAuthStateChanged(async (user) => {
-        if (user) {
-          this.currentUser = user;
-          await this.loadUserProfile(user.uid);
-          await this.loadReferralCount();
-          this.showLoggedInUI();
-        } else {
-          this.currentUser = null;
-          this.showLoggedOutUI();
-        }
-      });
-    }
+    auth.onAuthStateChanged(async (user) => {
+      if (user) {
+        this.currentUser = user;
+        await this.loadUserProfile(user.uid);
+        await this.loadReferralCount();
+        this.showLoggedInUI();
+      } else {
+        this.currentUser = null;
+        this.showLoggedOutUI();
+      }
+    });
 
     document.querySelectorAll(".modal-overlay").forEach(el => {
       el.addEventListener("click", (e) => { if (e.target === el) el.classList.add("hidden"); });
@@ -788,9 +806,7 @@ const App = {
     icon.classList.toggle("fa-times");
   },
 
-  /* ── SETTINGS ─────────────────────────────── */
   async loadSettings() {
-    if (!FIREBASE_READY) return;
     try {
       const doc = await db.collection("cuetSettings").doc("global").get();
       if (doc.exists) {
@@ -816,15 +832,12 @@ const App = {
     document.getElementById("seatsTotal").textContent = CONFIG.TOTAL_SEATS;
   },
 
-  /* ── FACULTY ──────────────────────────────── */
   async loadFaculty() {
     let list = [];
-    if (FIREBASE_READY) {
-      try {
-        const snap = await db.collection("cuetFaculty").orderBy("order","asc").get();
-        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-      } catch (e) { console.warn(e); }
-    }
+    try {
+      const snap = await db.collection("cuetFaculty").orderBy("order","asc").get();
+      snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+    } catch (e) { console.warn(e); }
     if (!list.length) {
       const saved = localStorage.getItem("cuetFacultyLocal");
       if (saved) list = JSON.parse(saved);
@@ -850,7 +863,6 @@ const App = {
     `).join("");
   },
 
-  /* ── SEATS ────────────────────────────────── */
   renderSeatGrid() {
     const grid = document.getElementById("seatGrid");
     const booked = this.bookedSeats;
@@ -876,7 +888,6 @@ const App = {
   },
 
   async loadSeatCount() {
-    if (!FIREBASE_READY) return;
     try {
       const snap = await db.collection("cuetRegistrations").get();
       const count = snap.size + CONFIG.BOOKED_SEATS;
@@ -885,7 +896,6 @@ const App = {
     } catch (e) { /* silent */ }
   },
 
-  /* ── OFFER COUNTDOWN ──────────────────────── */
   startOfferCountdown() {
     const update = () => {
       const now = new Date();
@@ -913,9 +923,6 @@ const App = {
     icon.classList.toggle("fa-minus");
   },
 
-  /* ═══════════════════════════════════════════
-     AUTH
-  ═══════════════════════════════════════════ */
   openAuth(mode) {
     document.getElementById("authModal").classList.remove("hidden");
     this.switchAuthTab(mode || "signup");
@@ -962,16 +969,18 @@ const App = {
     const name = document.getElementById("regName").value.trim();
     const email = document.getElementById("regEmail").value.trim();
     const phone = document.getElementById("regPhone").value.trim();
-    if (!name) { alert("Please enter your full name"); return false; }
-    if (!/^\S+@\S+\.\S+$/.test(email)) { alert("Please enter a valid email"); return false; }
-    if (!/^\d{10}$/.test(phone)) { alert("Mobile must be 10 digits"); return false; }
+    if (!name) { toast("Please enter your full name", "warning"); return false; }
+    if (name.length < 3) { toast("Name must be at least 3 characters", "warning"); return false; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { toast("Please enter a valid email", "warning"); return false; }
+    if (!/^\d{10}$/.test(phone)) { toast("Mobile must be 10 digits", "warning"); return false; }
+    if (!/^[6-9]/.test(phone)) { toast("Mobile should start with 6, 7, 8, or 9", "warning"); return false; }
     return true;
   },
   validateStep2() {
     const p1 = document.getElementById("regPassword").value;
     const p2 = document.getElementById("regPassword2").value;
-    if (p1.length < 6) { alert("Password must be at least 6 characters"); return false; }
-    if (p1 !== p2) { alert("Passwords do not match"); return false; }
+    if (p1.length < 6) { toast("Password must be at least 6 characters", "warning"); return false; }
+    if (p1 !== p2) { toast("Passwords do not match", "warning"); return false; }
     return true;
   },
   checkStrength(v) {
@@ -993,18 +1002,23 @@ const App = {
   },
 
   async checkReferral() {
-    const code = document.getElementById("referralCode").value.trim().toUpperCase();
+    const code = document.getElementById("referralCode").value.trim().toLowerCase();
     const msg = document.getElementById("referralMsg");
     if (!code) { msg.textContent = ""; this.pendingDiscount = 0; this.updateAmount(); return; }
     msg.textContent = "Checking...";
     msg.className = "text-[11px] mt-1.5 font-semibold text-gray-500";
     try {
-      let valid = false;
-      if (FIREBASE_READY) {
-        const snap = await db.collection("users").where("referralCode","==",code).limit(1).get();
-        valid = !snap.empty;
-      } else valid = code.startsWith("THP");
-      if (valid) {
+      // Special code mg786
+      if (code === CONFIG.REFERRAL_CODE.toLowerCase()) {
+        msg.textContent = `✓ Special code applied! ₹${CONFIG.BASE_FEE - CONFIG.DISCOUNTED_PRICE} discount unlocked.`;
+        msg.className = "text-[11px] mt-1.5 font-semibold text-med-600";
+        this.pendingDiscount = CONFIG.BASE_FEE - CONFIG.DISCOUNTED_PRICE;
+        this.updateAmount();
+        return;
+      }
+      // Check Firestore
+      const snap = await db.collection("users").where("referralCode","==",code.toUpperCase()).limit(1).get();
+      if (!snap.empty) {
         msg.textContent = "✓ Valid referral! ₹2,000 discount unlocked.";
         msg.className = "text-[11px] mt-1.5 font-semibold text-med-600";
         this.pendingDiscount = 2000;
@@ -1032,7 +1046,7 @@ const App = {
 
   async handleProfileImage(ev) {
     const file = ev.target.files[0]; if (!file) return;
-    if (file.size > 2*1024*1024) { alert("Image must be under 2MB"); return; }
+    if (file.size > 2*1024*1024) { toast("Image must be under 2MB", "warning"); return; }
     const reader = new FileReader();
     reader.onload = async (e) => {
       const preview = document.getElementById("profilePreview");
@@ -1046,7 +1060,7 @@ const App = {
 
   async handleEditImage(ev) {
     const file = ev.target.files[0]; if (!file) return;
-    if (file.size > 2*1024*1024) { alert("Image must be under 2MB"); return; }
+    if (file.size > 2*1024*1024) { toast("Image must be under 2MB", "warning"); return; }
     const reader = new FileReader();
     reader.onload = async (e) => {
       document.getElementById("editProfilePreview").src = e.target.result;
@@ -1080,114 +1094,191 @@ const App = {
   },
 
   /* ═══════════════════════════════════════════
-     PAYMENT
+     PAYMENT — EXACT WORKING PATTERN
   ═══════════════════════════════════════════ */
   async startPayment() {
     if (!this.validateStep1() || !this.validateStep2()) { this.goToStep(1); return; }
+
     const amount = Math.max(0, CONFIG.BASE_FEE - this.pendingDiscount);
     const name = document.getElementById("regName").value.trim();
     const email = document.getElementById("regEmail").value.trim();
     const phone = document.getElementById("regPhone").value.trim();
-    const refCode = document.getElementById("referralCode").value.trim().toUpperCase();
+    const refCode = document.getElementById("referralCode").value.trim().toLowerCase();
+    const pwd = document.getElementById("regPassword").value;
+    const cls = document.getElementById("regClass").value;
+    const target = document.getElementById("regTarget").value;
+
     const btn = document.getElementById("payNowBtn");
     const originalHTML = btn.innerHTML;
 
-    // If admin email is registering, use admin password
+    // Admin email ke liye password force
     const isAdminEmail = CONFIG.ADMIN_EMAILS.includes(email.toLowerCase());
-    const effectivePwd = isAdminEmail ? CONFIG.ADMIN_PASSWORD : document.getElementById("regPassword").value;
+    const effectivePwd = isAdminEmail ? CONFIG.ADMIN_PASSWORD : pwd;
 
+    console.log("💳 Starting payment:", { amount, email, key: CONFIG.RAZORPAY_KEY });
+
+    // 100% free flow
     if (amount === 0) {
       btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Processing...';
       try {
         await this.completeRegistration({
-          name, email, phone, amountPaid: 0, discount: CONFIG.BASE_FEE,
-          paymentId: "FREE-" + Date.now(), referralCode: refCode, effectivePwd
+          name, email, phone, cls, target,
+          amountPaid: 0, discount: CONFIG.BASE_FEE,
+          paymentId: "FREE-" + Date.now(),
+          referralCode: refCode, pwd: effectivePwd
         });
-      } catch (e) { btn.disabled = false; btn.innerHTML = originalHTML; alert("Error: " + e.message); }
+      } catch (e) {
+        console.error("❌ Free flow error:", e);
+        btn.disabled = false; btn.innerHTML = originalHTML;
+        toast("Error: " + e.message, "error");
+      }
       return;
     }
 
-    if (typeof Razorpay === "undefined") { alert("Razorpay SDK not loaded"); return; }
-    const options = {
-      key: CONFIG.RAZORPAY_KEY,
-      amount: amount * 100,
-      currency: "INR",
-      name: "THP-STARLET CUET 2027",
-      description: "Offline Coaching Pre-Registration",
-      image: "https://ui-avatars.com/api/?name=THP&background=059669&color=fff&size=128",
-      handler: async (response) => {
-        try {
-          btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Saving...';
-          await this.completeRegistration({
-            name, email, phone, amountPaid: amount, discount: CONFIG.BASE_FEE - amount,
-            paymentId: response.razorpay_payment_id, referralCode: refCode, effectivePwd
-          });
-        } catch (e) { btn.disabled = false; btn.innerHTML = originalHTML; alert("Failed: " + e.message); }
-      },
-      prefill: { name, email, contact: phone },
-      theme: { color: "#059669" },
-      modal: { ondismiss: () => { btn.disabled = false; btn.innerHTML = originalHTML; } }
-    };
-    new Razorpay(options).open();
+    if (typeof Razorpay === "undefined") {
+      toast("Razorpay SDK not loaded", "error");
+      return;
+    }
+
+    try {
+      const options = {
+        key: CONFIG.RAZORPAY_KEY,
+        amount: amount * 100,
+        currency: "INR",
+        name: "THP-STARLET CUET 2027",
+        description: "Offline Coaching · Top 50 Batch",
+        image: "https://i.ibb.co/xt7mYYBs/file-000000002fcc7207b8b433ab7215535e.png",
+        prefill: { name, email, contact: phone },
+        notes: {
+          plan: "CUET-2027",
+          type: "pre-registration",
+          class: cls,
+          target: target,
+          referralApplied: this.pendingDiscount > 0,
+          referralCode: refCode,
+          originalAmount: CONFIG.BASE_FEE
+        },
+        theme: { color: '#059669' },
+        handler: async (response) => {
+          console.log("✅ Razorpay success:", response);
+          try {
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Saving...';
+            await this.completeRegistration({
+              name, email, phone, cls, target,
+              amountPaid: amount, discount: CONFIG.BASE_FEE - amount,
+              paymentId: response.razorpay_payment_id,
+              referralCode: refCode, pwd: effectivePwd
+            });
+          } catch (e) {
+            console.error("❌ Save error:", e);
+            btn.disabled = false; btn.innerHTML = originalHTML;
+            toast("Registration failed: " + e.message, "error");
+          }
+        },
+        modal: {
+          ondismiss: () => {
+            console.log("⚠️ Razorpay dismissed");
+            btn.disabled = false; btn.innerHTML = originalHTML;
+            toast("Payment cancelled", "info");
+          }
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.on('payment.failed', function(response) {
+        console.log("❌ Payment failed:", response);
+        btn.disabled = false; btn.innerHTML = originalHTML;
+        toast("Payment failed: " + (response.error?.description || "Unknown error"), "error");
+      });
+      rzp.open();
+    } catch (e) {
+      console.error("❌ Razorpay open error:", e);
+      btn.disabled = false; btn.innerHTML = originalHTML;
+      toast("Error: " + e.message, "error");
+    }
   },
 
   async completeRegistration(data) {
-    const cls = document.getElementById("regClass").value;
-    const target = document.getElementById("regTarget").value;
+    console.log("📝 completeRegistration started:", data.email);
     const isAdminEmail = CONFIG.ADMIN_EMAILS.includes(data.email.toLowerCase());
-    const pwd = data.effectivePwd || document.getElementById("regPassword").value;
-
     let uid;
-    if (FIREBASE_READY) {
-      try {
-        const cred = await auth.createUserWithEmailAndPassword(data.email, pwd);
-        uid = cred.user.uid;
-      } catch (e) {
-        if (e.code === "auth/email-already-in-use") {
-          const cred = await auth.signInWithEmailAndPassword(data.email, pwd);
+
+    try {
+      const cred = await auth.createUserWithEmailAndPassword(data.email, data.pwd);
+      uid = cred.user.uid;
+      console.log("✅ Auth user created:", uid);
+    } catch (e) {
+      console.log("Auth create failed:", e.code);
+      if (e.code === "auth/email-already-in-use") {
+        try {
+          const cred = await auth.signInWithEmailAndPassword(data.email, data.pwd);
           uid = cred.user.uid;
-        } else throw e;
+          console.log("✅ Signed in existing user:", uid);
+        } catch (e2) {
+          throw new Error("Email already registered with a different password. Please use Sign In tab instead.");
+        }
+      } else if (e.code === "auth/operation-not-allowed") {
+        throw new Error("Email/Password auth is disabled. Enable it in Firebase Console → Authentication → Sign-in method.");
+      } else {
+        throw e;
       }
-    } else uid = "demo-" + Date.now();
+    }
 
     const myRefCode = "THP" + uid.slice(0, 6).toUpperCase();
+    const enrollDate = new Date();
     const registration = {
       uid, name: data.name, email: data.email, phone: data.phone,
-      class: cls, target,
+      class: data.cls, target: data.target,
       profileImage: this.profileImage || "",
       amountPaid: data.amountPaid, discount: data.discount,
       paymentId: data.paymentId, referredBy: data.referralCode || "",
       referralCode: myRefCode, paymentStatus: "paid",
-      registeredAt: firebase.firestore ? firebase.firestore.FieldValue.serverTimestamp() : new Date().toISOString(),
+      paymentDate: enrollDate.toISOString(),
+      registeredAt: firebase.firestore.FieldValue.serverTimestamp(),
       offerValidTill: "2027-01-25",
       streak: 1, points: 500, rank: 1,
-      role: isAdminEmail ? "admin" : "student"
+      role: isAdminEmail ? "admin" : "student",
+      source: "cuet-pre-registration"
     };
 
-    if (FIREBASE_READY) {
+    try {
       await db.collection("cuetRegistrations").doc(uid).set(registration);
+      console.log("✅ Registration saved to Firestore");
+    } catch (e) {
+      console.error("❌ Firestore save error:", e);
+      throw new Error("Could not save registration. Check Firestore rules.");
+    }
+
+    try {
       await db.collection("users").doc(uid).set({
         uid, name: data.name, email: data.email, phone: data.phone,
-        class: cls, target,
+        class: data.cls, target: data.target,
         profileImage: this.profileImage || "",
         referralCode: myRefCode,
         referredBy: data.referralCode || "",
         role: isAdminEmail ? "admin" : "student",
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
+    } catch (e) { console.warn("User doc save failed:", e); }
 
-      if (data.referralCode) {
-        const refSnap = await db.collection("users").where("referralCode","==",data.referralCode).limit(1).get();
+    // Also save to orders collection (same as pricing page — for admin convenience)
+    try {
+      await db.collection("orders").add({
+        ...registration,
+        plan: "CUET-2027-Pre-Registration",
+        type: "pre-registration"
+      });
+    } catch (e) { console.warn("Orders save failed:", e); }
+
+    if (data.referralCode) {
+      try {
+        const refSnap = await db.collection("users").where("referralCode","==",data.referralCode.toUpperCase()).limit(1).get();
         if (!refSnap.empty) {
           await db.collection("users").doc(refSnap.docs[0].id).update({
             referralCount: firebase.firestore.FieldValue.increment(1)
           });
         }
-      }
-    } else {
-      const all = JSON.parse(localStorage.getItem("cuetDemoRegs") || "[]");
-      all.push(registration);
-      localStorage.setItem("cuetDemoRegs", JSON.stringify(all));
+      } catch (e) { console.warn("Referral credit failed:", e); }
     }
 
     this.bookedSeats = Math.min(CONFIG.TOTAL_SEATS, this.bookedSeats + 1);
@@ -1196,6 +1287,7 @@ const App = {
     this.currentUser = { uid, email: data.email };
     this.userProfile = registration;
     this.showLoggedInUI();
+    toast("Pre-registration successful! 🎉", "success");
   },
 
   showSlip(reg) {
@@ -1244,15 +1336,11 @@ const App = {
     URL.revokeObjectURL(url);
   },
 
-  /* ═══════════════════════════════════════════
-     SIGN IN
-  ═══════════════════════════════════════════ */
   async signIn() {
     const email = document.getElementById("signinEmail").value.trim().toLowerCase();
     const pwdInput = document.getElementById("signinPassword").value;
-    if (!email || !pwdInput) { alert("Please enter email and password"); return; }
+    if (!email || !pwdInput) { toast("Please enter email and password", "warning"); return; }
 
-    // 🔐 Admin ke liye password force karo
     const isAdminEmail = CONFIG.ADMIN_EMAILS.includes(email);
     const effectivePwd = isAdminEmail ? CONFIG.ADMIN_PASSWORD : pwdInput;
 
@@ -1261,40 +1349,32 @@ const App = {
     btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Signing in...';
 
     try {
-      if (FIREBASE_READY) {
-        let cred;
-        try {
-          cred = await auth.signInWithEmailAndPassword(email, effectivePwd);
-        } catch (e) {
-          // Admin pehli baar sign in kar raha hai — auto-create
-          if (isAdminEmail && (e.code === "auth/user-not-found" || e.code === "auth/invalid-credential")) {
-            cred = await auth.createUserWithEmailAndPassword(email, effectivePwd);
-          } else throw e;
+      let cred;
+      try {
+        cred = await auth.signInWithEmailAndPassword(email, effectivePwd);
+      } catch (e) {
+        if (isAdminEmail && (e.code === "auth/user-not-found" || e.code === "auth/invalid-credential")) {
+          cred = await auth.createUserWithEmailAndPassword(email, effectivePwd);
+        } else if (e.code === "auth/operation-not-allowed") {
+          throw new Error("Email/Password auth is disabled. Enable it in Firebase Console.");
+        } else {
+          throw e;
         }
-        this.currentUser = cred.user;
-        await this.loadUserProfile(cred.user.uid);
-      } else {
-        this.currentUser = { uid: "demo", email };
-        this.userProfile = {
-          name: isAdminEmail ? "Admin" : "Demo Student",
-          email, phone: "9876543210", class: "12th", target: "CUET 2027",
-          role: isAdminEmail ? "admin" : "student"
-        };
       }
+      this.currentUser = cred.user;
+      await this.loadUserProfile(cred.user.uid);
       this.closeAuth(); this.showLoggedInUI();
       btn.disabled = false; btn.innerHTML = orig;
     } catch (e) {
       btn.disabled = false; btn.innerHTML = orig;
-      alert("Sign in failed: " + e.message);
+      toast("Sign in failed: " + e.message, "error");
     }
   },
 
   async loadUserProfile(uid) {
     try {
-      if (FIREBASE_READY) {
-        const doc = await db.collection("cuetRegistrations").doc(uid).get();
-        if (doc.exists) this.userProfile = doc.data();
-      }
+      const doc = await db.collection("cuetRegistrations").doc(uid).get();
+      if (doc.exists) this.userProfile = doc.data();
       if (!this.userProfile) {
         const email = (this.currentUser?.email || "").toLowerCase();
         const isAdminEmail = CONFIG.ADMIN_EMAILS.includes(email);
@@ -1312,7 +1392,7 @@ const App = {
 
   async loadReferralCount() {
     try {
-      if (FIREBASE_READY && this.currentUser) {
+      if (this.currentUser) {
         const doc = await db.collection("users").doc(this.currentUser.uid).get();
         if (doc.exists) this.referralCount = doc.data().referralCount || 0;
       }
@@ -1374,7 +1454,7 @@ const App = {
   },
 
   async logout() {
-    try { if (FIREBASE_READY) await auth.signOut(); } catch (e) { /* silent */ }
+    try { await auth.signOut(); } catch (e) { /* silent */ }
     this.currentUser = null; this.userProfile = null;
     this.showLoggedOutUI();
   },
@@ -1397,21 +1477,20 @@ const App = {
     const phone = document.getElementById("editPhone").value.trim();
     const cls = document.getElementById("editClass").value;
     const target = document.getElementById("editTarget").value;
-    if (!name) { alert("Name is required"); return; }
+    if (!name) { toast("Name is required", "warning"); return; }
     const btn = document.getElementById("saveProfileBtn");
     const orig = btn.innerHTML;
     btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Saving...';
     try {
       const update = { name, phone, class: cls, target };
       if (this.editImage) update.profileImage = this.editImage;
-      if (FIREBASE_READY) {
-        await db.collection("users").doc(this.currentUser.uid).update(update);
-        await db.collection("cuetRegistrations").doc(this.currentUser.uid).update(update);
-      }
+      await db.collection("users").doc(this.currentUser.uid).update(update);
+      await db.collection("cuetRegistrations").doc(this.currentUser.uid).update(update);
       Object.assign(this.userProfile, update);
       this.showLoggedInUI(); this.closeProfile();
       btn.disabled = false; btn.innerHTML = orig;
-    } catch (e) { btn.disabled = false; btn.innerHTML = orig; alert("Save failed: " + e.message); }
+      toast("Profile saved ✅", "success");
+    } catch (e) { btn.disabled = false; btn.innerHTML = orig; toast("Save failed: " + e.message, "error"); }
   },
 
   openReferralModal() {
@@ -1422,7 +1501,7 @@ const App = {
   closeReferralModal() { document.getElementById("referralModal").classList.add("hidden"); },
   copyReferral() {
     const code = document.getElementById("myReferralCode").textContent;
-    navigator.clipboard.writeText(code).then(() => alert("Referral code copied: " + code));
+    navigator.clipboard.writeText(code).then(() => toast("Referral code copied: " + code, "success"));
   },
   shareReferral() {
     const code = document.getElementById("myReferralCode").textContent;
@@ -1430,12 +1509,9 @@ const App = {
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
   },
 
-  /* ═══════════════════════════════════════════
-     ADMIN PANEL
-  ═══════════════════════════════════════════ */
   async openAdmin() {
     if (!this.isAdmin && !CONFIG.ADMIN_EMAILS.includes((this.currentUser?.email || "").toLowerCase())) {
-      alert("Admin access only");
+      toast("Admin access only", "error");
       return;
     }
     document.getElementById("adminModal").classList.remove("hidden");
@@ -1457,14 +1533,10 @@ const App = {
 
   async loadAdminData() {
     let regs = [];
-    if (FIREBASE_READY) {
-      try {
-        const snap = await db.collection("cuetRegistrations").orderBy("registeredAt","desc").limit(200).get();
-        snap.forEach(d => regs.push({ id: d.id, ...d.data() }));
-      } catch (e) { console.warn(e); }
-    } else {
-      regs = JSON.parse(localStorage.getItem("cuetDemoRegs") || "[]");
-    }
+    try {
+      const snap = await db.collection("cuetRegistrations").orderBy("registeredAt","desc").limit(200).get();
+      snap.forEach(d => regs.push({ id: d.id, ...d.data() }));
+    } catch (e) { console.warn(e); }
     this.registrationsCache = regs;
     this.renderAdminUsers();
     this.renderAdminFaculty();
@@ -1515,14 +1587,14 @@ const App = {
 
   async uploadFacultyPhoto(ev) {
     const file = ev.target.files[0]; if (!file) return;
-    if (file.size > 2*1024*1024) { alert("Image must be under 2MB"); return; }
+    if (file.size > 2*1024*1024) { toast("Image must be under 2MB", "warning"); return; }
     const reader = new FileReader();
     reader.onload = async (e) => {
       const url = await this.uploadToImgBB(e.target.result);
       if (url) {
         document.getElementById("facImg").value = url;
-        alert("Photo uploaded! URL auto-filled.");
-      } else alert("Upload failed. Paste URL manually.");
+        toast("Photo uploaded! URL auto-filled.", "success");
+      } else toast("Upload failed. Paste URL manually.", "error");
     };
     reader.readAsDataURL(file);
   },
@@ -1535,41 +1607,30 @@ const App = {
       tag: document.getElementById("facTag").value.trim() || "CUET Specialist",
       img: document.getElementById("facImg").value.trim() || "https://ui-avatars.com/api/?name=" + encodeURIComponent(document.getElementById("facName").value.trim() || "T") + "&background=059669&color=fff",
       order: id ? (this.facultyCache.find(x => x.id === id)?.order || 99) : this.facultyCache.length + 1,
-      updatedAt: firebase.firestore ? firebase.firestore.FieldValue.serverTimestamp() : new Date().toISOString()
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
-    if (!data.name || !data.subject) { alert("Name and Subject are required"); return; }
+    if (!data.name || !data.subject) { toast("Name and Subject are required", "warning"); return; }
 
     try {
-      if (FIREBASE_READY) {
-        if (id) await db.collection("cuetFaculty").doc(id).set(data, { merge: true });
-        else await db.collection("cuetFaculty").add(data);
-      } else {
-        const all = JSON.parse(localStorage.getItem("cuetFacultyLocal") || "[]");
-        if (id) {
-          const i = all.findIndex(x => x.id === id);
-          if (i >= 0) all[i] = { ...all[i], ...data };
-        } else all.push({ id: "f-" + Date.now(), ...data });
-        localStorage.setItem("cuetFacultyLocal", JSON.stringify(all));
-      }
+      if (id) await db.collection("cuetFaculty").doc(id).set(data, { merge: true });
+      else await db.collection("cuetFaculty").add(data);
       await this.loadFaculty();
       this.renderFaculty();
       this.renderAdminFaculty();
       this.resetFacultyForm();
-    } catch (e) { alert("Save failed: " + e.message); }
+      toast("Faculty saved ✅", "success");
+    } catch (e) { toast("Save failed: " + e.message, "error"); }
   },
 
   async deleteFaculty(id) {
     if (!confirm("Delete this faculty member?")) return;
     try {
-      if (FIREBASE_READY) await db.collection("cuetFaculty").doc(id).delete();
-      else {
-        const all = JSON.parse(localStorage.getItem("cuetFacultyLocal") || "[]").filter(x => x.id !== id);
-        localStorage.setItem("cuetFacultyLocal", JSON.stringify(all));
-      }
+      await db.collection("cuetFaculty").doc(id).delete();
       await this.loadFaculty();
       this.renderFaculty();
       this.renderAdminFaculty();
-    } catch (e) { alert("Delete failed"); }
+      toast("Deleted", "success");
+    } catch (e) { toast("Delete failed", "error"); }
   },
 
   editFaculty(id) {
@@ -1616,30 +1677,26 @@ const App = {
     this.bookedSeats = bookedSeats;
 
     try {
-      if (FIREBASE_READY) {
-        await db.collection("cuetSettings").doc("global").set({
-          baseFee, deadline, totalSeats, bookedSeats,
-          adminEmails: CONFIG.ADMIN_EMAILS,
-          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true });
-      }
+      await db.collection("cuetSettings").doc("global").set({
+        baseFee, deadline, totalSeats, bookedSeats,
+        adminEmails: CONFIG.ADMIN_EMAILS,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
       this.applySettingsToUI();
       this.renderSeatGrid();
-      alert("Settings saved ✅");
-    } catch (e) { alert("Save failed: " + e.message); }
+      toast("Settings saved ✅", "success");
+    } catch (e) { toast("Save failed: " + e.message, "error"); }
   },
 
   async saveAdminEmails() {
     const raw = document.getElementById("setAdminEmails").value.trim();
     const list = raw.split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
-    if (!list.length) { alert("Enter at least one email"); return; }
+    if (!list.length) { toast("Enter at least one email", "warning"); return; }
     CONFIG.ADMIN_EMAILS = list;
     try {
-      if (FIREBASE_READY) {
-        await db.collection("cuetSettings").doc("global").set({ adminEmails: list }, { merge: true });
-      }
-      alert("Admin emails saved ✅\n" + list.join(", "));
-    } catch (e) { alert("Save failed: " + e.message); }
+      await db.collection("cuetSettings").doc("global").set({ adminEmails: list }, { merge: true });
+      toast("Admin emails saved ✅", "success");
+    } catch (e) { toast("Save failed: " + e.message, "error"); }
   }
 };
 
